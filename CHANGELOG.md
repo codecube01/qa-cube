@@ -11,6 +11,8 @@ section gathers everything since the previous one.
 
 ## [Unreleased]
 
+## [0.19.117] — 2026-12-01
+
 ### Added
 
 - **The validator refuses a CHANGELOG version section that is not a release** (`check_engine_edits.py`): a section added under a
