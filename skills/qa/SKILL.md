@@ -296,7 +296,7 @@ nothing» groups of the same Contents are read again when the result comes back.
   the **case candidates**: a scenario uncovered during the run with no case behind it the manual tester does not create but names — you
   decide, and the decision is one of two: take the candidate into the next round's plan, or hand it back to the analyst together with a
   widened scope. Mention the result's list of case corrections in the report in one line: it shows where a case drifted from the
-  requirement). Gaps → an addendum to the brief and a second pass, not a manual redo. **Before reading the result yourself, run the checker over it**: `python3 "<plugin root>/skills/qa/scripts/check_session.py" <the result file>` — leaked secret values, shifted table columns, oversized cells and a brief's scenario no heading names, none of which survive being noticed later; it also lists the lines that ask a question, to read against the closing open questions. It judges nothing about the content: that part is yours;
+  requirement). Gaps → an addendum to the brief and a second pass, not a manual redo. **Before reading the result yourself, run the checker over it**: `python3 "<plugin root>/skills/qa/scripts/check_session.py" <the result file> <each folder the round wrote logs or scripts into>` — leaked secret values, shifted table columns, oversized cells and a brief's scenario no heading names, none of which survive being noticed later (a folder's logs and scripts are scanned for secrets alone: a request log carries what the prose masked); it also lists the lines that ask a question, to read against the closing open questions. It judges nothing about the content: that part is yours;
 - **before locking findings into the report — reconcile their class against the tracker** (with `tracker` ≠ none), closed tasks included:
   already filed → «confirmation of a known issue»; related → «a new trigger for task N»; closed as done but absent from the product → a
   different conversation with the team; a closed task whose body is its title alone → none of these (`references/report.md`, «The table's own mechanics», «Filed in the tracker»). The search itself — by the operation's name and the requirement's subject, beyond your own task and
@@ -387,7 +387,7 @@ result file:
 **6.5. Deliver the results to the user BEFORE the retro.** The report is written to a file, which the user does not see; the retro that
 follows is a long series of edits across the engine, the profile and the knowledge base, and until it finishes the user is left watching
 housekeeping with no idea how the round ended. So the moment `99-report.md` is finished, put its substance in the chat — the verdict per
-task, the findings with their priorities, the answer to the question the session was brought with, what stayed uncovered and why, and the
+task, the findings with their priorities, the answer to the question the session was brought with, what stayed uncovered and why (its block right under the status list, below), and the
 ready-made tracker comment. Then do the retro. **The finale at step 8 repeats this whole delivery** and adds where the retro's lessons went;
 that repetition is deliberate and this delivery is not made redundant by it — the user gets the result while it is still actionable, and can
 correct the verdict before the lessons built on it are written into files.
@@ -399,7 +399,16 @@ buries the two rows that needed reading. **Icons never enter a file**: `99-repor
 fares exactly as the HTML in a cell does (`references/report.md`), and a line must read correctly without its icon — a terminal may not
 render it and a reader may not separate red from green. In round 2+ a changed verdict carries its transition: «🟢 FR-5 — was 🔴, fixed».
 
-The user asked for exactly this ordering after a session announced «the report is written, now the retro» and went quiet for minutes.
+**Right under the status list — the block «Not covered — what is needed»** (in the session's language): one line per uncovered
+requirement or group of requirements sharing one cause, no table and no ⚪, sorted by importance and opened by an importance mark —
+🔺 high · 🔸 medium · 🔹 low (shapes, so they never read as a verdict colour): `🔺 <what was not checked, in business words> (<requirement
+ids>) — needed: <whose action, its price>`. Importance is the manager's call — how far the unchecked item reaches into the task's goal and
+into the findings already filed — and a finding that raises it is named in the line. The chat block is the short form of `99-report.md`'s
+«Not covered (with reasons)», which keeps the measured reason and the round in full. A `fail` is never folded into this block, save the
+failure whose cause is proven to lie outside the product (`references/report.md`, «Is this a finding at all»). Precedent: a delivery
+carried the uncovered requirements only as ⚪ lines of a few words each, and the user could not find what was missed and why.
+
+The user asked for the results to come before the retro after a session announced «the report is written, now the retro» and went quiet for minutes.
 
 **7. The retro — a mandatory step, not an «if I feel like it»** (a preflight run alone has none: the retro of the round it prepares covers it). The inputs are the **«Executor retro»** sections in `*manual-result*.md`
 and `*automator-result*.md` (the executors are obliged to write them), **the analyst's retro from its final summary** (it has no file —
@@ -487,8 +496,8 @@ forgot to mention it». For a bundle of tasks there is one comment covering all 
 
 **The finale's chat output opens with a «Test results» heading (in the session's language) and repeats the step-6.5 delivery whole — not a
 digest of it.** The order of the finale is fixed and it is this one: **Test results** — the status list (one line per requirement, 🟢 pass ·
-🟡 partial · 🔴 fail · ⚪ not covered, greens collapsed by the same rule), the verdict per task, the findings with their priorities, the
-answer to the question the session was brought with, what stayed uncovered and why, the tracker comment — plus the two things step 6.5 could
+🟡 partial · 🔴 fail · ⚪ not covered, greens collapsed by the same rule), the block «Not covered — what is needed», the verdict per
+task, the findings with their priorities, the answer to the question the session was brought with, the tracker comment — plus the two things step 6.5 could
 not yet say: what was automated and the path to the session folder. Then the retro edits, then the action block. **Repeat the text, do not
 compress it**: between 6.5 and here lies the whole retro, and whoever steps away comes back to a screen of housekeeping — the last screen
 is the one that gets read, and a digest sends them back up the scroll for the line it dropped. The detail stays in `99-report.md`; icons
@@ -607,6 +616,7 @@ do what the right-hand cell says.
 | «I'll read the task first — then I'll know whether this round needs the environment at all» | where the profile says entering needs the user's hands, the liveness oracle is step 1's first call whatever the task turns out to be (step 1) |
 | «Only a question — a quick curl first» | `/qa` with a question is a session: `references/shell-pitfalls.md` before the first shell command (step 0) |
 | «The profile is behind — I'll mention it with the summary» | that line is the session's first message, before any other call (step 0) |
+| «A short status line between steps — it can go in the language I have just been reading» | every line the user reads is in the profile's `language`, the brief progress notes included; a session drifted into the engine's language mid-delivery after hours of reading its catalogues (step 0) |
 | «I have read this number for twenty calls — it is a name by now» | the user did not read those calls: every mention in the chat carries its bracket (step 0) |
 | «The classifier refused the mutation — I'll phrase it differently» | a refused MUTATION is never reworded: the user's permission, then one repeat in your own session, paired with a control (`references/manual-brief.md`, «Your own harness refuses a call») |
 | «The automation dialog carries the counts — the status list can wait for 6.5» / «the list is printed — the dialog can follow in the same turn» / «no findings, the report can wait for the automation answer» | the status list goes to the chat before the automation question, in a turn no dialog covers — the question as plain text at its end, or the dialog next turn; verdict rows and analyst questions go into the report at acceptance (step 5, `references/automation.md`) |

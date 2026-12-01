@@ -30,7 +30,7 @@ one session each reported it.
 
 A session per actor: `playwriter session new --tab-group qa-<task> [--browser <key>]` prints its id, then tips — take it by
 `grep -oE '^(Session )?[0-9]+' | grep -oE '[0-9]+'` (0.11.0: `Session <N> created`), never `tail` (a tip line taken for it once cost a second session); every later call is
-`playwriter -s <id> -e '<code>'`. **One group per task, not per actor**: `<task>` is the tracker id in lower case (`qa-acme-412`), or
+`playwriter -s <id> -e '<code>'` (or `-f <file>`, «Page scripts and their budget»). **One group per task, not per actor**: `<task>` is the tracker id in lower case (`qa-acme-412`), or
 the session folder's name without its date — one string for every actor and round, given in the brief.
 Sessions with one group name share one Chrome group (0.9.0) and keep their own `state`: actors stay apart by session id and the
 marker below. Precedent: two actors spelled the task two ways, and the user hunted one task's tabs across two groups. `session list` shows the other sessions on the machine — the user's other work
@@ -50,10 +50,13 @@ clarification.
 
 ## Page scripts and their budget
 
-- The code in `-e` is ordinary async Node with Playwright's `page`, `context` and a per-session `state`; its output is what it
+- The code in `-e` or `-f` is ordinary async Node with Playwright's `page`, `context` and a per-session `state`; its output is what it
   `console.log`s — under a «Console output:» header, **every line prefixed `[log] `**, so a shell parser strips the prefix before
-  `json.loads`. Keep the code in single quotes (the shell leaves `$`,
-  backticks and `\` alone), or in a file passed as `-e "$(cat f.js)"`.
+  `json.loads`. A one-line snippet goes in single quotes (the shell leaves `$`, backticks and `\` alone); **anything longer goes into a
+  file written by the Write tool at an absolute path and runs as `playwriter -s <id> --timeout <ms> -f <absolute path>`** — one plain line,
+  because a command that wraps the code (`cd … &&`, `-e "$(cat f.js)"`, a multi-line `-e '…'`) stops on the harness's permission prompt
+  (`../shell-pitfalls.md`, the entry on files the round produces). Precedent: a multi-line `cd … && playwriter -e '…'` call
+  held the round until the user approved it by hand; with `-f` the rest ran without a prompt.
 
   *And a function stored in `state` by an earlier call logs into that call, not the one that runs it* — its own `console.log` lines never
   reach a later call's output. A function prepared for another actor's call (the manager pressing a step the executor set up) returns its
@@ -83,6 +86,10 @@ clarification.
   by the reference kept when it was attached (`state.onResp = …; page.on('response', state.onResp)` → `page.off('response',
   state.onResp)`, `clearInterval`), named in the result; the tabs stay open. Never `page.removeAllListeners(…)`: it strips
   Playwriter's own listeners on the page too — the CLI's own skill forbids it, whatever a brief says. Precedent: a logger kept writing five hours past the round — 28 MB.
+
+  *And an init script cannot be taken back*: a wrapper put in by `page.addInitScript` returns on every reload of the tab, the user's
+  included. Disarm it by a SECOND init script restoring the saved original (`window.fetch = window.__origFetch`), proven by a reload and
+  `window.fetch === window.__origFetch`. Precedent: a brief said «remove the fail-closed wrapper»; the executor found no removal.
 - **A secret captured only in the page reaches a file without being printed**: `fs.writeFileSync(<secrets path>, await
   page.evaluate(...), {mode: 0o600})` from the round's Node code (`fs` from `await import('node:fs')`) moves it into the profile's
   secrets source. Where the harness refuses that write for its shape, it stays in the page's `localStorage` under a named key, and the
@@ -93,9 +100,14 @@ clarification.
 ## Screenshots
 
 `await state.page.screenshot({path: '<absolute path>'})` writes a PNG there; `fullPage: true` for the whole page. The path is the session
-folder's artifact path from `session.py`, never a guess. `screenshotWithAccessibilityLabels()` overlays labels —
+folder's `screenshots/` with the candidate's name (`qa-manual.md`, «Recording»), absolute, never a guess. `screenshotWithAccessibilityLabels()` overlays labels —
 for your own eyes, not for the result.
 On high DPR with a wide viewport, `clip` at `scale: 'device'` comes back blank: shoot at `scale: 'css'`, then crop.
+
+*And an element taller than the viewport* — a side drawer, a long dialog — is cut at the window's edge by `locator.screenshot()`: the
+block the candidate is about may simply be missing from the file. Scroll the block itself into view (`scrollIntoViewIfNeeded`) and shoot
+a `clip` from that block's own `boundingBox()`. Precedent: a drawer's screenshot stopped above the table the
+retest was about; a clip from the table's box took it whole.
 
 ## Network
 
@@ -137,6 +149,8 @@ handler object; a predicate pattern and a handler match by reference — a fresh
   `Network.getCookies({urls})`, into a file, never printed.
 - **`page.setViewportSize` sticks (0.9.0)**: later resizes ignored, frames cropped — a narrow window
   goes over CDP (`Emulation.setDeviceMetricsOverride` / `clearDeviceMetricsOverride`), frames by `Page.captureScreenshot`.
+- **Locale and time-zone overrides are refused (0.11.0)** — the locale goes into the page (`../browser-techniques.md`, «Independence
+  from the browser's locale»).
 - **`ControlOrMeta+a` does not select a field's text on macOS in extension mode** — the typed value is appended, not replacing.
   Replace a value with `locator.fill(…)` and read the field back before acting on it.
 - **Every session shares the one browser, so a tab can be closed from outside** — by another session's code, an extension or a person —

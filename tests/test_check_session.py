@@ -66,6 +66,20 @@ class SecretsCaughtTest(unittest.TestCase):
         line = "password: hunter2xyz token: Ab3xY9kLmN0pQr5s\n"
         self.assertEqual(len(secrets(line)), 1)
 
+    def test_a_quoted_key_in_a_logged_json_body(self):
+        """A request log is JSON: the key arrives in quotes and the value is followed by `}`."""
+        self.assertTrue(secrets('{"url": "https://hook.example.com", "secret": "Ab3xY9kLmN0pQr5s"}\n'))
+
+    def test_an_underscore_prefixed_key_in_an_oauth_log(self):
+        """`\\b` sees no boundary between `_` and a letter: `access_token` slipped past the key list."""
+        value = "Ab3xY9" + "kLmN0pQr5s"
+        for key in ("access_token", "refresh_token", "id_token", "client_secret"):
+            with self.subTest(key=key):
+                self.assertTrue(secrets(f'{{"{key}": "{value}"}}\n'))
+
+    def test_a_key_with_a_suffix_stays_quiet(self):
+        self.assertEqual(secrets('{"token_type": "bearer_long_word", "password_set": "yes_it_is_set"}\n'), [])
+
 
 # --- secrets: what must stay quiet ----------------------------------------------------------------
 
@@ -291,6 +305,16 @@ class DriverTest(unittest.TestCase):
         (self.dir / "notes.txt").write_text("password: hunter2xyz\n", encoding="utf-8")
         collected = check_session.collect([str(self.dir)])
         self.assertEqual(sorted(p.name for p in collected), ["a.md", "b.md"])
+
+    def test_a_folder_target_scans_the_round_s_data_files_for_secrets(self):
+        logs = self.dir / "logs"
+        logs.mkdir()
+        (logs / "requests.jsonl").write_text('{"secret": "Ab3xY9kLmN0pQr5s"}\n', encoding="utf-8")
+        (logs / "big.js").write_text("x" * (check_session.DATA_MAX_BYTES + 1), encoding="utf-8")
+        (logs / "shot.png").write_bytes(b"\x89PNG")
+        collected = check_session.collect_data([str(self.dir)])
+        self.assertEqual([p.name for p in collected], ["requests.jsonl"])
+        self.assertTrue(check_session.check_data_file(collected[0]))
 
     def test_a_missing_target_is_skipped_not_fatal(self):
         self.assertEqual(check_session.collect([str(self.dir / "nope.md")]), [])

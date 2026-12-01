@@ -84,7 +84,7 @@ For each scenario:
   exact key names, never by substring** (a substring match hands back the first hit — a user name in the password slot), learning the
   names from the file's structure printed with its values replaced (`shell-pitfalls.md`); build auth headers inside the script, and never
   print cookies, tokens or passwords;
-- pace batches of API calls (~0.7 s apart) and retry on `429`; after a dropped connection or a timeout, re-read the actual state before
+- pace batches of API calls (~0.7 s apart) and retry on `429` — except the legs of a deliberate race, which go out with no retry (`planning.md`, «Overlapping operations on the same object»); after a dropped connection or a timeout, re-read the actual state before
   going on — the call may have gone through;
 - verify the business effect, not the response code: after action X, did Y actually change (balance, status, record). «200 OK» is not a
   check result — and neither is `success: true`, which can be a silent no-op. **Read back after EVERY write, in the same script**, not
@@ -137,8 +137,10 @@ The automator will write the test from your result without re-checking by hand. 
   that heading (`## S2 + S4 — …`), and a scenario split into parts keeps its id with a letter (`S5a`, `S5b`). `check_session.py`
   matches the brief's ids against your headings, and a scenario no heading names reads as a lost section;
 - text the user sees is quoted as RENDERED, never with the template's markup (`executor.md`);
-- **a FRONTEND candidate — its symptom is on the screen — gets ONE screenshot ON DISK, taken the moment you confirm it, as a `zoom`;
-  nothing else is saved: not the steps, not the forms along the way, not a backend candidate (its evidence is the request and the response).** Take
+- **a FRONTEND candidate — its symptom is on the screen — gets ONE screenshot ON DISK, taken the moment you confirm it, by the browser
+  tool's lossless save; nothing else is saved: not the steps, not the forms along the way, not a backend candidate (its evidence is the
+  request and the response).** A tool that writes the file itself (Playwriter: `page.screenshot({path})`) follows its adapter's
+  «Screenshots» (`references/browser/<tool>.md`) and takes only the naming and the marker from the rest of this paragraph. With Claude in Chrome take
   `zoom` with `save_to_disk: true` over the region that holds the symptom (in the screenshot's coordinates, up to ~1200 px wide): it
   returns a lossless PNG at the display's pixel ratio (one or more pixels per CSS pixel). A plain screenshot is a JPEG shrunk to the tool's image budget, and with a `scale`
   below 1 its captions cannot be read — a `scale` that cured a tiled render is never carried over to these. Copy the file the tool returns
