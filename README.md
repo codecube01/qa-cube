@@ -78,28 +78,41 @@ already filled in. It is safe to re-run at any time.
 
 ## What you get
 
-First, in the chat — the round at a glance, then what to do about it:
+First, in the chat — the round at a glance, what stayed unchecked and what would close it, then what
+to do about it:
 
 ```
-Round 2 on ACME-412, stage3. Verdict: bugs — one finding stands.
+Test results — round 2 on ACME-412, stage3
 
 🟢 FR-1 — a coupon reduces the cart total by its face value
-🟢 FR-3 — an expired coupon is refused, the message names the expiry date
-🟡 FR-4 — the order status changes, but the operator does not see it
+🟢 FR-3 — an expired coupon is refused, the message names the expiry date — was 🔴, fixed
+🟡 FR-4 — the order status changes, but the operator does not see it (known: ACME-398)
 🔴 FR-2 — a repeated submit applies the discount twice: 4 200 → 3 400
+⚪ FR-5 — coupon stacking with loyalty: no loyalty accounts on stage3
+⚪ FR-6 — the discount on a payment rollback: the worker runs once a day
 
-⚪ Coupon stacking with loyalty — no loyalty accounts on the environment
-⚪ Behaviour on a payment rollback — needs a day of waiting for the worker
+Not covered — what is needed
+🔺 Coupon stacking with a loyalty discount (FR-5) — B-17 already applies a discount twice —
+   needed: a loyalty account on stage3, five minutes of the team's time
+🔹 The discount returned on a payment rollback (FR-6) — needed: a round tomorrow, after the nightly worker
 
-…the findings, and the ready-made tracker comment…
+Verdict: bugs — one finding stands (B-17 · Critical)
+…the findings, the answer to your question, the tracker comment, what was automated, the session folder…
 
 ⚠️ Paste the comment into ACME-412 — the profile's tracker token is read-only
-💡 Create a loyalty account on stage3 and I will close coupon stacking next round
 💡 Two carts named `eval-*` were left on the environment
 ```
 
+Colours are verdicts: 🟢 pass · 🟡 partial · 🔴 fail · ⚪ not covered; past five greens they collapse into one
+line, so the rows that need reading stay on screen. Shapes are the importance of what stayed unchecked —
+🔺 high · 🔸 medium · 🔹 low — shapes on purpose, so they never read as a verdict. Icons live in the chat only:
+the report is pasted into a tracker and reads the same without them.
+
 `⚠️` means «I cannot close this without you» and is rare by rule — zero or one line in a normal
 round. `💡` is safe to ignore. Every line is an action, not a problem.
+
+The results arrive the moment the report is written, before the retro, and the session's last screen
+repeats them whole — whoever stepped away comes back to the result, not to housekeeping.
 
 Then, on disk — a folder per session, one report per session, a row in the registry:
 
@@ -119,6 +132,8 @@ docs/test-sessions/
 │   ├── 8-manual-task-2.md                 # round 2 continues the same numbering
 │   ├── 9-manual-result-2.md
 │   ├── 10-retro-2.md
+│   ├── screenshots/                       # one per frontend finding, nothing else
+│   ├── bug-reports/                       # ready-to-paste tracker tasks, only on request
 │   └── 99-report.md                       # one report per session, every round updates it
 └── 2026-08/                               # closed months are swept into archives
 ```
@@ -128,12 +143,15 @@ project and task):
 
 ```markdown
 **Source:** ACME-412 · **Current verdict (round 2, 2026-09-14):** bugs — one finding stands
+**The task's goal:** a customer pays the coupon price exactly once — not achieved, B-17
 **Method:** API + browser, logs by trace id
 
 ## What is confirmed (matches FR/AC)
 
 - **FR-1.** ✓ A coupon reduces the cart total by its face value *(round 2; checked on three carts)*
 - **FR-3.** ✓ An expired coupon is refused, and the message names the expiry date
+- **FR-4.** partial — the order status changes for the customer; the operator's list still shows the old one
+  (a known issue, ACME-398 — confirmed on this build)
 
 ## Findings
 
@@ -145,9 +163,10 @@ Fixed: B-15 · Major — the expiry message showed a UTC date to a local-time us
 
 ## Not covered (with reasons)
 
-| What | Reason | Round |
-|---|---|---|
-| Coupon stacking with a loyalty discount | no loyalty accounts on the environment | 2 |
+| What | Reason | What closes it | Round |
+|---|---|---|---|
+| Coupon stacking with a loyalty discount (FR-5) | no loyalty accounts on the environment | a loyalty account on stage3, from the team | 2 |
+| The discount returned on a payment rollback (FR-6) | the rollback worker runs once a day | a round after the nightly run | 2 |
 ```
 
 Findings are written in business language on purpose: the table is read by a developer who has
@@ -227,7 +246,9 @@ skills/qa/              the test-session engine: SKILL.md — the pipeline's pro
                         references/harness/ — one adapter per harness (how a role is launched,
                         how the user is asked, where the transcripts are),
                         templates/ — the session file skeletons,
-                        scripts/check_session.py — secrets and table checks over a session's files
+                        scripts/check_session.py — a session's mechanical checks: secrets (the
+                        round's logs and scripts included), table columns, the brief's scenarios
+                        against the result's headings, 📎 markers against screenshots/
                         scripts/session.py — file numbers, finding ids, screenshots, the monthly sweep
                         scripts/transcripts.py — the retro's numbers from the session's transcripts
 skills/qa-setup/        wiring a project in and updating its profile: interview → profile
@@ -236,7 +257,8 @@ skills/qa-day/          the digest of a day's (or a week's) sessions across proj
 agents/                 qa-analyst, qa-manual, qa-automator
 hooks/                  hooks.json + rename-session.sh — in Claude Code a «/qa <task>» session gets named by task number
                         (uses jq; where jq is absent the rename is simply skipped)
-tests/                  unit tests for qa_day.py — run by CI
+tests/                  unit tests for the scripts, the validators and the identifier check — run by CI
+.github/                CI, the validators and the identifier check (CONTRIBUTING.md)
 evals/                  behavioural cases for the engine itself — run by a human before a release
 PROFILE-CONTRACT.md     the specification of a project profile
 ROADMAP.md              what is deliberately not built yet, and why
