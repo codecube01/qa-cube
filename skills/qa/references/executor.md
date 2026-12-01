@@ -13,7 +13,7 @@ never the file without a `limit`.
 
 **Probing and measuring**
 
-- a VALID mutation refused unexpectedly → a per-field matrix in one pass (one paced probe per input field, on the round's own entity, within the brief's budget, after the snapshot), not hypotheses one at a time
+- a VALID mutation refused unexpectedly → a per-field matrix in one pass (a paced probe per field, on the round's own entity, in the brief's budget, after the snapshot), not hypotheses one at a time
 - an operation the server refused, and the theory is «maybe it was stale / cached» → before repeating it, find out where the validating side reads its data; a source that does not change between attempts cannot answer differently, and the retry only spends the expendable
 - single-use artifacts (an invite link, a one-time token, the only application in the queue) → consumed by any touch, a trial one included: work out the semantics on an expendable instance, measure on a clean one, one touch per control point; a channel that returns «the latest per key» → compare its timestamp with the clock, save each artifact under its instance's name, prove a batch distinct (`sort -u`) before measuring
 - an unknown time boundary (a TTL, a window, a deadline) → bisection from below (1 → 2 → 5 → 10 min), never long probes; many points of one TTL → a batch of untouched instances touched by a background scheduler keyed to absolute epoch times
@@ -30,9 +30,9 @@ never the file without a `limit`.
 
 - the scenario's result is visible only to the user (a chat message, an email, a screen) → side experiments that produce the same kind of observable event are deferred to the end of the observation loop, not cancelled, not squeezed in; a dropped control is named in the result as what stays an observation
 - your own precondition cannot be built (another defect blocks the path) and the requirement is a guard («the action is unavailable while …») → check it on someone else's entity already in the required state: the expected outcome is a refusal, `updated_at` before and after proves the environment untouched
-- the brief's prescribed body does not fit the operation as the schema shows it (the operation is not what the brief took it for) → do not design a «safer» body yourself on a write your role is admitted to: leave that probe, record what the schema says, flag it for the manager, go on with the rest
+- the brief's prescribed body does not fit the operation as the schema shows it (the operation is not what the brief took it for) → do not design a «safer» body yourself on a write your role is admitted to: leave that probe, record what the schema says, flag it for the manager, go on with the rest · a series widened beyond the brief → added rows checked against its bans; a foreign id as a value writes to it
 - the brief sets a gate before each write (no live run, the same build) → the gate is a call of its own whose output you read before the write goes out, never a printed check beside an unconditional write in one call; in a series the gate is code inside the write helper that stops the series on any deviation
-- your run resumes after a gap (a usage limit, a crash, hours away) while an operation you started may still have been running → no action before the object itself (its state, its last-modified) and then the system's own history say what finished, when and how, and whether anyone else acted in the gap; the gap's interval goes into the result and what ended inside it is marked «observed after the fact»; then the brief's retry rules apply unchanged. A background logger meant to cover a long operation gets a ceiling of at least its expected end plus an hour
+- your run resumes after a gap (a limit, a crash) while your operation may still be running → no action before the object itself (its state, its last-modified) and then the system's own history say what finished, when and how, and whether anyone else acted in the gap; the gap's interval goes into the result and what ended inside it is marked «observed after the fact»; then the brief's retry rules apply unchanged; a background logger's ceiling is the expected end plus an hour
 
 ## Probing and measuring
 
@@ -55,16 +55,14 @@ using it, save each one under its instance's name the moment it is fetched, and 
 the ids) before measuring on them — mixed-up instances void a whole series.
 
 **Measure an unknown time boundary (TTL, window, deadline) by bisection from below, not with «long» probes**: 1 min → 2 → 5 → 10 → onward.
-The estimate in the brief can be off by an order of magnitude; a series of long probes returns the same refusal every time and burns
-expendable instances for nothing. Many points of one TTL are measured by a batch of untouched instances: issue N in a row (taking each one
+A brief's estimate can be off tenfold, and long probes burn expendables on the same refusal. Many points of one TTL are measured by a batch of untouched instances: issue N in a row (taking each one
 right after it is issued), leave them untouched, and touch them from a background scheduler keyed to absolute epoch times, not offsets from
 its own start — one timer then covers every point to the second, and the rest of the round runs under it in parallel.
 
 **A reference value you compute yourself — a hash, a signature, a checksum, an aggregate: first self-check the primitives, then show the
 decomposition of the input, and only then compare.** Primitives are verified with a known vector (the reference hash of an empty string, an
-encoder against an encoded value from the same data) — two minutes remove a whole class of «my parser lies». The field-by-field
-decomposition of the input is printed BEFORE the comparison: a «does not match» verdict passed before the structure was taken apart is
-useless and more often points at your parsing than at the product. Precedent: a «MISMATCH» on a record's hash turned out to be a wrongly
+encoder against an encoded value from the same data). The field-by-field decomposition of the input is printed BEFORE the comparison:
+a «does not match» passed before it more often points at your parsing than at the product. Precedent: a «MISMATCH» on a record's hash turned out to be a wrongly
 posed question — the field held the full form while the hash covers a subset — and cost twenty minutes.
 
 *And where you replicate a whole artifact a client builds* (an SDK's envelope), rebuild the incident's own instance from its parts and require byte equality before a scenario rests on your copy: a copy off by one field verifies an artifact the client never sends. Precedent: a wrapped request matched the incident's bytes before the fix was judged, so the fix was confirmed in the incident's exact form, not in a lookalike.
@@ -79,8 +77,7 @@ title as «…<b>address</b>?», and the manager had to reopen the dialog to lea
 
 **An unexpected transition or refusal is not a finding until a control experiment on a deliberately clean object has been run.** You saw
 something odd on an object that went through the feature under test — repeat the same action on an object that never went through it: the
-same result means the behaviour is normal and unrelated to the feature, a different one means it is now a finding. Costs a minute, saves
-you from a false bug in the report. Precedent: a status moved to a failed terminal state on its own and looked like a regression from a
+same result means the behaviour is normal and unrelated to the feature, a different one means it is now a finding. Precedent: a status moved to a failed terminal state on its own and looked like a regression from a
 «stale value», yet it reproduced with an empty field too.
 
 *And where it contradicts a rule an earlier round recorded* («equal amounts → closes at once»), rerun that record's original values
@@ -101,8 +98,7 @@ the file was refuted by one click (the gate was there) and by one read-only call
 **Side experiments that produce observable noise are deferred to the end of the observation loop — not cancelled, not squeezed in
 halfway.** When the scenario's result is visible only to the user (a chat message, an email, a screen), any extra call of yours that spawns
 the same kind of observable event spoils their main check: keep such experiments in a list and run them once the observation loop is
-closed. An experiment did have to be dropped — write in the result which control experiment was not run and what therefore stays an
-observation rather than a contract. Precedent: re-checking a neighbouring field would have generated a seventh alert and blurred the
+closed. A dropped one is named in the result, with what therefore stays an observation rather than a contract. Precedent: re-checking a neighbouring field would have generated a seventh alert and blurred the
 observation of the merge.
 
 **A guard requirement («the action is unavailable while …») may be checked on someone else's entity on the environment — the expected
@@ -121,17 +117,19 @@ refuses stay safe and run as planned. Precedent: a brief prescribed a duplicate 
 schema showed the tenant's own onboarding accounts, the executor sent an empty list under the one role admitted to it, and the server's
 default record locked the tenant's whole interface for three days.
 
+*And a series you widen beyond the brief — a «full matrix» where it listed rows — is checked row by row against its bans before it runs.*
+An added row is a body you invented too: it passed nobody's review, and a value naming a foreign object (another record's id, a live
+instance's address) is a write against that object once accepted. Precedent: a negatives series written as a full matrix carried a row pointing the round's own placeholder at a live instance the brief forbade; only the server's refusal stopped it.
+
 **A gate before each write is a call of its own, read before the write goes out; in a series it lives inside the write helper.** The
 brief's gate (no live automated run, the build unchanged) exists to stop the write, and a gate printed in the same call as an
-unconditional write reports after the fact: the write has already gone out under the condition the gate was there to catch. So the first write is preceded by
-the gate alone, its output read; and a series of writes does not lean on your discipline call after call — the helper that performs each
-write runs the gate first and stops the whole series on any deviation, recording what had already been written. Precedent: an executor ran
+unconditional write reports after the fact, the write already out. So the first write is preceded by
+the gate alone, its output read; and in a series the helper that performs each write runs the gate first and stops the whole series on any deviation, recording what had already been written. Precedent: an executor ran
 the gate and the round's first write in one call and read only afterwards that the backend had been redeployed a minute earlier; the
 series that followed, with the gate inside its helper, stopped itself on the next redeploy before writing and resumed on the new build.
 
-**A run that resumes after a gap first reconstructs the gap, and only then acts.** The run is not continuous: a usage limit, a crash or
-a pause of hours can cut you off while an operation you launched keeps going on the environment. Your memory then ends at the last thing you
-saw, and acting on it — retrying a step, asking for the next click — may duplicate a write or skip a result. Read the object first, its
+**A run that resumes after a gap first reconstructs the gap, and only then acts.** A usage limit, a crash or hours away can cut you off
+while your operation keeps running; acting on memory — a retried step, the next click — may duplicate a write or skip a result. Read the object first, its
 state and its last-modified, since a history shows only what its own process did; then the system's own history (the orchestrator's
 workflow list, the operation's status, the journal) for what finished, when and with what outcome, and for foreign actions inside the gap
 (the manager's side of the same rule: `manual-brief.md`, «A round that resumes after a CALENDAR WAIT»); record the interval and mark

@@ -10,7 +10,9 @@ Six rules the engine states in prose and, until now, asked an agent to honour by
 - **no secret value goes into a session file.** The rule is repeated in four instructions because an
   instruction is the only thing that ever enforced it — and session folders are committed into the
   customer's repository and backed up off-site. A regex is not a guarantee either, but it is the kind
-  of check that never gets tired on the ninth file of the round.
+  of check that never gets tired on the ninth file of the round. A folder target scans the round's
+  data files too (request logs, captured bodies, step scripts — `DATA_SUFFIXES`) for this rule alone,
+  and a key counts quoted as well (`"secret": "…"`), since a logged request body is JSON.
 - **a table survives being copied into the tracker.** Step 6 says it outright: every row carries the
   same number of `|` as the separator row. A stray bar inside a cell shifts the columns and the
   damage is invisible in a rendered preview — the row simply reads as if the author wrote it that way.
@@ -76,11 +78,13 @@ MASKED = re.compile(
 )
 
 # A value assigned to a secret-shaped key. The key list is deliberately short: every extra word costs
-# a false positive on prose, and prose is what session files are mostly made of.
+# a false positive on prose, and prose is what session files are mostly made of. A key may follow an
+# underscore (`access_token`, `client_secret`): `\b` alone sees no word boundary there, and those are
+# exactly the keys an OAuth request log carries.
 ASSIGNED = re.compile(
-    r"""(?P<key>\b(?:password|passwd|pwd|secret|token|api[_-]?key|access[_-]?key
+    r"""(?P<key>(?:\b|(?<=_))(?:password|passwd|pwd|secret|token|api[_-]?key|access[_-]?key
         |private[_-]?key|authorization|credential)s?\b)
-        \s*[:=]\s*
+        ["']?\s*[:=]\s*       # a quoted key too: `"secret": "…"` in a JSON log or a dict in a helper
         (?P<value>\S+)""",
     re.X | re.I,
 )
@@ -113,7 +117,7 @@ def scan_secrets(lines: list[str]) -> list[tuple[int, str]]:
             if pattern.search(line):
                 out.append((n, f"looks like {what} — mask it and keep the value in the profile's `secrets` source"))
         for match in ASSIGNED.finditer(line):
-            value = match.group("value").strip("`'\",;)")
+            value = match.group("value").strip("`'\",;)]}")
             if MASKED.match(value) or value.startswith("<") or value.endswith(">"):
                 continue
             if not CREDENTIAL_VALUE.match(value):
@@ -454,6 +458,33 @@ def scan_folder(folder: Path) -> list[str]:
             for n, names in sorted(by_number.items()) if len(names) > 1]
 
 
+# What a round writes beside its markdown: request logs, captured bodies, step scripts. Only the
+# secrets scan applies to them — a request body logged whole carries the credential it sent even when
+# the response was masked. Precedent: a helper masked `secret` in responses but logged the webhook
+# subscription's request body as sent; the folder check read only `*.md` and passed. A served bundle
+# saved for dating the build is not the round's own text and is skipped by size.
+DATA_SUFFIXES = {".json", ".jsonl", ".txt", ".log", ".csv", ".py", ".js", ".sh"}
+DATA_MAX_BYTES = 1_000_000
+
+
+def check_data_file(path: Path) -> list[str]:
+    try:
+        lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
+    except OSError as exc:
+        return [f"{path}: cannot read — {exc}"]
+    return [f"{path}:{n}: {message}" for n, message in scan_secrets(lines)]
+
+
+def collect_data(targets: list[str]) -> list[Path]:
+    out: list[Path] = []
+    for target in targets:
+        path = Path(target).expanduser()
+        if path.is_dir():
+            out.extend(sorted(p for p in path.rglob("*") if p.is_file() and p.suffix in DATA_SUFFIXES
+                              and "__pycache__" not in p.parts and p.stat().st_size <= DATA_MAX_BYTES))
+    return out
+
+
 def collect(targets: list[str]) -> list[Path]:
     out: list[Path] = []
     for target in targets:
@@ -469,14 +500,15 @@ def collect(targets: list[str]) -> list[Path]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Mechanical checks over a qa-cube session's files.")
-    parser.add_argument("targets", nargs="+", help="markdown files, or a session folder")
+    parser.add_argument("targets", nargs="+", help="markdown files, or a session folder (its data files scanned for secrets alone)")
     parser.add_argument("--max-cell", type=int, default=MAX_CELL, help=f"table cell limit (default {MAX_CELL})")
     parser.add_argument("--min-sections", type=int, default=MIN_SECTIONS, help=f"default {MIN_SECTIONS}")
     parser.add_argument("--no-structure", action="store_true", help="skip the section-count check")
     args = parser.parse_args()
 
     files = collect(args.targets)
-    if not files:
+    data_files = collect_data(args.targets)  # a logs folder holds no markdown and is still scanned
+    if not files and not data_files:
         print("note: nothing to check")
         return 0
 
@@ -488,6 +520,9 @@ def main() -> int:
     for path in files:
         problems.extend(check_file(path, args.max_cell, 0 if args.no_structure else args.min_sections))
         notes.extend(question_notes(path))
+    for path in data_files:
+        problems.extend(check_data_file(path))
+    files = files + data_files
 
     if notes:
         print("Questions raised in the file — each one answered, or carried into the closing open questions?\n")

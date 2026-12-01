@@ -10,7 +10,7 @@ project's tooling stays in its profile.
 - time and processes — no `timeout`, a stop by PID, a background task judged by its artifact, a wait as a bounded foreground poll (its end as leaving the pending set, an exact second, an absolute moment, the harness's limit), the lid and the power source, a monitor buffered by its last stage
 - helpers — a temp file unique to the call, no helper named after a standard-library module, path arguments resolved before `cd`
 - zsh — no word-splitting, words starting with `=`, unmatched globs, tied and read-only parameters, a colon after a variable
-- secrets and files — a secrets file or a foreign dump read by structure or a whitelist, a non-ASCII source written with a coding line, files written by Write/Edit at absolute paths, no secret on argv, a `\uXXXX` in a tool's JSON
+- secrets and files — a secrets file or a foreign dump read by structure or a whitelist, a non-ASCII source written with a coding line, files written by Write/Edit at absolute paths and commands in a shape the permission check parses (no `cd` chain, no `$(…)`), no secret on argv, a `\uXXXX` in a tool's JSON
 
 ## The pitfalls
 
@@ -106,9 +106,11 @@ project's tooling stays in its profile.
   The same goes for a request BODY with nested quotes or non-ASCII text: it is written to a file and passed by path, never through argv —
   keep argv for one-line reads.
 - **A file the round produces — a request body, a helper, a line of the result — is written by the Write/Edit tool at an ABSOLUTE
-  path, never by a shell redirect; and a shell command carries no `cd $VAR` and no zsh expansion flags (`${(U)x}`, `${=r}`, `set -A`).**
+  path, never by a shell redirect; and a shell command carries no `cd` chained before it, no `$(…)` substitution, no multi-line argument
+  with nested quotes and no zsh expansion flags (`${(U)x}`, `${=r}`, `set -A`) — a tool's code goes in a file passed by path.**
   The harness's permission check reads each command statically: an overwrite (`> file`) whose target it cannot resolve — a relative
-  name after `cd` into a directory held in a variable — or an expansion it cannot parse reads as a possibly destructive command, and
+  name after `cd` into a directory held in a variable — or a shape it cannot parse (a `$(…)`, a multi-line quoted argument, a zsh
+  expansion flag) reads as a possibly destructive command, and
   the round stops on a manual approval the user may not be watching. The fix is the shape, not an allow-list, since the check is on the
   form of the command rather than its name: literal absolute paths, one helper call or a loop over literal names per command, labels
   passed verbatim or computed inside the script. Precedent: an executor built eight request bodies per call with `cd $DIR; echo … > x.json`

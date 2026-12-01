@@ -31,7 +31,7 @@ is in `templates/2-manual-task.md`.
 - the scenarios are about an entity's states → one recon request answers whether an instance of each state exists on the environment; «all in one state» turns half the plan into substituted reads, and that is the manager's call · a fixture-selection condition the brief answers with STOP → evaluated by the manager at preflight with the same query, so the brief arrives with the fixture chosen; a fixture named to the user as available → confirmed by one read first
 - the order of the scenarios → the order of what DIES WITH THE ACCESS (the «Session-bound» column): a batch capture into the result file within the first few calls, the interactive part under a periodic access check; the session-bound contour's interactive scenarios outrank the independent contour's snapshots; the reading list is split the same way; a bulk source is dumped ONCE and queried locally
 - the waits in the brief exceed an hour → the «Waits over an hour» slot says whether isolated environments may run in parallel
-- a hypothesis about flakiness or survivability → the «Control instance» slot (one instance, polled rarely, experiments elsewhere) and the «Expendables» slot (minimum per scenario + 1 control + 1 transient, the unit is what is actually spent, restorations count)
+- a hypothesis about flakiness or survivability → the «Control instance» slot (one instance, polled rarely, experiments elsewhere) and the «Expendables» slot (minimum per scenario + 1 control + 1 transient, the unit is what is actually spent, restorations count) · a PAID call to a third party → counted by the outgoing request the sending system's own log shows, and the brief's stop rule keyed to that request, never to the result the product records
 - a round about appearance in the user's own environment → the «Window and focus» slot settled at preflight: resizing yes/no, the focus never taken programmatically, the user does not work in the environment until the round ends
 - the launch comes after a WAIT on the environment, or after a planning pass long enough for the thread to move (reviewers included) → re-read the task's thread in the same breath as the launch (the «Requirements read as of» slot carries the time of THAT read, never of step 1's)
 
@@ -64,19 +64,19 @@ is in `templates/2-manual-task.md`.
 **A retest round** — the template's «Retest» section, filled in
 
 - the build's fingerprint → an item of the brief, taken first, last and after any anomaly; a negative («development must confirm the fix is in the build») is a full result, and acceptance requires the version the run exercised; «nothing has changed» is a claim it cannot establish — one behavioural probe of the previous round's sharpest finding does, before any measurement is inherited
-- a round resuming after a calendar wait → read the OBJECT and its last-modified first, never the process's history; sweep the whole waiting interval
+- a round resuming after a calendar wait → read the OBJECT and its last-modified first, never the process's history; sweep the whole waiting interval · what it reuses (helpers, series logs) → saved into the session folder by the seeding round and named by that path, never the scratch directory · a moment known in advance → the round launched at it by the harness's scheduler, the series keyed to absolute times
 - a retest → check that the observation path itself is still alive, and rest the verdict on the final artifact, never an intermediate UI state
 - the finding is about the client's reaction → retest on substituted responses, the real refusal once as the control, not on expendables; a substituted success carries the real response's shape (the ids the contract returns), never `{}`
 - the retest verdict → scoped to what the FIX was asked to do, quoted verbatim; a defect beyond that scope is a new finding with its own id; a fix whose own CONDITION leaves out part of the inputs the finding named is partial — the finding stays open, narrowed, under its id; a fix that RAISES a bound (a list's limit, a polling window) is such a condition, and the plan never pre-acquits what lies past the new bound by today's data
 - a previous finding quoted into the brief → say whether each value is a raw enum or a caption on screen; a control the fix RENAMES or merges (a filter option, a status caption) → the previous round's raw request value per option goes into the retest table
 - what recon says is fixed → write out «what remains» too; it comes back as a separate finding, not a doubt
-- the surfaces the round will look at → the findings already filed against them, this task's and the neighbours', named with their ids
+- the surfaces the round will look at → the findings already filed against them, this task's and the neighbours', named with their ids · a finding that decides a scenario's outcome → in that scenario's «Expected effect» cell, beside the requirement's expectation, with its last measured actual
 - a retested property that appears late in the flow → the «An unforeseen failure earlier in the flow» slot says what such a failure gets: reproduced bare twice (one after a quiet interval) and kept as a candidate, then the checks on a scaffold that removes only that obstacle, every result marked
 - a discrepancy found passively → dated, or reproduced by a fresh action of the TARGET operation alone (re-syncing operations forbidden for the check), before it is called live; a value stored at the moment of an event confirms no fix either way → secure a fresh carrier
 
 **While the executor is running**
 
-- any message to a working executor → dates the state of the environment («as of HH:MM, verify and work from the actual state»), never asserts it; relaying an answer to a pause, its HH:MM is read off a clock when the message is written, never estimated, and an answer past a deadline the pause rested on says so; a scenario taken out of scope keeps the evidence already obtained
+- any message to a working executor → dates the state of the environment («as of HH:MM, verify and work from the actual state»), never asserts it; a PAUSE the user asks for → the message has the executor close the round's live operations first, or list each with the time its timer runs out, since a pause turns them into records left behind; relaying an answer to a pause, its HH:MM is read off a clock when the message is written, never estimated, and an answer past a deadline the pause rested on says so; a scenario taken out of scope keeps the evidence already obtained
 - **The observation channel** — no finding rests on an observation taken while the channel was degraded; it is a candidate, re-measured once the channel is healthy: a degraded channel (a background window, a throttled tab, a stale cache) → still produces output, and an automation tab is such a channel for the whole round, so the brief promises no width · an instrument → armed in the SAME call as the action, and exercised on your own object before an empty log means anything · a tool that reports success → read the state back, and «not covered, the tool does not work» instead of variants · a tool that BREAKS the channel → banned outright, not retried · the health stamp → taken in the same call as the numbers it certifies; an expendable attempt under a dying session is packed the same way (only a mutation shape the classifier already passed this round; refused once, split from then on) · a shared resource → addressed by the id the tool handed you, never by a substring · the browser itself refuses the channel (repeated downloads) → the control and the capture at the source
 - a dead READ channel plus an irreversible action → the carrier is preserved, not spent: the action is deferred with the object, its state and the recipe recorded
 - the tooling fails, not the product → «N attempts at an interval, then escalate» written in the brief, the thresholds from the profile
@@ -100,6 +100,7 @@ is in `templates/2-manual-task.md`.
 - an observation about an environment INCIDENT → dated to the minute and re-checked with one request before the report
 - an orchestrator step reported COMPLETED → a fact about the backend, not the product's state: the verdict rests on the product's own read, each store checked separately; a derived store's gap equal to the operations still in flight is compared again once they settle, never filed as a divergence
 - the numbers in the case → reconciled against the numbers in the measurements
+- a screenshot cited as a finding's evidence → opened and looked at before the id is assigned: it shows the claimed state, both sides of a comparison where the finding is one; a picture that shows the after-state, or one side only, goes back to the executor while its tab is alive
 - before the findings are locked → search the tracker again by the OPERATION's name and the REQUIREMENT's subject, read what the entry found CLAIMS, and search what the round left UNCOVERED the same way
 
 **A finding of the shape «the control does nothing»**
@@ -313,7 +314,13 @@ is what preflight does, and learns, before the brief is written.
   five was spent exactly as planned, the one outcome nobody had foreseen then needed a control, and the executor took it as a sixth, over
   budget; the transient term — a budget of «2 + 1 spare» came out at exactly zero, and had the last expendable burned on a browser-extension
   transient, the last scenario would have gone uncovered; the restoration — a budget of six status changes closed at exactly six only
-  because the last negative probe happened to return the fixture to a sensible value on its way;
+  because the last negative probe happened to return the fixture to a sensible value on its way.
+  *And where the unit is a PAID call to a third party,* it is counted by the request the sending system's own log shows going out, and the
+  brief's stop rule («stop at the first technical failure») is keyed to that same request: the product may answer on the vendor's behalf
+  without calling it — a refusal it composes itself, in the vendor's name and the vendor's verdict format — and a counter or a stop rule
+  read off the recorded result then fires on calls that never happened. Precedent: a brief put its stop rule on the first paid call by
+  the manual path; that path never reached the vendor (the product answered «a required field is missing» itself), the first real
+  request went out three scenarios later, and two of the three calls the counter charged were never made;
 
 - **On a round about APPEARANCE, «may the executor resize the window and take the focus» is a load-bearing condition of the whole round
   — the «Window and focus» slot, settled with the user at preflight, before the scenarios are sliced.** The user shares the environment the
@@ -815,6 +822,20 @@ section states the rule.
   terminal result, while the request itself had been failed two days earlier by a restarted worker replaying old jobs — found half an
   hour of verdicts later, and the executor's retro asked for exactly this inversion.
 
+  *And what the resuming round reuses — the previous round's helpers, its series logs — is named by a path inside the session folder.*
+  The harness's scratch directory does not outlive the wait: a restarted conversation or a routine cleanup empties it, and a brief that
+  says «reuse the helpers of round N» then points at nothing. So the round that seeds a long wait saves what a later round will need into
+  the session folder before it ends, and the resuming brief names those paths. Precedent: a collection round three days after the
+  seeding found the scratch directory cleared by a restarted conversation; the brief still said «reuse», the executor rewrote the
+  helpers from the result files, and the raw series logs of three earlier rounds survived only as the excerpts quoted in their results.
+
+  *And a resumption whose moment is known in advance is started AT that moment by the harness's scheduler, not by whoever remembers.* A
+  deadline, a timer, an expiry fixed when the fixture was created gives the collection its window to the second; the round is launched
+  minutes before it (the adapter's «A round at a set time»; a harness without a scheduler — the user is given that minute to start it),
+  and its series is keyed to absolute times around the moment. Precedent:
+  three collection rounds spread over three days were each launched by a one-shot schedule minutes before their deadlines, and every
+  resolution point landed inside its window.
+
 - **On a retest, first check that the observation path itself is still alive, and rest the verdict on the final artifact rather than on
   an intermediate UI state.** A «symptom of the defect» goes stale together with the build: the symptom was «zero checkboxes ticked
   while storage is non-empty», and on the fixed build the dialog started closing by itself — a DOM snapshot taken during the closing
@@ -893,6 +914,12 @@ section states the rule.
   two of its observations (an untranslated back button and a raw driver error in a failure message) had been filed by neighbouring
   sessions — its retro asked for exactly this line.
 
+  *And a filed finding that decides a scenario's outcome goes into that scenario's «Expected effect» cell, not only into this list.*
+  Written apart, the two read as a contradiction — the cell expects what the requirement says, the list says the build does otherwise —
+  and the executor has to work out which one the verdict is measured against. The cell carries both: «by the requirement — X; by finding
+  <id>, last measured <date> — Y». Precedent: a brief expected a request to show the «expired» status while listing, two items away,
+  the open finding that the status never changes; the executor reconciled them itself and its retro asked for the single cell.
+
 - **A retested property that appears LATE in the flow gets a line for an unforeseen failure EARLIER in it.** A file name, a message, a
   column all sit after the reads that build the result, and an obstacle nobody anticipated can stop the flow before them: the gateway
   throttles the burst of reads the feature makes, a dependency refuses once. Both outcomes are needed and neither cancels the other, so
@@ -920,6 +947,13 @@ section states the rule.
   in the same message, so the executor re-reads the access before anything else. Precedent: a manager relayed «clicked, at about HH:MM»
   from memory; the executor's recorder showed the click 75 minutes later, after the session the pause was sized against had expired —
   only the client's own retry after a silent renewal kept the expendable from being spent on a `401`.
+
+  *And where the user asks for a PAUSE,* the message has the executor close the round's live operations before it stops — or list each
+  with the moment its timer runs out — because a pause of unknown length turns every open operation into a record the round leaves
+  behind, judged against the automated runs' preconditions («What goes into the brief», the «harmless write» line) — the in-flight
+  counterpart of disarming a shared fixture at its scenario's end («A fixture that changes SHARED behaviour»). Precedent: a pause
+  asked for mid-round lasted three days; the message only asked for the live objects to be recorded, and two of them held a shared
+  reserve the whole time, breaking an automated run's «no live record of that kind» precondition until the resumed round cleaned up.
 
 ### The observation channel
 
@@ -1063,6 +1097,15 @@ section states the rule.
 - **reconcile the numbers in the case against the numbers in the measurements**: the executor writes the case's preconditions before
   finishing the measurement, and a draft value stays behind in the case. Precedent: «TTL ≈600 s» in the case against the ≈300 s measured in
   the same result.
+
+- **A screenshot cited as a finding's evidence is opened before the id is assigned.** The executor names the screenshot when the candidate
+  is written, and the capture may have landed a moment later than the state it was meant to hold — a transient state already gone, or one
+  side of a comparison only. The text of the result is right and the picture contradicts it; the person filing the bug attaches the picture
+  and the developer reads the contradiction first. Look at each one; a miss goes back to the executor at once, while its tab and its
+  substitution recipe are alive, with the instruction to re-read the state in the same call as the capture (`browser-techniques.md`,
+  «A race the real network is too fast to produce», its rider on a state to be photographed). Precedent: the screenshot of a «shows empty while loading» finding showed the
+  loaded table; the executor re-took it within two minutes, and its review of the other ten found two that showed one side of their
+  comparison.
 
 - **Before the findings are locked, search the tracker twice more: by the OPERATION's name and by the REQUIREMENT's subject.** The step-1 search (`planning.md`, «The tracker is searched at step 1») was run on what the round expected to find; by acceptance you know the endpoint, the mutation and the field the evidence actually names, and those are the words somebody else's entry is titled in — often under the wrong area or a neighbouring contour, which is why a search on your own business wording missed it and the report is about to hand the customer a duplicate. **And when the entry is found, read what it CLAIMS**: a discrepancy between «the check exists, its list is just wider» and your executor's «there is no check at all» is not phrasing but a gap in the round — settle it with one more probe before the report goes out. The subject search pays differently: a requirement phrased as «… according to the spec» delegates its content to a neighbouring task, and that task's comments are where the decision lives. Where it sits in a testing status and its own item was explicitly descoped («we asked to skip this one»), the finding changes shape entirely — not «nobody wrote the requirement» but «two tasks contradict each other, one of them is being accepted right now», which is a different sentence to the customer and a different fix. Name both tasks in the cell. **The same two searches also pay on what the round could NOT close** — an item heading for «not covered» is searched by the operation that was supposed to answer it, because a neighbouring task's requirements routinely state the rule the round was trying to measure. That does not make the row disappear: the measurement is still missing. It changes what the row says, from «our oracles do not reach this» to «the requirement says X happens at moment Y, we observed that moment and X did not happen there» — which is an answer the customer can act on, assembled from a document that was one query away. Precedent: a «new» finding had been filed five weeks earlier under a title naming the wrong contour; in the same way a fork written up as unverifiable for want of a vendor's billing became evidence once a neighbouring task's user story, found by the operation's subject, said the feature switches on when a record is CREATED there — which the round had measured this operation does not do.
 

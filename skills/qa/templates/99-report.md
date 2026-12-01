@@ -15,6 +15,7 @@ _A living document: one per session, every round updates it in place. The sectio
 ## What is confirmed (matches <FR/AC>)
 
 - **<FR-1>.** ✓ <what exactly was checked and which effect confirmed it> *(round N; caveats about the limits of the check — in italics)*
+- **<FR-2>.** partial — <which half held, which failed, and the finding behind it> <a `partial` in the executor's table is never a ✓ bullet with its caveat in italics>
 
 ## Findings
 
@@ -52,9 +53,9 @@ _A living document: one per session, every round updates it in place. The sectio
 
 ## Not covered (with reasons)
 
-| What | Reason | Round |
-|---|---|---|
-| <scenario/requirement> | <why: no access, needs a second artifact, requires a day of waiting> | <N> |
+| What | Reason | What closes it | Round |
+|---|---|---|---|
+| <scenario/requirement, or a group sharing one cause> | <why, as measured: no access, needs a second artifact, requires a day of waiting, «X never appeared in N tries»> | <whose action, its price> | <N> |
 
 ## Automation
 

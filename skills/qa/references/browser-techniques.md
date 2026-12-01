@@ -20,10 +20,10 @@ Pitfalls and the full recipes, by topic, below.
 
 ## Contents
 
-- the page-scripting sandbox and its limits — the call budget, a timed-out call, native dialogs, what survives navigation, extension injection, a page without the app, a slow channel told from a broken tool
+- the page-scripting sandbox and its limits — the call budget, a timed-out call, native dialogs, what survives navigation, extension injection, a page without the app, a slow channel told from a broken tool, the browser's locale substituted in the page
 - what is printed — derived values only, access never, a large text compared rather than printed
-- intercepting, replaying and substituting network — the logger, the client cache, the fail-closed wrapper, a read that writes and a third-party beacon past a method filter, one delayed response to induce a race, WebSocket frames
-- component-library interaction — clicks that silently do nothing, tabs, options, modals, forms, icon-only controls, text clipped by an ellipsis
+- intercepting, replaying and substituting network — the logger, the client cache, the fail-closed wrapper, a read that writes and a third-party beacon past a method filter, one delayed response to induce a race or hold a state for a screenshot, WebSocket frames
+- component-library interaction — clicks that silently do nothing, tabs, options, a tooltip's keyboard path, modals, forms, icon-only controls, text clipped by an ellipsis
 - the hidden tab — timer throttling, rendering, tooltips, toasts, viewport width, an expired session that still shows data
 - downloads — the browser's own block on repeated downloads, and capturing the file at the source
 - bundle and route discovery — the served bundle as a source, chunks, dictionaries, table columns, routes, the stale bundle (a white page, or the previous build rendered whole), the fingerprint read from a foreign origin
@@ -43,6 +43,14 @@ Pitfalls and the full recipes, by topic, below.
 - **A full id is never reconstructed from a truncated one.** Tables and your own `slice(0, 8)` summaries show ids cut short; a tail
   «remembered» into a UUID answers `not found` and burns the call. Put full ids into `window.__ids` (or `localStorage`, if a navigation lies
   ahead) at the moment the list query returns them, and print only the short form **to the console** — the result file still gets every id whole (`qa-manual`'s rule): print it character by character (`.split('').join(' ')`) where the filter cuts it, or fetch it from the shell.
+- **Independence from the browser's locale is measured by substituting it IN the page when the tool cannot override it**: an init script
+  that redefines `navigator.language(s)`, the default locale of `Intl.DateTimeFormat` / `Intl.NumberFormat` and the `toLocale*` methods,
+  gated by a `localStorage` key of the run — setting, switching and removing a locale is then one reload each, with no init scripts piling
+  up. Every switch is controlled in the same call by `new Date(Date.UTC(…)).toLocaleString()`: a lever whose control still prints the
+  default proves nothing. It reaches the page's own formatting, not the browser's — and the time zone not at all (`Date` methods without a
+  zone argument keep the system's), so «does not depend on the browser's time zone» stays «not covered — method» unless the system zone is
+  changed. Precedent: the tool's locale and time-zone overrides were refused; the gated script switched two locales over nine screens and
+  was removed by one reload.
 - **On macOS there is no PIL — crop and scale with `sips`**: `sips -g pixelWidth -g pixelHeight in.png` first, then `sips -c <h> <w> --cropOffset <top> <left> in.png --out out.png`, `sips -z <h> <w>` to upscale. Without the size a crop misses the region.
 
 ## What is printed
@@ -73,6 +81,10 @@ Pitfalls and the full recipes, by topic, below.
 
   *And a filter by METHOD misses a read that writes* — a landing or redirect GET that records state on the first visit (the client binding, the opening of the flow), and a telemetry beacon that carries the page's ids to a third party. A round promised «nothing reaches the environment» names the application's writing GETs (the knowledge base, the domain docs) in its routes and blocks third-party beacons; the oracle of «nothing went out» is the route handler's own journal, since a request listener sees substituted requests too. Precedent: a zero-mutation round on fictitious ids blocked every non-GET; its executor noticed the landing GET, documented as binding the client on first visit, and an error tracker's beacon carrying the fictitious id — neither was in the brief.
 - **A race the real network is too fast to produce (a stale response landing after a newer one) is made deterministic by the spy's `fetch` wrapper delaying ONE response**, selected by operation and variables, with the delay written next to the verdict — a pass under it is a pass, a defect under it is stated with the delay that provoked it.
+  *And where the delay holds a STATE to be photographed* (a loading or a false empty state), it is set well above the capture's own time —
+  a screenshot through the tool can take seconds — and the state is read from the DOM in the same call before and after the capture; a
+  capture that lands after the delayed response shows the loaded screen while the result claims the transient one. Precedent: a 10-second
+  delay produced a screenshot of the loaded table under a «shows empty while loading» finding; re-taken under 25 seconds.
 - **Substituting persisted state does not reach the copy the application already holds in memory.** Rewriting an expiry or a flag in `localStorage` leaves a hook that read it at mount working on the old value; the background tick arrives on its own schedule. Such a substitution is at most an accelerator with an explicit «did it take» control — a verdict resting on it rests on a coincidence; the verdict comes from waiting for the real tick.
 - **A WebSocket logger is a patch of the PROTOTYPE** — `WebSocket.prototype.send`, `.addEventListener` and the `onmessage` setter. Client libraries capture the constructor at bundle init, so a wrapper over `window.WebSocket` installed after load stays empty while the subscription works. A tool with a socket event outside the page logs from there instead (`browser/<tool>.md`, «Network»).
 - **Neighbouring screens are read in a second tab** while the first holds a live subscription or observer — an SPA transition away closes the subscription in the most interesting window.
@@ -82,6 +94,11 @@ Pitfalls and the full recipes, by topic, below.
 - **Clicks by an accessibility `ref` inside modals, dropdowns and tabs of headless libraries (Radix and the like) often do nothing, while the tool reports «Clicked».** Order of attempts: a native `element.click()` from a page script (buttons, menu items), then coordinates from a fresh screenshot; pick options with `querySelector('[role="option"],[role="menuitemradio"]')` + `click()`. An option outside the visible part of a scrolled list is not selected by a mouse click and typing does not search it — select by keys (`ArrowDown` / `End` / `ArrowUp`, then `Enter`), reading `data-highlighted` before the `Enter`. Verify the result, never the intent — a state attribute or a screenshot after every step.
 - **Tabs (`[role="tab"]`) ignore a native `click()`, and which substitute works changes with the library's build.** Order of attempts, each controlled by reading `data-state` before and after: dispatch `pointerdown → mousedown → pointerup → mouseup` with `{bubbles: true, cancelable: true, pointerId: 1, isPrimary: true}`, then `click()`; where that leaves the tab `inactive`, `element.focus()` — tabs in automatic-activation mode switch on focus (not reliably: seen working in one of two attempts); then a real click by coordinates from a fresh screenshot. A recipe that worked in a previous round is a first attempt, not a guarantee. Precedent: the pointer sequence a case prescribed stopped switching tabs after a frontend redeploy; `focus()` and a real click did.
 - **A tooltip on a disabled control opens on `pointerenter`/`pointermove` dispatched on its wrapper** — the tool's hover misses a covered target.
+- **A tooltip's keyboard path is measured by real Tab presses from the preceding control that has no tooltip.** A scripted `focus()` on a
+  neighbouring trigger followed by Tab reads as «opened, then closed»: the library closes the previous tooltip over the opening of the next.
+  And where the Tab scrolls an `overflow` container to reach the trigger, the library closes the tooltip on that scroll — a real defect,
+  stated with the window width and the scroll offset it took. Precedent: two calls spent on a false «closed» before the real key sequence
+  separated the harness's artefact from the scroll-closing one.
 - **Opening a dropdown or a side drawer shifts the layout** (a drawer can even change the frame size — «The hidden tab», viewport): the «fresh screenshot» for picking an option or a field is the one taken AFTER that dropdown or drawer opened; check the selected value before submitting.
 - **Any change of markup voids remembered coordinates** — a changed select, a reopened modal (forms often keep their error block after «Cancel», shifting every field). Re-take `find` or a screenshot and click the fresh target. **Any navigation or reload voids every `ref` taken before it** — a click on a dead ref still reports «Clicked on element» and lands nowhere, with no sign of invalidity.
 - **A disabled control often has no handler at all** — removing `disabled` achieves nothing; check the handler's presence (`memoizedProps.onClick` on the React fiber) before building on it, and prefer substituting the READ so the application enables the control itself.

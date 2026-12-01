@@ -132,6 +132,24 @@ class Version(unittest.TestCase):
         self.assertEqual(ce.version_problems([], "0.1.1", "0.1.1", False), [])
 
 
+class ChangelogSections(unittest.TestCase):
+    OLD = "## [Unreleased]\n\n- a\n\n## [0.1.1] — 2026-01-01\n"
+
+    def test_a_section_for_a_patch_bump_is_caught(self):
+        new = "## [Unreleased]\n\n## [0.1.2] — 2026-01-02\n\n- a\n\n## [0.1.1] — 2026-01-01\n"
+        found = ce.changelog_section_problems(self.OLD, new, "0.1.3")
+        self.assertEqual(len(found), 1)
+        self.assertIn("[0.1.2]", found[0])
+
+    def test_the_release_section_matching_plugin_json_is_quiet(self):
+        new = "## [Unreleased]\n\n## [0.1.3] — 2026-01-02\n\n- a\n\n## [0.1.1] — 2026-01-01\n"
+        self.assertEqual(ce.changelog_section_problems(self.OLD, new, "0.1.3"), [])
+
+    def test_lines_under_unreleased_are_quiet(self):
+        new = "## [Unreleased]\n\n- a\n- b\n\n## [0.1.1] — 2026-01-01\n"
+        self.assertEqual(ce.changelog_section_problems(self.OLD, new, "0.1.3"), [])
+
+
 class RulesIndex(unittest.TestCase):
     HEAD = "# C\n\n## Contents\n\n**Every line below is the rule.**\n\n**Group**\n\n"
     def test_a_line_without_an_arrow_is_caught(self):

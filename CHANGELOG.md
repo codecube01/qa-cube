@@ -11,6 +11,48 @@ section gathers everything since the previous one.
 
 ## [Unreleased]
 
+## [0.19.117] — 2026-12-01
+
+### Added
+
+- **The validator refuses a CHANGELOG version section that is not a release** (`check_engine_edits.py`): a section added under a
+  number other than `plugin.json`'s is a patch bump, and its lines belong under [Unreleased].
+
+### Changed
+
+- **A paid call to a third party is counted by the request the sender's own log shows going out** (`manual-brief.md`, the «Expendables»
+  line): the brief's stop rule is keyed to that request, not to the result the product records in the vendor's name.
+- **A pause the user asks for mid-round closes the round's live operations first** (`manual-brief.md`, «any message to a working
+  executor»), or lists each with its timer: a long pause turns them into records left behind.
+- **The chat delivery carries a block «Not covered — what is needed» right under the status list** (`SKILL.md`, steps 6.5 and 8): one
+  line per uncovered item, sorted by an importance mark (🔺 · 🔸 · 🔹), naming whose action closes it; the report's table gains that column.
+- **`check_session.py` scans a folder target's data files for secrets** (request logs, captured bodies, step scripts), quoted and
+  `_`-prefixed keys included (`"access_token": "…"`); acceptance runs it over the result plus the round's log folders (`SKILL.md`, step 4).
+- **A probe series the executor widens beyond the brief is checked row by row against the brief's bans** (`executor.md`, the
+  line on an operation that is not what the brief thought): a value naming a foreign object is a write against it once accepted.
+- **A race burst's legs go out with no throttle-retry** (`planning.md`, «a race on a GUARD»; `agents/qa-manual.md`): a retried
+  `429` leg turns the race into a sequence that reads like a working guard — the pair is replayed instead.
+- **Locale independence is measured by a key-gated in-page locale substitution** (`browser-techniques.md`); a tooltip's keyboard path
+  by real Tab presses; a delay that holds a state for a screenshot is set above the capture's own time.
+- **Acceptance opens every screenshot cited as a finding's evidence before the id is assigned** (`manual-brief.md`).
+- **A red flag for drifting out of the session's language** in short status lines between steps (`SKILL.md`, «Red flags»).
+- **A round resuming after a calendar wait reuses only what the session folder holds, and starts at the known moment** (`manual-brief.md`):
+  the collection round is launched by the harness's one-shot scheduler — the Claude Code adapter gains «A round at a set time».
+- **A filed finding that decides a scenario's outcome goes into that scenario's «Expected effect» cell** beside the requirement's
+  expectation, with its last measured actual (`manual-brief.md`).
+- **Every verdict row of the report is transcribed from the executor's table on every round, not only on a retest** (`report.md`):
+  a `partial` gets its own line and is never folded into a «confirmed» bullet.
+- **The brief carries the profile's severity scale as a slot** (`templates/2-manual-task.md`, «Deliverable»), read from the profile's
+  reporting file at step 4.
+
+### Fixed
+
+- **The frontend candidate's screenshot is taken by the browser tool's own lossless save** (`agents/qa-manual.md`), not only by Claude in
+  Chrome's `zoom`; the Playwriter and Playwright MCP adapters now save to `screenshots/` instead of a non-existent artifacts path.
+- **Playwriter** (`browser/playwriter.md`): page code longer than one line runs from a file with `-f <absolute path>` (`-e "$(cat …)"`
+  stops on the permission prompt); an init script is disarmed by a second one restoring the original; an element taller than the
+  viewport is shot by a `clip` from its own box; locale and time-zone overrides are recorded as refused.
+
 ## [0.19.105] — 2026-11-24
 
 ### Added

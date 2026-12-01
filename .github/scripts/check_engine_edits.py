@@ -295,6 +295,19 @@ def version_problems(changed: list[str], old_version: str | None, new_version: s
     return out
 
 
+# A version section is a release: the release commit renames [Unreleased] to the version plugin.json
+# holds at that moment. A section added under any other number is a patch bump dressed as a release —
+# it never gets a tag and splits [Unreleased]. Precedent: three retros in a row each opened their own
+# dated section for their patch version instead of adding their lines under [Unreleased].
+SECTION = re.compile(r"^## \[(\d+\.\d+\.\d+)\]", re.M)
+
+
+def changelog_section_problems(old: str, new: str, version: str | None) -> list[str]:
+    added = [v for v in SECTION.findall(new) if v not in set(SECTION.findall(old))]
+    return [f"CHANGELOG.md: section [{v}] added, but plugin.json is {version} — a version section is opened "
+            f"only by a release; put its lines under [Unreleased]" for v in added if v != version]
+
+
 # --- wiring -----------------------------------------------------------------------------------------
 
 def _git(root: Path, *args: str) -> str | None:
@@ -344,9 +357,12 @@ def problems(root: Path) -> list[str]:
             return None
 
     plugin = root / ".claude-plugin/plugin.json"
-    out += version_problems(changed, version(_head(root, ".claude-plugin/plugin.json")),
-                            version(plugin.read_text()) if plugin.exists() else None,
+    new_version = version(plugin.read_text()) if plugin.exists() else None
+    out += version_problems(changed, version(_head(root, ".claude-plugin/plugin.json")), new_version,
                             "CHANGELOG.md" in changed)
+    changelog = root / "CHANGELOG.md"
+    if "CHANGELOG.md" in changed and changelog.exists():
+        out += changelog_section_problems(_head(root, "CHANGELOG.md"), changelog.read_text(), new_version)
     return out
 
 

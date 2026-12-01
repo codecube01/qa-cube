@@ -28,7 +28,8 @@ in the page** cannot be written to a file from there: it stays in the page's `lo
 
 ## Screenshots
 
-Its screenshot tool saves to the server's output directory; copy the file into the session's artifacts before citing it.
+Its screenshot tool saves to the server's output directory; copy the file into the session folder's `screenshots/` under the candidate's
+name (`qa-manual.md`, «Recording») before citing it.
 
 ## Network
 

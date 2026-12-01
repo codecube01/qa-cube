@@ -12,7 +12,9 @@ The tool list has `AskUserQuestion` and a subagent tool with a `subagent_type` p
 `Agent` with `subagent_type: "qa-analyst"` / `"qa-manual"` / `"qa-automator"` (a general subagent: `"general-purpose"`) — the plugin registers the three
 roles from `agents/`, so the instruction is loaded as the subagent's system prompt and the prompt carries only
 `Output language: <language>` as its first line, then the session folder and the brief. The subagent runs in
-the background and its completion arrives as a notification on its own — wait for it, do nothing on its behalf. In print mode
+the background and its completion arrives as a notification on its own — wait for it, do nothing on its behalf, and arm no
+`ScheduleWakeup` as a fallback: it re-fires the prompt it is given, which is the `/qa` command itself, and a second session starts on the
+same folder. Precedent: a manager armed one while a reviewer ran and had to cancel it before it re-launched the preflight. In print mode
 (`claude -p`) background subagents are stopped 10 minutes after the manager's last turn, mid-round: a headless session sets
 `CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0`.
 
@@ -26,6 +28,14 @@ same brief on another model ran, and the executor launched after the user's `/lo
 
 A command that may outlive one shell call starts with `run_in_background`; the harness's ceiling, the poll length and the precedent
 are in one place: `../shell-pitfalls.md`, «A wait is a bounded poll in the FOREGROUND», its last rider.
+
+## A round at a set time
+
+`CronCreate` with `recurring: false` and the minute, hour, day of month and month all pinned in local time — a one-shot fires at the
+next match, so with only the minute and hour pinned a round meant for three days ahead runs today — its prompt naming the round and its
+brief (`../manual-brief.md`, «A round that resumes after a CALENDAR WAIT»). The schedule lives in this conversation only and fires only
+while the session is idle: it dies with the conversation, so tell the user it must stay open until the moment, and schedule no
+other long turn across it. `CronList` confirms it before the user steps away, and the next run it shows is the time the user is told.
 
 ## Continue a running executor
 
