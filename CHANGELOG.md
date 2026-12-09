@@ -11,6 +11,8 @@ section gathers everything since the previous one.
 
 ## [Unreleased]
 
+## [0.19.157] — 2026-12-09
+
 ### Added
 
 - the passport's front block: `0-session.md` opens with `qa-session: 1` / `scope:` / `related:`, every task id on the Tasks line
