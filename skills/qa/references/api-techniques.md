@@ -16,7 +16,7 @@ its endpoints, its wrappers, its own auth flow — stays in the profile. Every r
 
 ## Contents
 
-- requests and answers — the replay, the status and raw text, an error body printed whole, a redirect chain hop by hop, a write-then-read helper that checks the read's own status, a rate-limited series run outside the page and the tab parked before it, a session store never written back from an error answer
+- requests and answers — the replay, the status and raw text, an error body printed whole, a redirect chain hop by hop, a write-then-read helper that checks the read's own status, a rate-limited series run outside the page and the tab parked before it, a session store never written back from an error answer, which layer answered read off every log line of the window
 - does it exist — the SPA catch-all and the responder that answers every key alike, a «new bundle» path that is the fallback page
 - GraphQL (only where the product's API is GraphQL) — the schema, replaying an operation, the error object and a null `data`, the client's cache, what arrived and what is missing
 
@@ -24,7 +24,7 @@ its endpoints, its wrappers, its own auth flow — stays in the profile. Every r
 
 - **Replay beats composing.** Take the captured request as it is and change only its parameters: the request is valid by construction (the GraphQL form — «GraphQL», below). Filters, limits and permissions are checked by comparing responses across parameter values — and with and without a secondary argument, which is how a filter silently ignored in the presence of another argument is found. No captured request yet → read the contract first, compose second.
 - **Read the status and the raw text first, never a parsed body** (`r.status` + `r.text()` in a page, `resp.status_code` + `resp.text` or `curl -sS -w '%{http_code}'` from the shell) — an expired session answers `401` with an empty or non-JSON body, and a parser replaces the cause with a parse error. **Print the whole error body**, and in a «write, then read» script log the write's result BEFORE the read — a read that throws must not take the record of the writes with it (the GraphQL shapes of both — «GraphQL», below).
-- **A «write, then read back» helper checks the READ's own status before comparing values** — a throttled (`429`), expired or failed read that returns no object must come out as «read failed», never as a field equal to `null`. Otherwise a rate limit reads as «the write erased the field», and the finding is filed against the write path. Precedent: a validation sweep paired every write with a read; one read hit the environment's rate limit, the helper mapped the missing profile to `null`, and «a four-character address wipes the field» stood in the result until the journal showed the write had landed. Pace a sweep below the environment's limit and retry the read on `429`.
+- **A «write, then read back» helper — and any read that serves as an ABSENCE oracle («not issued», «no record») — checks the READ's own status before comparing values** — a throttled (`429`), expired or failed read (a transport error with no HTTP code included) that returns no object must come out as «read failed», never as a field equal to `null` or an empty list: for an absence oracle «empty» IS the verdict, so a dropped connection writes it for you (GraphQL's `200` with `errors` — «GraphQL», «A batch result is a fact only where…»). Otherwise a rate limit reads as «the write erased the field», and the finding is filed against the write path. Precedent: a validation sweep paired every write with a read; one read hit the environment's rate limit, the helper mapped the missing profile to `null`, and «a four-character address wipes the field» stood in the result until the journal showed the write had landed. Pace a sweep below the environment's limit and retry the read on `429`.
 
   *And where a series may hit the limit, it runs outside the page* wherever the browser tool has an outside (Playwriter's Node side, the credential from its state): a `429` may reload the page and kill an in-page loop with its count. Precedent: a series broke twice in the page and ran clean from Node.
 
@@ -36,6 +36,11 @@ its endpoints, its wrappers, its own auth flow — stays in the profile. Every r
 - **A login or other redirect chain scripted outside the browser is walked hop by hop**, reading `Location` and `Set-Cookie` at each step —
   an auto-following client hides where a cookie is set and where the flow breaks. Send a browser-like `User-Agent` (plus the `Origin` and
   `Referer` the flow expects): public hosts answer a library's default one with `403`.
+- **Which layer answered (a gateway check, a middleware, a role check, the handler) is read off EVERY server-log line of the window**,
+  unfiltered, ordered by the log's own timestamp, each line named by its layer, before the attribution is written. A query filtered by
+  the hypothesis's words drops the plain «passed» line of the layer that did the work, and the verdict lands on the wrong layer. Precedent:
+  a revocation race was ruled «the middleware let the revoked user through»; the filtered-out pass line sat 2 ms BEFORE the revocation —
+  the window caught was a later layer's, and three more cycles caught the real one, answered as declared.
 
 ## Does it exist
 
@@ -53,6 +58,7 @@ Named in the brief only where the product's API is GraphQL; a product without it
 - **Read the `kind` of every field and argument.** An object or list field without a selection fails with «must have selections»; a `NON_NULL` argument needs `!` in the variable declaration — and that declaration is generated, not typed: print each variable's type from the introspected type-ref with its `!`/`[]` wrappers, since a helper that unwraps to the bare name, or a type name built from the operation's name, fails validation (three executors lost a call each to it). Take the RESPONSE type of a mutation too, not only its arguments — wrappers are inconsistent even between paired operations (one returns `{entity {…}}`, its sibling the entity itself).
 - **A nested type's name needs four to five levels of `ofType`** — `NON_NULL(LIST(NON_NULL(OBJECT)))` returns `name: null` after three, and `__type` on a guessed name returns `null`. Unwrap `ofType{kind name ofType{…}}` deep enough, or list `__schema{types{name fields{name}}}`.
 - **Introspect in small queries** — the root type's fields first, then the fields or input fields of one type; a full dump is truncated by the output limit.
+- **A read batch built from introspection selects the OBJECT fields too, two to three levels deep** — a batch of scalars alone is valid, answers, and drops exactly the parts a domain screen is made of (a journal, a diff, a nested verdict), so the cause of a defect is found only on a second pass. Precedent: a scalar-only read of a verification record missed its action journal and its «can apply» flag — the two fields that explained the round's main defect.
 - **A contract read from the client's embedded query text has names without types** — `manual-brief.md`, «A contract read out of the CLIENT's own query documents».
 
 ### Replaying and reading the answer
@@ -60,6 +66,7 @@ Named in the brief only where the product's API is GraphQL; a product without it
 - **Replay an intercepted operation, never compose one.** `const p = JSON.parse(log.body)` and send `{operationName: p.operationName, query: p.query, variables: <yours>}`: only the variables change, the query is valid by construction. No captured operation yet → introspect the type first, compose second. On a browser round, the spy that captures it filters by the page's `operationName`, never by a substring of the body (`browser-techniques.md`, «Intercepting, replaying and substituting network»).
 - **Print the whole error object**: a federated gateway wraps the real cause in `extensions.errors[].message` behind a generic «failed to fetch from subgraph». Read it as `e.extensions || {}` — one response can carry a subgraph error with extensions and a «cannot return null for non-nullable field» without them, and a helper that assumes them dies.
 - **The same goes for `data`**: in a «mutate, then read» script, log the mutation's result BEFORE the read and read through `r.data && r.data.x` — a create-then-read race answers the read with an error and a null `data`, and an unguarded access throws away the record of the mutations the call already made.
+- **A batch result is a fact only where its response has no `errors`** — a validation error answers `200` with `data: null` for that field, and a summary that reads the field as a list turns it into «empty». The batch's own summary marks every response with `errors` and the report writes «not measured» for it, never `[]`. Precedent: a nested-documents read with two wrong field names was logged as «no documents» for two records; it surfaced only a day later, when the same query was written again.
 
 ### The client's cache
 

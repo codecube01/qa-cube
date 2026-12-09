@@ -17,7 +17,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
@@ -103,6 +103,18 @@ class MaxId(unittest.TestCase):
             n, where = session.max_id(s, "ABC-")
             self.assertEqual(n, 9)
             self.assertEqual(where.name, "side-findings.md")
+
+    def test_a_prefix_without_its_separator_is_refused_not_answered_with_one(self):
+        with tempfile.TemporaryDirectory() as d:
+            s = Path(d)
+            (s / AUG).mkdir()
+            (s / AUG / "99-report.md").write_text("| **ABC-5 · Minor** | FR-1 | x |\n")
+            out, err = io.StringIO(), io.StringIO()
+            with redirect_stdout(out), redirect_stderr(err):
+                code = session.main(["max-id", str(s), "--prefix", "ABC"])
+            self.assertEqual(code, 2)
+            self.assertEqual(out.getvalue(), "")
+            self.assertIn("--prefix ABC-", err.getvalue())
 
 
 class Sweep(unittest.TestCase):

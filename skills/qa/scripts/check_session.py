@@ -357,7 +357,12 @@ def scan_scenarios(lines: list[str], path: Path) -> list[tuple[int, str]]:
                     key=lambda b: int(b.name.split("-", 1)[0]) if b.name.split("-", 1)[0].isdigit() else 0)
     if not briefs:
         return []
-    brief = briefs[-1]
+    # the brief is the last one BEFORE the result: a suffix can repeat in one folder (an older round's third brief
+    # `6-manual-task-3.md` next to round 3's `16-manual-task-3.md`), and the later brief belongs to a later result
+    num = path.name.split("-", 1)[0]
+    before = [b for b in briefs if num.isdigit() and b.name.split("-", 1)[0].isdigit()
+              and int(b.name.split("-", 1)[0]) < int(num)]
+    brief = (before or briefs)[-1]
     ids = brief_scenario_ids(brief.read_text(encoding="utf-8", errors="replace").splitlines())
     tokens = heading_tokens(lines)
     out: list[tuple[int, str]] = []

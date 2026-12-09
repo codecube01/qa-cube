@@ -170,7 +170,8 @@ Then check whether a session for this task (and for the related ones) already ex
 <sessions>/`.
 
 - **A session with the status `preflight-done`, and no `--preflight` in the input** → not a new round: the session continues from the
-  launch (`references/preflight-run.md`, «The continuation»).
+  launch (`references/preflight-run.md`, «The continuation»). **`waiting`** → not a new round either (`references/session-folder.md`,
+  «A `waiting` round»).
 - **A session existed** → this is a new round in **the same folder**: the folder is renamed to the current date (out of a month archive it
   returns to the root of `<sessions>/`), the round's new files **continue the folder's running numbering** with a round-number suffix
   (`8-manual-task-2.md`, `9-manual-result-2.md`, … — **each name from `session.py next-file <folder> <role> <round>`, called once per
@@ -237,7 +238,7 @@ return the entries whose situation this round is in and the file does not honour
 and what to add — at most eight items, those that would change a verdict, a budget or an irreversible step; nothing else». On a round
 whose subject is security (sign-in, tokens, access), the brief opens with one line of context — an authorised test of the team's own
 product — and asks for process wording, not attack steps: the harness's classifier refused one such reviewer's answer after it had read
-the whole catalogue, and the re-launch paid for that read twice. Apply what it returns by targeted edits — the file is in your context, do not re-read it — and say in it, in one line, what the
+the whole catalogue, and the re-launch paid for that read twice. Apply what it returns, once its notification arrives (a duplicate is no new pass), by targeted edits — the file is in your context, do not re-read it — and say in it, in one line, what the
 review added; an item of the return is rejected only after reading the body of the entry it cites («Red flags»). Why a reviewer and not your own reading: the value of a catalogue is in the shapes you did not think of, and an author
 who reads the whole catalogue for them pays for every entry in every later step; a reader with no stake reads it once and leaves. Steps 4 and 6 reuse it.
 
@@ -310,8 +311,8 @@ if the feature is broken, automation may be postponed until the fix, with that r
 the same area exists → **add a step to it**; and only then a separate test. A small feature or a follow-up on existing behavior is always a
 step in an existing test (reusing the setup is the main win, once the host reaches the step); a separate test is justified only for a large
 standalone feature. **The choice is put to the user before the automator is launched, and before that read the «Contents» of
-`references/automation.md`, as step 3 reads `planning.md`'s**: the price of a run computed
-from the round's own timings, the size of the feature as a ground of its own, the status list sent to the chat before the question
+`references/automation.md`, as step 3 reads `planning.md`'s**: the recommendation's four grounds
+(size, regression risk, cost to build, a run's price from the round's own timings), the status list sent to the chat before the question
 and the three lines the question carries, an answer that is a question, a statistical criterion made into a stable assertion. In doubt — record «no automation was done» in the report with a reason;
 that is a valid outcome:
 - `4-automator-task.md`: the scenarios, a reference to `3-manual-result.md` as the evidence, the candidate per the profile's code map, the
@@ -479,6 +480,10 @@ how a catalogue doubled once); a patch repeated for the third time is folded int
 a family. The full rubric — the twin search, the form by what failed, the index, the counts — is `references/engine-edits.md`, and a row of
 `.claude/qa-cube-feedback.md` is written to the same rubric.
 
+**A round paused on an external event** (the user: «we wait for development's answer»; a check due at a later moment) **is not finished:**
+the status `waiting (<what for>)`, a round-log row, the stop; the report and the retro (step 7) wait for the round's end
+(`references/session-folder.md`, «A `waiting` round»).
+
 **8. The finale.** Update `0-session.md` (the status, a row in the round log) and **the session registry `<sessions>/README.md`** — the
 session's row, per `templates/registry.md`: a table and nothing else, the verdict one phrase, the details in the report (no file — create
 it) — and **`<sessions>/environment-state.md`**, per `templates/environment-state.md`: what the environment holds now, each fact
@@ -623,6 +628,8 @@ do what the right-hand cell says.
 | «The template will do for the report» | the project's format from the profile outranks it, read before the first line (step 6) |
 | «The reviewer misread the catalogue — its index line says otherwise» | a catalogue reviewer's return is rejected only after reading the BODY of the entry it cites: the index line states the rule in one sentence, the body holds the case it was written for; a rejection resting on the index alone judges a case you have not read (step 3) |
 | «The user is wrong — my report says otherwise» | an objection about a fact is re-checked by your own direct observation, never by re-reading the report (step 9) |
+| «The background reviewer must be done by now — I'll apply its return» | a return is applied only from its arrival notification; a duplicate of one notification is not a new pass (step 3) |
 | «It's only a preflight — I'll ask and they'll answer soon» / «the entry is alive and the brief is ready — I'll launch it myself» | in a preflight run no question waits and nothing is launched: both go into the card (`references/preflight-run.md`) |
 | «It is about the process, so it goes into the engine» | a process rule that needs the product's nouns is a domain rule — the noun test first, then the profile's «Domain rules» (step 7) |
 | «The round went cleanly, there is nothing for a retro» | the retro is mandatory; «no edits» is an outcome written after it, not a reason to skip it (step 7) |
+| «It is our own secrets file — I'll mask the fields that look secret» | a secrets file, and any dump whose keys you did not write, is printed by its structure or a whitelist of named fields, never through a mask: the mask misses the field name it did not foresee (`references/shell-pitfalls.md`, «The shape of a secrets file») |

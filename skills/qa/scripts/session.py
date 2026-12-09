@@ -309,11 +309,17 @@ def main(argv: list[str] | None = None) -> int:
         print(f"no such folder: {a.sessions}", file=sys.stderr)
         return 2
     if a.cmd == "max-id":
+        code = 0
         for prefix in a.prefix:
             n, where = max_id(a.sessions, prefix)
+            if not where and prefix[-1:].isalnum() and max_id(a.sessions, prefix + "-")[1]:
+                # «ABC» finds nothing where «ABC-12» is assigned: a silent «next ABC1» hands out a fresh series
+                print(f"{prefix}: no id assigned, but {prefix}-N is — pass --prefix {prefix}-", file=sys.stderr)
+                code = 2
+                continue
             src = f" ({where.relative_to(a.sessions)})" if where else " (none assigned yet)"
             print(f"{prefix}: max {n}{src}, next {prefix}{n + 1}")
-        return 0
+        return code
     if a.cmd == "sweep":
         return sweep(a.sessions, a.today, a.dry_run)
     found = dead_links(repo_root(a.sessions).resolve())

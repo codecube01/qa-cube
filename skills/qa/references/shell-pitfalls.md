@@ -9,14 +9,14 @@ project's tooling stays in its profile.
 - reading and output — markdown by the Read tool, a quoted separator line, a wide search by `python3` + `re`
 - time and processes — no `timeout`, a stop by PID, a background task judged by its artifact, a wait as a bounded foreground poll (its end as leaving the pending set, an exact second, an absolute moment, the harness's limit), the lid and the power source, a monitor buffered by its last stage
 - helpers — a temp file unique to the call, no helper named after a standard-library module, path arguments resolved before `cd`
-- zsh — no word-splitting, words starting with `=`, unmatched globs, tied and read-only parameters, a colon after a variable
-- secrets and files — a secrets file or a foreign dump read by structure or a whitelist, a non-ASCII source written with a coding line, files written by Write/Edit at absolute paths and commands in a shape the permission check parses (no `cd` chain, no `$(…)`), no secret on argv, a `\uXXXX` in a tool's JSON
+- zsh — no word-splitting, words starting with `=`, unmatched globs, tied and read-only parameters, a colon after a variable, one stream redirected twice
+- secrets and files — a secrets file or a foreign dump read by structure or a whitelist, a non-ASCII source written with a coding line, files written by Write/Edit at absolute paths and commands in a shape the permission check parses (no `cd` chain, no `$(…)`/backticks), no secret on argv, a `\uXXXX` in a tool's JSON
 
 ## The pitfalls
 
 - **Open markdown with the Read tool, never `cat` through the shell.** The profile's subfiles and knowledge files are large, a large output
-  spills into a persisted-output file, and the file has to be read again anyway. The shell is for commands, not for reading.
-- **macOS has no `timeout`** — bound time inside the script itself.
+  spills into a persisted-output file, and the file has to be read again anyway.
+- **macOS has no `timeout`** — bound time in the script.
 - **A separator line is quoted: `echo '====='`.** zsh expands a word that starts with `=` into a command's path, so an unquoted
   `echo =====` aborts the line with `not found` — and the output it was meant to frame with it. Precedent: three executors who had read
   this file lost a call each to it while the rule sat in the middle of the zsh entry below.
@@ -26,7 +26,7 @@ project's tooling stays in its profile.
   config directory. Stop what you started by the PID you recorded when you started it, or by the harness's own task stop; a
   foreground call that hangs is left to time out and re-run another way (in the background, judged by its file). Precedent: an
   executor cleared a hung call with a pattern kill on a three-letter word and terminated the user's browser — the round's own
-  instrument — together with a container runtime, a VPN service and the session's tool servers.
+  instrument — and its tool servers with it.
 - **A background shell task reports «completed» even when its command never started** — judge it by its artifact (the file exists, is
   non-empty, grows), never by its status. `nohup … &` inside a background task dies with its wrapper: make the script itself the background
   command.
@@ -85,9 +85,10 @@ project's tooling stays in its profile.
   Some lowercase names are zsh's own special parameters and do not hold a value of yours. `path` is tied to `PATH`, so `path=$3` in a
   helper leaves every later command `command not found` — `local path=$1` included, `local` does not protect it; `fpath`, `cdpath` and
   `manpath` are tied the same way. `status` is read-only (the assignment aborts with `read-only variable`), `argv=…` rewrites the
-  positional parameters, `pipestatus` is overwritten by the next pipeline — name variables `url_path`, `code`, `args`. A colon right after
-  a variable is a history modifier: `"$id:e…"` eats `:e` and the key comes out wrong — brace it, `"${id}:e…"`; the failure reads as «not
-  found» from the API, not as a shell error.
+  positional parameters, `pipestatus` is overwritten by the next pipeline — name variables `url_path`, `code`, `args`. A colon after a
+  variable starts a history modifier (`:a`, `:e`, `:h`, `:t`, `:r`…): `"$tx:abc…"` turns a key into a path — brace it, `"${tx}:…"`.
+  *And a stream redirected twice is copied, not moved* (multios): `cmd 2>&1 >file | cat` puts the
+  body in the file AND the transcript — use `>out 2>err`, no pipe.
 - **A wide-context search is run with `python3` + `re`, not `grep`.** macOS grep (ugrep) aborts with «exceeds complexity limits» on
   wide quantifiers (`.{0,400}`) over a minified bundle, and on a narrower one (`.{0,200}`) over ordinary markdown in a non-Latin script —
   multibyte characters widen the automaton the same way a one-line file does; `re.finditer` over the same file answers at once.
@@ -106,8 +107,8 @@ project's tooling stays in its profile.
   The same goes for a request BODY with nested quotes or non-ASCII text: it is written to a file and passed by path, never through argv —
   keep argv for one-line reads.
 - **A file the round produces — a request body, a helper, a line of the result — is written by the Write/Edit tool at an ABSOLUTE
-  path, never by a shell redirect; and a shell command carries no `cd` chained before it, no `$(…)` substitution, no multi-line argument
-  with nested quotes and no zsh expansion flags (`${(U)x}`, `${=r}`, `set -A`) — a tool's code goes in a file passed by path.**
+  path, never by a shell redirect; and a shell command carries no `cd` chained before it, no `$(…)` or backtick substitution, no
+  multi-line argument with nested quotes and no zsh expansion flags (`${(U)x}`, `${=r}`, `set -A`) — a tool's code goes in a file passed by path.**
   The harness's permission check reads each command statically: an overwrite (`> file`) whose target it cannot resolve — a relative
   name after `cd` into a directory held in a variable — or a shape it cannot parse (a `$(…)`, a multi-line quoted argument, a zsh
   expansion flag) reads as a possibly destructive command, and

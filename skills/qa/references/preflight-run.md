@@ -35,11 +35,14 @@ holds the run until somebody happens to look, which is exactly what the run exis
   on an assumption stated in it, and the card puts that assumption as a question together with what changes if the answer differs —
   except a layer of the bundle deployed but not in testing, which goes on the card's `❗` line instead («The finale: the card»).
 - **What needs the user's hands** — a sign-in the profile says only the user can make, a signer, a one-time code, the «Window and focus»
-  slot → not attempted; the scenarios resting on it are marked blocked in the plan, and the card names what is needed.
+  slot → not attempted; the scenarios resting on it are marked blocked in the plan, and the card names what is needed — a value the user is to type is
+  asked by value, as `planning.md`'s «The human's instrument has PROPERTIES» asks: «do you HOLD X here, and may it overwrite Y», never
+  by its risk alone — «may we save the key, no rollback» got «fine», and at the slice the user held no key at all.
 - **A mutation a normal round sanctions with the user** → not performed; the brief carries it as the sanction question, answered at the
   continuation.
 - **What a normal preflight does without asking** — issuing access from inside the product, signing in identities that need no hands,
-  opening the round's target screen, dating the build → done as usual, and dated in the brief's «Entry state».
+  opening the round's target screen, dating the build, reading a precondition only a LATER identity can query through the log line of its
+  last write (a plan built on «the key is not set yet» met it set days earlier) → done as usual, and dated in the brief's «Entry state».
 
 ## The finale: the card
 

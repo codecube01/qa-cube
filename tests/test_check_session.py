@@ -451,6 +451,13 @@ class ScenarioHeadingsTest(unittest.TestCase):
         result = "## 0\n## S1\n## S2\n## S3\n"
         self.assertEqual(self.missing(result, "9-manual-result-2.md"), ["S4"])
 
+    def test_a_repeated_suffix_matches_the_brief_just_before_the_result(self):
+        (self.dir / "6-manual-task-3.md").write_text(BRIEF, encoding="utf-8")
+        (self.dir / "16-manual-task-3.md").write_text(BRIEF.replace("| S3 |", "| S9 |"), encoding="utf-8")
+        result = "## 0\n## S1\n## S2\n## S3\n"
+        self.assertEqual(self.missing(result, "7-manual-result-3.md"), [])
+        self.assertEqual(self.missing(result, "17-manual-result-3.md"), ["S9"])
+
     def test_no_brief_or_no_scenario_table_is_quiet(self):
         (self.dir / "2-manual-task.md").write_text("# Brief\n\n- scenario one\n", encoding="utf-8")
         self.assertEqual(self.missing("## Summary\n"), [])

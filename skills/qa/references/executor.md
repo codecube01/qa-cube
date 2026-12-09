@@ -18,28 +18,26 @@ never the file without a `limit`.
 - single-use artifacts (an invite link, a one-time token, the only application in the queue) → consumed by any touch, a trial one included: work out the semantics on an expendable instance, measure on a clean one, one touch per control point; a channel that returns «the latest per key» → compare its timestamp with the clock, save each artifact under its instance's name, prove a batch distinct (`sort -u`) before measuring
 - an unknown time boundary (a TTL, a window, a deadline) → bisection from below (1 → 2 → 5 → 10 min), never long probes; many points of one TTL → a batch of untouched instances touched by a background scheduler keyed to absolute epoch times
 - a reference value you compute yourself (a hash, a signature, an aggregate) → self-check the primitives on a known vector, print the field-by-field decomposition of the input, and only then compare · a client-built ARTIFACT you replicate → rebuild a reference instance byte for byte first
-- text the user sees → quoted as RENDERED (the screenshot; `textContent` only where the screen clips nothing, `browser-techniques.md`), never with the template's markup; emphasis in your own notation; markup that reaches the screen is said in words, it is itself a defect
+- text the user sees → quoted as RENDERED (the screenshot; `textContent` only where the screen clips nothing, `browser-techniques.md`), never with the template's markup; emphasis in your own notation; markup that reaches the screen is said in words, it is itself a defect · an error text carrying a library version → grep the served bundles for the constant: a version the build lacks dates the text to another build's client or the server
 
 **When an outcome looks like a defect**
 
 - an unexpected transition or refusal → not a finding until a control experiment on a deliberately clean object has been run; the same result means normal behaviour · it contradicts a rule an earlier round recorded → the control is that record's original inputs, before «stale» is written
+- a conclusion from one passive observation → driven to the action that would refute it before it is written · a read both hypotheses predict (a counter 0 → 0 under «ignored» and «resets») → no evidence: repeat from a state where they part (counter ≥ 1)
 - «the system rejects a valid input» → diff your input against a recent SUCCESSFUL call of the same type, element by element, before writing it: a refused home-made request is usually not the one the product sends
-- a conclusion drawn from one passive observation («the interface does not flag X», «the component is locked») → driven to an action before it is written down: press the control, call the method that would refute it
 
 **The round's limits**
 
 - the scenario's result is visible only to the user (a chat message, an email, a screen) → side experiments that produce the same kind of observable event are deferred to the end of the observation loop, not cancelled, not squeezed in; a dropped control is named in the result as what stays an observation
 - your own precondition cannot be built (another defect blocks the path) and the requirement is a guard («the action is unavailable while …») → check it on someone else's entity already in the required state: the expected outcome is a refusal, `updated_at` before and after proves the environment untouched
 - the brief's prescribed body does not fit the operation as the schema shows it (the operation is not what the brief took it for) → do not design a «safer» body yourself on a write your role is admitted to: leave that probe, record what the schema says, flag it for the manager, go on with the rest · a series widened beyond the brief → added rows checked against its bans; a foreign id as a value writes to it
-- the brief sets a gate before each write (no live run, the same build) → the gate is a call of its own whose output you read before the write goes out, never a printed check beside an unconditional write in one call; in a series the gate is code inside the write helper that stops the series on any deviation
+- the brief sets a gate before each write (no live run, the same build) → the gate is a call of its own whose output you read before the write goes out, never a printed check beside an unconditional write in one call; in a series the gate is code inside the write helper that stops the series on any deviation · a scripted chain that FOLLOWS a create → the create's own verdict, read from its BODY (a refusal may come as a success code with a failure flag; a success classed by the id it returns), is the chain's first gate; else the create goes as its own call
 - your run resumes after a gap (a limit, a crash) while your operation may still be running → no action before the object itself (its state, its last-modified) and then the system's own history say what finished, when and how, and whether anyone else acted in the gap; the gap's interval goes into the result and what ended inside it is marked «observed after the fact»; then the brief's retry rules apply unchanged; a background logger's ceiling is the expected end plus an hour
+- a blocked step whose unblock is an external transition the round cannot cause → poll live and act at the transition; hours away → close the round with the state and that moment named for the manager's scheduled resumption, an observer journal as witness
 
 ## Probing and measuring
 
-**A VALID mutation refused unexpectedly → a per-field matrix in one pass, not hypotheses one at a time.** One probe per input field (paced)
-sorts the fields into «written» / «silent no-op» / «always refused» in a single round; guessing (the format? a field pair? an enum?) burns a
-call per guess. Every probe is a write that may land, so the matrix goes only on the round's own entity, within the brief's mutation
-budget, and after the snapshot of every scalar field that precedes the first write.
+**A VALID mutation refused unexpectedly → a per-field matrix in one pass, not hypotheses one at a time.** One paced probe per field sorts them into «written» / «silent no-op» / «always refused» in a single round; guessing burns a call per guess. Every probe is a write that may land: the matrix goes only on the round's own entity, within the brief's mutation budget, after the snapshot of every scalar field.
 
 **Before REPEATING an operation the server refused on the theory «maybe it was stale / cached», find out where the validating side reads
 its data.** If that source does not change between attempts, the retry cannot give a different answer and only spends the expendable it
@@ -47,93 +45,42 @@ consumes — often a user's approval or click. One read of the contract (does th
 cheaper than the second attempt. Precedent: a removal refused with «X is not a member» was retried and burned a second user approval;
 introspection would have shown the member list lives only on the backend's side.
 
-**Single-use artifacts (an invite link, a one-time token, the only application in the queue) are consumed by any touch, including a trial
-one.** Work out the semantics on a deliberately expendable instance and take your measurement on a clean one: one touch per control point.
-«Let me first check whether the object is still alive» is already a consumption. A channel that hands artifacts back as «the latest one per
-key» (a mailbox relay, a message sink) can return a stale or a neighbour's artifact silently: compare its own timestamp with the clock before
-using it, save each one under its instance's name the moment it is fetched, and prove all of a batch distinct in one command (`sort -u` over
-the ids) before measuring on them — mixed-up instances void a whole series.
+**Single-use artifacts (an invite link, a one-time token, the only application in the queue) are consumed by any touch, including a trial one.** Semantics on an expendable instance, measurement on a clean one, one touch per control point; «is it still alive?» is already a consumption. A channel returning «the latest per key» can hand a stale or a neighbour's artifact silently: compare its timestamp with the clock, save each under its instance's name when fetched, prove a batch distinct (`sort -u`) before measuring — mixed instances void a series.
 
-**Measure an unknown time boundary (TTL, window, deadline) by bisection from below, not with «long» probes**: 1 min → 2 → 5 → 10 → onward.
-A brief's estimate can be off tenfold, and long probes burn expendables on the same refusal. Many points of one TTL are measured by a batch of untouched instances: issue N in a row (taking each one
-right after it is issued), leave them untouched, and touch them from a background scheduler keyed to absolute epoch times, not offsets from
-its own start — one timer then covers every point to the second, and the rest of the round runs under it in parallel.
+**Measure an unknown time boundary (TTL, window, deadline) by bisection from below, not with «long» probes**: 1 → 2 → 5 → 10 min onward; a brief's estimate can be off tenfold. Many points of one TTL: issue N untouched instances in a row and touch them from a background scheduler keyed to absolute epoch times, not offsets from its own start — one timer covers every point to the second while the round runs in parallel.
 
-**A reference value you compute yourself — a hash, a signature, a checksum, an aggregate: first self-check the primitives, then show the
-decomposition of the input, and only then compare.** Primitives are verified with a known vector (the reference hash of an empty string, an
-encoder against an encoded value from the same data). The field-by-field decomposition of the input is printed BEFORE the comparison:
-a «does not match» passed before it more often points at your parsing than at the product. Precedent: a «MISMATCH» on a record's hash turned out to be a wrongly
-posed question — the field held the full form while the hash covers a subset — and cost twenty minutes.
+**A reference value you compute yourself — a hash, a signature, an aggregate: self-check the primitives on a known vector, print the field-by-field decomposition of the input, and only then compare.** A «does not match» passed before the decomposition more often points at your parsing than at the product. Precedent: a hash «MISMATCH» was a wrongly posed question — the field held the full form, the hash a subset.
 
-*And where you replicate a whole artifact a client builds* (an SDK's envelope), rebuild the incident's own instance from its parts and require byte equality before a scenario rests on your copy: a copy off by one field verifies an artifact the client never sends. Precedent: a wrapped request matched the incident's bytes before the fix was judged, so the fix was confirmed in the incident's exact form, not in a lookalike.
+*And where you replicate a whole artifact a client builds*, rebuild the incident's own instance from its parts and require byte equality before a scenario rests on your copy: a copy off by one field verifies an artifact the client never sends. Precedent: a wrapped request matched the incident's bytes, so the fix was judged in the incident's exact form.
 
-**Text the user sees is quoted as RENDERED, never with the template's markup.** A caption read from the bundle arrives as
-`<b>{email}</b> …`, and pasting the rendered string back in that form makes the one question a text finding exists to answer — «is the
-markup visible on screen?» — unanswerable from your file. Quote `textContent` (or the screenshot), and mark emphasis in your own notation
-(`**…**`); where the raw markup does reach the screen, say so in words, because that is itself a defect. Precedent: a result quoted a dialog
-title as «…<b>address</b>?», and the manager had to reopen the dialog to learn the tags were rendered as bold.
+**Text the user sees is quoted as RENDERED, never with the template's markup.** A bundle caption arrives as `<b>{email}</b> …`; pasting it back in that form makes «is the markup visible on screen?» unanswerable from your file. Quote `textContent` or the screenshot, mark emphasis in your own notation; raw markup reaching the screen is said in words — it is itself a defect. Precedent: a quoted dialog title carried tags the manager had to reopen the dialog to see rendered.
+
+*And an error text carrying a library version is dated against the served bundles before it is assigned an origin.* Grep the chunks for the version constant: a version the served build lacks cannot have been thrown by its client — the text comes from another build's client or the server, and the server's language stack settles which; with the same version present, the mutation's presence in the network log decides instead. Precedent: a production toast carried an older library version than the served staging chunks, and an API probe proved the server accepts the blamed input — the text belonged to the older client and the round's hypothesis inverted.
 
 ## When an outcome looks like a defect
 
-**An unexpected transition or refusal is not a finding until a control experiment on a deliberately clean object has been run.** You saw
-something odd on an object that went through the feature under test — repeat the same action on an object that never went through it: the
-same result means the behaviour is normal and unrelated to the feature, a different one means it is now a finding. Precedent: a status moved to a failed terminal state on its own and looked like a regression from a
-«stale value», yet it reproduced with an empty field too.
+**An unexpected transition or refusal is not a finding until a control experiment on a deliberately clean object has been run.** Repeat the odd action on an object that never went through the feature: the same result means normal behaviour, a different one a finding. Precedent: a self-moving terminal status looked like a regression yet reproduced on a clean object.
 
-*And where it contradicts a rule an earlier round recorded* («equal amounts → closes at once»), rerun that record's original values
-before writing «stale»: a probe changing both compared sides refutes neither reading. Precedent: a record called stale after two such
-probes held on its original values.
+*And where it contradicts an earlier round's rule*, rerun that record's original inputs before writing «stale»: a probe changing both compared sides refutes neither. Precedent: a record called stale after two such probes held on its originals.
 
-**Before writing «the system rejects a valid input», diff your input against a recent SUCCESSFUL call of the same type** — decode what the
-product itself sent and compare element by element: a refusal of a home-made request more often means the request is not the one the
-product sends. Precedent: a «valid» set of approvals was refused as short by one; the last successful operation of that type carried an
-extra service approval first, which the hand-built set lacked.
+**A conclusion from one passive observation («not flagged», «locked») is driven to the action that would refute it** — one click, one read-only call — before it is written; a read every hypothesis predicts is none (`planning.md`, «The oracle is DEGENERATE on live data»). Precedent: two written conclusions fell to one click and one call; «a counter 0 → 0 means this event is ignored» fell to one sequence started at 1 — it reset.
 
-**A conclusion drawn from one passive observation is driven to an action before it is written down** — «the interface does not flag X»,
-«the component is locked»: press the control, call the method that would refute it. Precedent: twice in one round a conclusion already in
-the file was refuted by one click (the gate was there) and by one read-only call (the component answered at once).
+**Before writing «the system rejects a valid input», diff your input against a recent SUCCESSFUL call of the same type** — decode what the product sent and compare element by element: a refused home-made request is usually not the one the product sends. Precedent: a hand-built approval set was refused as short by one — the last successful call carried an extra service approval first.
 
 ## The round's limits
 
-**Side experiments that produce observable noise are deferred to the end of the observation loop — not cancelled, not squeezed in
-halfway.** When the scenario's result is visible only to the user (a chat message, an email, a screen), any extra call of yours that spawns
-the same kind of observable event spoils their main check: keep such experiments in a list and run them once the observation loop is
-closed. A dropped one is named in the result, with what therefore stays an observation rather than a contract. Precedent: re-checking a neighbouring field would have generated a seventh alert and blurred the
-observation of the merge.
+**Side experiments that produce observable noise are deferred to the end of the observation loop — not cancelled, not squeezed in halfway.** Where the result is visible only to the user, any extra call spawning the same kind of event spoils their check: list such experiments, run them once the loop is closed; a dropped one is named in the result as what stays an observation. Precedent: a neighbouring-field re-check would have generated a seventh alert and blurred the merge observation.
 
-**A guard requirement («the action is unavailable while …») may be checked on someone else's entity on the environment — the expected
-outcome is a refusal, and a refusal changes nothing.** When another defect blocks you from building your own precondition (the path loops
-back on itself), take an existing entity in the required state and perform the forbidden action: record `updated_at` (or its analogue)
-before and after — unchanged means the environment was untouched. The technique closes a requirement that would otherwise land in «not
-covered» — by the refusal only: a borrowed entity that is NOT refused proves nothing about the guard's absence, since it differs from your
-fixture in more than the one attribute (`planning.md`, «Borrowing an object that already HAS the precondition»). Precedent: two guard requirements were unreachable because of a defect in the onboarding that creates the precondition.
+**A guard requirement («the action is unavailable while …») may be checked on someone else's entity already in the required state — the expected outcome is a refusal, and a refusal changes nothing.** Record `updated_at` before and after: unchanged means untouched. It closes the requirement by the refusal only — a borrowed entity NOT refused proves nothing, differing from your fixture in more than one attribute (`planning.md`, «Borrowing an object that already HAS the precondition»). Precedent: two guards were unreachable through a defect in the onboarding that creates their precondition.
 
-**When the operation turns out to be something other than the brief thought, the probe stops — it is not redesigned.** The brief's body
-for a write was chosen against the brief's idea of that operation; once introspection shows a different one (another entity, another step
-of a process), the body no longer carries the guarantee it was chosen for, and any body you invent instead is a new mutation nobody
-sanctioned. Where your role is ADMITTED to the write, nothing stands between your payload and the handler — an empty value is the payload
-then, and a handler may answer it by creating defaults (`planning.md`, «A junk payload changes nothing»). Probes under a role the guard
-refuses stay safe and run as planned. Precedent: a brief prescribed a duplicate identifier for what it took to be a registry write; the
-schema showed the tenant's own onboarding accounts, the executor sent an empty list under the one role admitted to it, and the server's
-default record locked the tenant's whole interface for three days.
+**When the operation turns out to be something other than the brief thought, the probe stops — it is not redesigned.** The brief's body was chosen against its idea of the operation; introspection showing a different one voids that guarantee, and any body you invent is a mutation nobody sanctioned. Where your role is ADMITTED, nothing stands between payload and handler — an empty value may be answered with created defaults (`planning.md`, «A junk payload changes nothing»); probes under a refusing role stay safe. Precedent: a «registry write» was the tenant's onboarding accounts; an empty list under the admitted role locked the tenant's interface for three days.
 
-*And a series you widen beyond the brief — a «full matrix» where it listed rows — is checked row by row against its bans before it runs.*
-An added row is a body you invented too: it passed nobody's review, and a value naming a foreign object (another record's id, a live
-instance's address) is a write against that object once accepted. Precedent: a negatives series written as a full matrix carried a row pointing the round's own placeholder at a live instance the brief forbade; only the server's refusal stopped it.
+*And a series widened beyond the brief* is checked row by row against its bans: an added row is an unreviewed body, and a value naming a foreign object is a write against it once accepted. Precedent: a «full matrix» row pointed the round's placeholder at a live instance the brief forbade; only the server's refusal stopped it.
 
-**A gate before each write is a call of its own, read before the write goes out; in a series it lives inside the write helper.** The
-brief's gate (no live automated run, the build unchanged) exists to stop the write, and a gate printed in the same call as an
-unconditional write reports after the fact, the write already out. So the first write is preceded by
-the gate alone, its output read; and in a series the helper that performs each write runs the gate first and stops the whole series on any deviation, recording what had already been written. Precedent: an executor ran
-the gate and the round's first write in one call and read only afterwards that the backend had been redeployed a minute earlier; the
-series that followed, with the gate inside its helper, stopped itself on the next redeploy before writing and resumed on the new build.
+**A gate before each write is a call of its own, read before the write goes out; in a series it lives inside the write helper.** A gate printed in the same call as an unconditional write reports after the fact. The first write is preceded by the gate alone; in a series the helper runs the gate first and stops the whole series on any deviation, recording what was already written. Precedent: gate and first write in one call read the redeploy only afterwards; the helper-gated series stopped itself on the next redeploy before writing.
 
-**A run that resumes after a gap first reconstructs the gap, and only then acts.** A usage limit, a crash or hours away can cut you off
-while your operation keeps running; acting on memory — a retried step, the next click — may duplicate a write or skip a result. Read the object first, its
-state and its last-modified, since a history shows only what its own process did; then the system's own history (the orchestrator's
-workflow list, the operation's status, the journal) for what finished, when and with what outcome, and for foreign actions inside the gap
-(the manager's side of the same rule: `manual-brief.md`, «A round that resumes after a CALENDAR WAIT»); record the interval and mark
-every outcome inside it as observed after the fact, not live; then go on by the brief's rules for that outcome — a partial result takes the retry the brief allows, nothing more. A background logger set up to watch a long operation is your
-only live witness in such a gap, so its ceiling is the operation's expected end plus at least an hour, not a round number. Precedent: an
-executor was cut off for sixteen hours mid-operation; its logger caught the terminal status but stopped soon after, and the environment went
-unwatched for the rest of the gap — the reconstruction from history held only because nothing else had touched it.
+*And a chain whose later steps act on what a create returned carries the same gate on the create itself* — read from the body, because a refusal often arrives with a success status code and a failure flag inside: a status-only check lets every following step run against an object that does not exist, spending a capped budget of error responses on nothing; a «success» is then classed by the id it returns, as the manager's packages are (`manual-brief.md`, «WHO PRESSES an irreversible step?», its package riders). Precedent: a create refused as «success: false» under a success code, and the six chained calls after it all failed, a sixth of the round's error budget.
+
+**A run that resumes after a gap first reconstructs the gap, and only then acts.** Acting on memory may duplicate a write or skip a result. Read the object first (state, last-modified), then the system's own history for what finished, when, and for foreign actions inside the gap (manager's side: `manual-brief.md`, «A round that resumes after a CALENDAR WAIT»); record the interval, mark outcomes inside it «observed after the fact», then apply the brief's retry rules unchanged. A background logger watching a long operation is your only live witness in the gap: ceiling = expected end plus an hour. Precedent: a sixteen-hour cut-off left the environment unwatched after the logger stopped; reconstruction held only because nothing else had touched it.
+
+*And a blocked step whose unblock is an external transition the round cannot cause* is acted on AT the transition: poll live (`shell-pitfalls.md`, «A wait is a bounded poll in the FOREGROUND», ended by leaving the PENDING set) and act in the same turn it lands — an arbitrary checkpoint minutes later spends the window. When the earliest transition lies hours or a day out, close the round with the state and that moment named — the resumption at it is the manager's (`manual-brief.md`, «A round that resumes after a CALENDAR WAIT», its scheduler rider) — and leave a session-independent observer journal (public read channel, no credentials) as witness under the logger ceiling above; the resumed round reconstructs the gap as above, since the transition's outcome may differ from the predicted one. Precedent: a cleanup operation stuck below a rising external price could end only by a price fall or next-day expiry; the live poll caught that the deadline did not terminate the sent state, and the round closed with a next-day scheduled resumption instead of burning the session on a wait.

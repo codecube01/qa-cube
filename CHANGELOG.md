@@ -11,6 +11,116 @@ section gathers everything since the previous one.
 
 ## [Unreleased]
 
+### Added
+
+- session status `waiting (<what for>)`: a round paused on an external event (development's answer, a deploy, a moment written as `YYYY-MM-DD HH:MM ±HH:MM` for watchers to read) — parked, not abandoned; the report and the retro wait for the round's end, the next `/qa` continues the same round (template, SKILL.md steps 2 and 8, session-folder). Budgets: session-folder.md +10%, SKILL.md +500.
+- planning: a «without a role — refused» requirement on a feature's new operations gets one control read of an older protected registry under the same identity — the new guard proves nothing about the old operations.
+- browser-techniques: a padded substituted list follows the tab's filter variables, the frozen template serving the tab that answers empty.
+- manual brief template, «Retest»: a slot for the sanctions the previous round's rows rested on — re-asked in the retest's start message with the rows and the price of «no», since a sanction does not carry over.
+- planning: a price the product itself offers a third party is gated on its offer against the floor, not on the floor's level.
+- executor: a read every hypothesis predicts (a counter 0 → 0 under «ignored» and «resets») is no evidence — repeat from a state where they part.
+- api-techniques: a read serving as an absence oracle reports «read failed» on a transport error, never an empty list.
+- manual-brief: the body of a write the brief spells out is assembled from the served contract of that operation, required set first, never from a knowledge-base example.
+- playwriter adapter: a re-bind removes the old `page.on` logger handler before re-arming it, or the logger doubles every record.
+- manual-brief (pointing to the adapter's «Network») and the playwriter adapter: a read-only round's mutation guard is an in-page wrapper installed before the application's script, not a request route — a route switches the HTTP cache off and fast navigations meet rate limits and empty roots.
+- planning: a state of milliseconds caught by polling — the poller's minimal step through the real transport is measured at preflight; a step that does not fit makes the stretching lever a start question, one attempt without it.
+- executor: a scripted chain after a create gates on the create's own body verdict (a refusal under a success code; a success classed by its returned id, as the manager's packages are), or the create goes as its own call.
+- manual-brief: a manager's package classes each create by the id its response names (new / existing ours / another's / none), latches on a delta against the baseline snapshot, and stops on a class the step did not declare.
+- manual-brief: a negative read off a store with a retention window names that window — «none in it» is not «unused», a fresh action decides.
+- playwriter adapter: `Meta+V` pastes nothing in extension mode, like `ControlOrMeta+a`; a real paste is the CDP editing command `paste`.
+- browser-techniques: the fail-closed wrapper's one-click arm is disarmed in a `finally` of the arming call.
+- planning: a retest of a long-filed bug reads at step 1 whether the path it was filed on still exists; a removed path is named in the goal verdict.
+- playwriter adapter: a body rewritten by `route.continue({postData})` is not in the request log — read what went out from the route's own journal.
+- planning: a filtered non-zero gets a nil-id control; a defect's after-the-fact control is checked state by state against the carrier, its condition named from the differences.
+- api-techniques: a read batch built from introspection selects object fields two to three levels deep.
+- api-techniques: a batch response with `errors` is «not measured», never an empty result.
+- planning: an access with no renewal — time the manager's re-login to the action window; a `401` mid-block ends the executor's turn with «LOGIN NEEDED».
+- executor: act at the external unblocking transition; hours away — close the round with the moment named for the manager's scheduled resumption and an observer journal.
+- executor: a library version inside an error text discriminates its origin against the served bundles.
+- manual-brief: acceptance asks whether a «not covered — out of the budget» item closes by a route that spends nothing (an intercepted dry run, a read) before publishing it.
+- manual-brief: an executor that cannot be resumed (provider quota, another harness) is handled as a kill — state read and restored first, then a new launch with an addendum.
+- playwriter adapter: a channel that drops every few seconds for a whole round is worked in short idempotent calls — target state, arguments inside the script, `state.page` read at run time, results saved per measurement.
+
+### Changed
+
+- **A paid third-party call is matched by the sending component and the operation's path, not the vendor's host**
+  (`manual-brief.md`, the «Expendables» paid-call rider, its two precedents merged): a vendor address can change without a deploy.
+  One action's worst case is the product's retries on every failure class (an unparsed answer included): reserved before each step,
+  cheap repeats before the real input.
+- **The zsh history-modifier pitfall is no longer about `:e` alone** (`shell-pitfalls.md`): `"$tx:abc…"` turns an `<id>:<uuid>`
+  key into a path when the uuid opens with a modifier letter (`a`, `e`, `h`, `t`, `r`…).
+- **zsh MULTIOS added to the shell pitfalls** (`shell-pitfalls.md`, «zsh is not bash»): `cmd 2>&1 >file | cat` sends stdout to
+  the file and down the pipe at once — stderr goes to a file of its own, no pipe.
+- **A brief inherited from a manager session that stopped mid-round is re-preflighted in the harness that launches the executor**
+  (`manual-brief.md`, the launch-after-a-WAIT entry, new rider and index item): the Entry state and harness-specific lines are dated
+  hypotheses — who is logged in, the tool's session ids, the proxy/env instructions are re-verified and rewritten before launch.
+- **A control arm chosen because someone says it lacks the change is checked at preflight** where the claimed difference is
+  free to read (its request, config, bundle); a revocation is measured on a credential captured before the action
+  (`planning.md`, «The main run and its control» and the revoking-side-effect rider).
+- **A package of irreversible steps is rehearsed with every step's request built and sent on an inert target**, and the
+  package function returns its partial result on an exception (`manual-brief.md`,
+  the burst entry, now headed «A paid probe run by code», its two precedents merged into one; the template's «Who presses» slot carries it).
+- **A preflight reads a precondition only a later identity can query** through the log line of its last write, and **asks whether the
+  user holds a value they are to type**, not only whether they accept its risk (`preflight-run.md`, «What needs the user's hands» and
+  «What a normal preflight does»).
+- **A restriction with an exception gets a positive probe under the restricted role** (`planning.md`, the «and» entry, rewritten
+  tighter, and a rider of its own), its expendable sanctioned in the brief.
+- **A shell command carries no backtick substitution either** (`shell-pitfalls.md`, the files-the-round-produces entry and its index
+  line): the permission check reads it as it reads `$(…)`.
+- **An incident from one build reproduced on another rules out a branch only for the measured build** (`planning.md`, «The main
+  run and its control», a new item and entry): fixes between the builds are listed, each branch's verdict names its build.
+- **The knowledge base is searched by every requirement's noun, not picked by file titles** (`planning.md`, «The tracker is
+  searched at step 1», a rider): a subject a later module took over lives under that module's file.
+- **A job listing that ran out of pages with no match is not «not deployed»** (`planning.md`, «Dating the build», a rider of its own
+  beside the minutes-old one): it is paged on to the environment's last deploy — a stale neighbour is the round's baseline build without the task.
+- **A burst's overlap is proven on the server's clock** (`planning.md`, the overlapping-operations entry; a burst rehearsal's
+  offsets in `manual-brief.md` and the template are reported on it): legs fired in parallel
+  by the client may reach the service as a sequential repeat; the service's access log decides, and one multiplexed connection keeps them together.
+- **A retest whose fix moves the behaviour into a shared helper widens the search zone** (`planning.md`, «what arrived
+  with the fix», whose head now covers new code as well as new fields): the helper's semantics diffed against the old per-site code, one probe per consumer, the widened scope a start question.
+- **Which layer answered is read off every log line of the window, unfiltered and in the log's own order** (`api-techniques.md`,
+  «Requests and answers»): a keyword filter drops the layer that passed the request.
+- **A negative control is not aimed at an assert that separates the conditions only by timing** (`automation.md`, the negative-control
+  entry): «the record exists at the response» is checked against the measured background lag first; shorter → aim at an outcome.
+- **The role of a mutating row in the brief is read off that operation's permission list** (`manual-brief.md`, the «Acting
+  identity» entry): the knowledge base or the target operation on a non-existent id at preflight, never the role's name.
+- **A step the manager presses for the page under test still goes through the page** (`manual-brief.md`, the sanctioned-probe
+  entry): held from the page, sent by the manager, the result handed back — or the client's own-action path stays unmeasured.
+- **A literal's count across two builds is handed over with each match's context** (`manual-brief.md`, the minified-code entry):
+  a changed or unchanged count is no verdict on the fix.
+- **A requirement that access survives by renewing is judged across two renewals** (`manual-brief.md`, «survived / did not
+  reproduce», the twice-the-boundary rule): the first proves the mechanism, only the second its repetition.
+- **A retest row's finding text is copied from the finding's own record** (`manual-brief.md`, the quoted-finding entry): never from
+  a plan's one-line gloss, which keeps one half of a two-defect finding.
+- **Red flags: masking the fields that look secret** (`SKILL.md`): a secrets file is printed by structure or a whitelist, never a mask.
+- **A gate step's failure is planned in the brief** (`manual-brief.md`, a new entry, and the template's «If a gate step fails» line):
+  per step whose success later rows need, the scenarios that fall with it and the ones that run anyway.
+- **A user's action in the environment mid-round is relayed as a dated addendum quoting the user, and the executor is stopped and
+  relaunched from its result** (`manual-brief.md`, «While the executor is running», a rider and an index item).
+- **Red flags: applying a background reviewer's return before its notification** (`SKILL.md`, step 3 and «Red flags»): a duplicate
+  notification is not a new pass.
+- **The manager's own login mid-round uses an account the executor is not working under** (`manual-brief.md`, «While the executor
+  is running»): one session per account ends the executor's session; otherwise the executor is told first.
+- **The automation recommendation weighs four grounds, not size beside the run's price** (`automation.md`, `SKILL.md` step 5):
+  size, regression risk, cost to build, a run's price; a step in an existing test also checks the fixtures its class asserts.
+- **executor, the playwriter adapter, manual-brief and automation tightened**: the same rules in fewer words, the precedents
+  the tightening had dropped restored.
+- **Budgets +10%, the files being full** (`check_engine_edits.py`): planning.md 260 150, manual-brief.md 186 340,
+  browser/playwriter.md 19 965.
+
+### Fixed
+
+- `session.py max-id`: a prefix given without its separator (`ABC` where `ABC-12` is assigned) is refused with the right flag instead of answering «none assigned yet, next ABC1».
+- **The Playwriter adapter's `context.pages()` claim is corrected** — it lists only the tabs of sessions sharing the group,
+  never another group's; on 0.13.0 a new session sees only orphaned tabs, so live tabs are reused via the owner session
+  (`browser/playwriter.md`).
+- **`check_session.py` matches a result to the brief just before it** when a suffix repeats in one folder (an older
+  round's `-3` brief next to round 3's), instead of the last brief with that suffix.
+- **Playwriter prints the full URL of a tab a click opens** (`browser/playwriter.md`, «No output filter»): a link carrying a secret
+  is read off its `href`, never clicked open; a check that needs the link's own tab becomes a question.
+- **Playwriter: a page that rewrites its own address is read through `page.evaluate`** (`browser/playwriter.md`): `snapshot()` throws
+  «Page navigated while the accessibility snapshot was being captured» there.
+
 ## [0.19.117] — 2026-12-01
 
 ### Added
