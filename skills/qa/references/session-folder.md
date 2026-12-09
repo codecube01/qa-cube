@@ -20,6 +20,8 @@ a way the folder has already been broken once, and the precedent that closes it 
 **Continuing a session: round 2+**
 
 - before the first write: is another manager running this folder right now — then stop, writing nothing
+- a passport without the front block gets one in the round's first write to it
+- a `waiting` round is parked, not abandoned: what it waits for in one parsable form, and continuing it is the same round
 - date the round's trigger before anything else
 - the previous findings' triage is read in every thread they were posted into, not only the task's own
 - «posted» is checked in the thread itself: a previous comment that never reached the tracker carries its questions forward in full
@@ -71,9 +73,35 @@ path. Either one → stop before the first move: no rename, no new file, no line
 a login «just to check» can sign the running round out through a shared cookie store or rate limit. Say which session runs the
 folder and since when (a preflight run, in its card: `preflight-run.md`); new input for that round goes to its manager. Old files
 and no live transcript mean an abandoned round, finished by this one (below, «checked for being FINISHED»); a `preflight-done`
-folder whose transcript ended on the card is parked, and is continued (`preflight-run.md`, «The continuation»). Precedent: a watcher
+folder whose transcript ended on the card is parked, and is continued (`preflight-run.md`, «The continuation»); so is a `waiting`
+one (below). Precedent: a watcher
 launched a preflight on a round another manager had briefed minutes before and was signing its identities into; the preflight
 stopped with nothing written — its own access check would have overwritten the sessions the running round had just opened.
+
+### A passport without the front block gets one in the round's first write to it
+
+A session from before the block (`templates/0-session.md`: `qa-session`, `scope`, `related`) gets it in the round's first write to
+`0-session.md`, filled from the Tasks line as it reads TODAY — ids the session tests to `scope`, ids it only names to `related`;
+an id the earlier rounds took into scope and this one drops goes to `related`, and the round log says so. The Claude Code hook hands
+every write of a passport whose block is absent or disagrees with its Tasks line back to the agent (the write has landed; the
+next move fixes the block), so the block cannot be put off to the finale.
+Precedent: the block replaced a dashboard's prose parser that had collected ten exclusion phrasings and still read «a neighbour,
+not taken: a tool» as scope.
+
+### A `waiting` round is parked, not abandoned — and continuing it is the same round
+
+`waiting` is a round paused on an external event: an answer from development or the analyst, a deploy, a moment (a nightly job, a
+timer, a date). Set it when the user says so («we wait for development's answer») or the round needs a later moment; the
+parentheses say, in the session's language, what for — `waiting (development: whose side the API-1 error is)`. A moment goes in
+ONE form, `YYYY-MM-DD HH:MM ±HH:MM` — `waiting (2026-12-07 21:00 +03:00 — the nightly job's report)`: watchers read it out of
+the status. With it: a round-log row «paused: <what for>», the registry's cell saying the same, and the stop (a pause:
+`manual-brief.md`, «While the executor is running»). The report and the retro wait for the round's end. Not `blocked` (nothing to test with, no event to wait for), not
+`preflight-done` (the user's decision on the card).
+
+The next `/qa` continues the SAME round — no rename, no new round number. First it checks that the awaited thing happened (the
+answer in the tracker, the moment passed); not yet → say what is still awaited and stop, status unchanged. A new build with the
+awaited fix is a new round. Precedent: pauses lived as free words after the status («preflight-done — postponed by the user»),
+a watcher guessed them from one word, and a round paused under `in progress` read as one whose agent had died.
 
 ### Date the round's trigger before anything else
 

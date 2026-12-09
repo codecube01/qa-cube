@@ -10,3 +10,7 @@ evals/results/
 
 # the private denylist of real names — never in git (see .github/scripts/check_identifiers.py)
 .identifiers.local
+
+# skills installed locally for this checkout (skills CLI) — not part of the plugin
+.claude/skills/
+skills-lock.json

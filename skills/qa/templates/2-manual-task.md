@@ -50,6 +50,9 @@
   |---|---|---|---|---|
   | <FR-3> | pass / fail / partial / not covered; for a fail — what ALREADY held in that round (its control), or the executor reports old behaviour as «narrowed» | <id or —> | <`RAW_ENUM` sends / «Caption» shows — say which one you hold; for a control the fix renames or merges, the raw value each option sent then> | <fixed / remains / unknown> |
 
+- Sanctions the previous rows rested on: <each row the previous round measured only under the user's sanction (a delay on a shared stub, a
+  flag switched and restored) — a sanction covers one round and does not carry over, so it was re-asked in the retest's START message with
+  the rows and the price of «no»: the answer, or «none»; asked only after the result, the same «yes» costs a second launch and a recount>
 - What remains: <what recon shows still unfixed — named here it comes back as a separate finding, unnamed it comes back as a doubt>
 - Already filed on these surfaces: <finding ids from the session reports and the side-findings registry — this task's and the neighbours' —
   on the header, the shared formatter, the pass-through text the round will meet>
@@ -122,16 +125,16 @@ The wording that keeps a row a question:
 
 - Probe: <the call, the object (checked free before the question: the test code by its id and name, its own description, the environment snapshot), the hostile value(s), what the permission said>
 - Acting identity and carrier: <as in scenario <N>'s row — never restated here>
-- Body: <written out whole, field by field — each checked against the knowledge base for a value known to crash or page someone; the other fields chosen by the order of the checks>
+- Body: <written out whole, field by field, its shape from the operation's served contract — each checked against the knowledge base for a value known to crash or page someone; the other fields chosen by the order of the checks>
 - Read channel for the effect: <alive, proven by <a read the manager took at planning> — a probe whose oracle recon already showed dead is not sanctioned; it is deferred with its carrier recorded>
-- Who presses: <the executor — a reversible step | the user, through the pause protocol | the manager, by its own call or in the executor's prepared tab (through the executor's session where the tool has sessions, `browser/<tool>.md`) — an IRREVERSIBLE step is never the executor's; the sanction question already said who; several pressed by the manager → one ordered package, each command with its own gate and a latch against a second run>
+- Who presses: <the executor — a reversible step | the user, through the pause protocol | the manager, by its own call or in the executor's prepared tab (through the executor's session where the tool has sessions, `browser/<tool>.md`) — an IRREVERSIBLE step is never the executor's; the sanction question already said who; several pressed by the manager → one ordered package, each command with its own gate and a latch against a second run, rehearsed first with every step's request sent on an inert target and returning its partial result on an exception; a step the page under test takes itself → held from the page, sent by the manager, the result handed back to the page>
 - Combining hostile values: <allowed into one artifact if each stays identifiable in the output; one failing the operation → unwind into separate probes | not allowed>
 - Unanticipated refusal: <names the cause literally → the response proves the mechanism, no control; generic → one control call with <a value known to resolve> is authorised, leaving <residue>>
 - Overshoot cap: <exceed the available amount by the smallest amount that still proves the guard is gone>
 - Reverse: <works | known not to work — the stuck value is the expected artifact and the evidence; record it under environment artifacts, not as a protocol failure | a switch-off of a process — the residue it leaves (a queue, a retry, a job) and its drain: <…>, gated | not yet known — a probe parked on it runs once scenario <N> proves it, never «not covered»>
 - Budget unit: <one pair of mutations per PROPERTY to be shown, on the same object, each reversed before the next; restorations count>
 - A process the probe starts: <not terminated by you — record its id, state and attempt count at the end of the round; the report hands the decision to the team>
-- Timed burst (a paid probe of simultaneous and offset calls): <rehearsed first, free — the same code with a harmless read under the mutation's alias, no budget flag, nothing stored; the measured offsets reported before the pause | not a burst>
+- Timed burst (a paid probe of simultaneous and offset calls): <rehearsed first, free — the same code with a harmless read under the mutation's alias, no budget flag, nothing stored; the offsets, read on the server's clock, reported before the pause | not a burst>
 - When it runs: <a step in scenario <N>'s row, between <step> and <step> — written there, not only here | any point of the round>
 
 ## Budget & limits (delete a line that does not apply)
@@ -210,6 +213,8 @@ mutations, on the round's own fixture only. Where the access is unstable, the «
 session-bound block, its mutations included, as a batch while the session lives, the independent contour after it, the identity oracle
 before each block; and where the session may die in minutes, the reading list above is split the same way — before the session-bound
 block only what it cannot run safely without, the rest right after it.
+
+- If a gate step fails: <step <k> → falls with it: <scenarios, recorded «blocked by <k>» with what the failure left> · runs anyway: <scenarios> — one line per step whose SUCCESS later rows need | no row needs another's success>
 
 | # | Scenario | Expected effect + channel | Fixture | Acting identity | Session-bound | Closable alone | Disarm after |
 |---|---|---|---|---|---|---|---|

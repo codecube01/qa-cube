@@ -43,7 +43,8 @@ fallback is the same in every harness:
   first and marked;
 - **no plugin-root variable** → `<plugin root>` is two directories above the `SKILL.md` you are reading
   (`skills/qa/SKILL.md` → the root); you know that path, the harness gave it to you;
-- **no hooks** → the session is not renamed after the task; nothing else depends on hooks;
+- **no hooks** → the session is not renamed after the task, and the passport's front block is not checked on write: run
+  `check_session.py --passport <folder>/0-session.md` yourself after each write of the passport;
 - **transcripts elsewhere or in another format** → `transcripts.py --root <dir>`; exit code 1 (none found,
   or a format it cannot read) → the retro carries the line «no transcript numbers in this harness» and goes
   on without them;

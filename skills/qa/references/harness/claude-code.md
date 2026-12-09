@@ -64,7 +64,10 @@ For an installed plugin the root is the install cache (`~/.claude/plugins/cache/
 ## Hooks
 
 Yes: `hooks/hooks.json` renames a `/qa <task>` session after the task number (`UserPromptSubmit` and a
-`PreToolUse` on `Skill`). Uses `jq`; without it the rename is skipped.
+`PreToolUse` on `Skill`), and a `PostToolUse` on `Write|Edit|MultiEdit` runs `check_session.py --passport` over every
+written `<session folder>/0-session.md` — a front block that disagrees with the Tasks line comes back to the agent as
+the hook's feedback (exit 2 after the tool ran: the write has landed and is fixed by the next move, not refused).
+Both use `jq`; without it they are skipped.
 
 ## Connecting an MCP server
 

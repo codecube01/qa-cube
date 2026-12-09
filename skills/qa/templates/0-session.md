@@ -1,11 +1,16 @@
+---
+qa-session: 1
+scope: [<main task id>, <each related task pulled into scope>]
+related: [<each task the Tasks line names but the session does NOT test — a tool, context, a neighbour; or empty>]
+---
 # Session: <name>
 
-- **Tasks:** <link to the main one> <+ related tasks pulled into scope (front+back in one session)>
+- **Tasks:** <link to the main one> <+ related tasks pulled into scope (front+back in one session)> <+ tasks named here but left out, and why — every id on this line sits in `scope` or `related` above>
 - **Mode:** full cycle | automation-only (status→mode mapping — in the profile)
 - **Requirements:** spec-grade | draft — <one-phrase rationale: are there acceptance criteria / FRs / numbered items>
 - **Environment:** <env>
 - **Harness:** <claude-code | codex | opencode | other — per `references/harness/README.md`>
-- **Status:** in progress | preflight-done | dropped | done | bugs | blocked
+- **Status:** in progress | preflight-done | waiting (<what for>; a moment as `YYYY-MM-DD HH:MM ±HH:MM`) | dropped | done | bugs | blocked
 - **TMS cases:** <ids; with `test-cases: upfront` the analyst writes them before the run, with `inline` they appear after the executor>
 - **Autotest:** <test: class/file#method> (appears after the executor)
 

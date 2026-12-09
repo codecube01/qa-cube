@@ -451,6 +451,13 @@ class ScenarioHeadingsTest(unittest.TestCase):
         result = "## 0\n## S1\n## S2\n## S3\n"
         self.assertEqual(self.missing(result, "9-manual-result-2.md"), ["S4"])
 
+    def test_a_repeated_suffix_matches_the_brief_just_before_the_result(self):
+        (self.dir / "6-manual-task-3.md").write_text(BRIEF, encoding="utf-8")
+        (self.dir / "16-manual-task-3.md").write_text(BRIEF.replace("| S3 |", "| S9 |"), encoding="utf-8")
+        result = "## 0\n## S1\n## S2\n## S3\n"
+        self.assertEqual(self.missing(result, "7-manual-result-3.md"), [])
+        self.assertEqual(self.missing(result, "17-manual-result-3.md"), ["S9"])
+
     def test_no_brief_or_no_scenario_table_is_quiet(self):
         (self.dir / "2-manual-task.md").write_text("# Brief\n\n- scenario one\n", encoding="utf-8")
         self.assertEqual(self.missing("## Summary\n"), [])
@@ -471,6 +478,123 @@ class QuestionNotesTest(unittest.TestCase):
             plan = Path(tmp) / "1-plan.md"
             plan.write_text("why this order?\n", encoding="utf-8")
             self.assertEqual(check_session.question_notes(plan), [])
+
+
+def passport(block: str, tasks: str) -> list[str]:
+    text = f"{block}# Session: coupon stacking\n\n- **Tasks:** {tasks}\n- **Mode:** full cycle\n\n## Round log\n"
+    return [m for _, m in check_session.scan_passport(text.splitlines())]
+
+
+BLOCK = "---\nqa-session: 1\nscope: [ACME-412]\nrelated: [ACME-411]\n---\n"
+LINK = "https://tracker.example.com/browse/"
+
+
+class PassportCaughtTest(unittest.TestCase):
+    def test_a_declined_neighbour_written_as_a_link_must_be_declared(self):
+        # the shape that paid for the rule: named, linked, «not taken» in prose — and in no list
+        block = "---\nqa-session: 1\nscope: [ACME-412]\nrelated: []\n---\n"
+        found = passport(block, f"[ACME-412]({LINK}ACME-412/). A neighbour — [ACME-411]({LINK}ACME-411/): "
+                                f"**not taken into scope, used as a tool**.")
+        self.assertEqual(len(found), 1)
+        self.assertIn("ACME-411", found[0])
+
+    def test_a_bare_id_under_a_known_prefix_must_be_declared(self):
+        found = passport(BLOCK, "[ACME-412](x) with ACME-411 and ACME-430 in the same bundle")
+        self.assertEqual(len(found), 1)
+        self.assertIn("ACME-430", found[0])
+
+    def test_no_block_at_all(self):
+        found = passport("", "[ACME-412](x)")
+        self.assertEqual(len(found), 1)
+        self.assertIn("no front block", found[0])
+
+    def test_an_empty_scope(self):
+        found = passport("---\nqa-session: 1\nscope: []\nrelated: []\n---\n", "nothing")
+        self.assertTrue(any("empty" in m for m in found), found)
+
+    def test_an_id_in_both_lists(self):
+        found = passport("---\nqa-session: 1\nscope: [ACME-412]\nrelated: [ACME-412]\n---\n", "[ACME-412](x)")
+        self.assertTrue(any("both" in m for m in found), found)
+
+    def test_a_placeholder_left_from_the_template(self):
+        found = passport("---\nqa-session: 1\nscope: [<main task id>]\nrelated: []\n---\n", "x")
+        self.assertTrue(any("not a task id" in m for m in found), found)
+
+    def test_a_block_list_is_not_a_one_line_list(self):
+        found = passport("---\nqa-session: 1\nscope: ACME-412\nrelated: []\n---\n", "x")
+        self.assertTrue(any("one-line list" in m for m in found), found)
+
+    def test_an_unknown_key_and_a_missing_one(self):
+        found = passport("---\nqa-session: 1\nscope: [ACME-412]\nstatus: done\n---\n", "[ACME-412](x)")
+        self.assertTrue(any("unknown key `status`" in m for m in found), found)
+        self.assertTrue(any("`related`" in m for m in found), found)
+
+    def test_an_unclosed_block_is_no_block(self):
+        found = passport("---\nqa-session: 1\nscope: [ACME-412]\n", "x")
+        self.assertTrue(any("no front block" in m for m in found), found)
+
+    def test_a_continuation_line_of_the_tasks_item_is_read(self):
+        text = BLOCK + "# Session: x\n\n- **Tasks:** [ACME-412](x),\n  and the backend part [ACME-430](y)\n- **Mode:** m\n"
+        found = [m for _, m in check_session.scan_passport(text.splitlines())]
+        self.assertEqual(len(found), 1)
+        self.assertIn("ACME-430", found[0])
+
+
+class PassportQuietTest(unittest.TestCase):
+    def test_a_declared_neighbour(self):
+        self.assertEqual(passport(BLOCK, f"[ACME-412](x). A neighbour — [ACME-411]({LINK}ACME-411/): a tool."), [])
+
+    def test_a_localized_caption(self):
+        text = BLOCK + "# Сессия: x\n\n- **Задачи:** [ACME-412](x), смежная ACME-411 не берётся\n"
+        self.assertEqual(check_session.scan_passport(text.splitlines()), [])
+
+    def test_requirement_markers_are_not_tasks(self):
+        self.assertEqual(passport(BLOCK, "[ACME-412](x) — FR-1, AC-2 and API-3 of its spec"), [])
+
+    def test_an_id_inside_a_link_target_is_not_a_mention(self):
+        self.assertEqual(passport(BLOCK, f"[the coupon task]({LINK}ACME-412/), see also ACME-411"), [])
+
+    def test_the_project_path_form(self):
+        other = "group/api" + "#" + "851"  # assembled so the identifier check sees no tracker id here
+        block = f"---\nqa-session: 1\nscope: [service#456]\nrelated: [{other}]\n---\n"
+        self.assertEqual(passport(block, f"[service#456](x); the backend part [{other}](y) is a tool"), [])
+
+    def test_the_project_path_form_must_be_declared_too(self):
+        other = "group/api" + "#" + "851"
+        block = "---\nqa-session: 1\nscope: [service#456]\nrelated: []\n---\n"
+        found = passport(block, f"[service#456](x); the backend part [{other}](y)")
+        self.assertEqual(len(found), 1)
+        self.assertIn(other.upper(), found[0])
+
+    def test_ids_are_matched_case_insensitively(self):
+        self.assertEqual(passport(BLOCK, "acme-412 and [acme-411](x)"), [])
+
+    def test_ids_elsewhere_in_the_header_are_not_the_tasks_line(self):
+        text = BLOCK + "# Session: x\n\n- **Tasks:** [ACME-412](x)\n- **Status:** bugs — filed ACME-500, ACME-501\n"
+        self.assertEqual(check_session.scan_passport(text.splitlines()), [])
+
+    def test_the_engine_template_is_not_a_session_passport(self):
+        template = REPO / "skills" / "qa" / "templates" / "0-session.md"
+        self.assertEqual(check_session.check_file(template, 850, 0), [])
+
+
+class PassportDriverTest(unittest.TestCase):
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        self.dir = Path(self._tmp.name) / "2026-09-14_acme-412-coupon"
+        self.dir.mkdir()
+        self.path = self.dir / "0-session.md"
+
+    def tearDown(self):
+        self._tmp.cleanup()
+
+    def test_a_session_passport_is_checked_in_the_folder_run(self):
+        self.path.write_text("# Session: x\n\n- **Tasks:** [ACME-412](x)\n", encoding="utf-8")
+        self.assertTrue(any("no front block" in p for p in check_session.check_file(self.path, 850, 0)))
+
+    def test_the_passport_mode_checks_the_block_alone(self):
+        self.path.write_text(BLOCK + "# Session: x\n\n- **Tasks:** [ACME-412](x)\n\n| a | b |\n|---|\n", encoding="utf-8")
+        self.assertEqual(check_session.check_passport(self.path), [])
 
 
 class EngineFilesTest(unittest.TestCase):

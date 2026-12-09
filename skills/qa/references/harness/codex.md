@@ -39,7 +39,8 @@ the retro carries «no transcript numbers in this harness».
 
 ## Hooks
 
-None: `.codex-plugin/plugin.json` declares no hooks, so the session is not renamed after the task.
+None: `.codex-plugin/plugin.json` declares no hooks, so the session is not renamed after the task, and the passport's
+front block is checked by hand: `check_session.py --passport <folder>/0-session.md` after each write of the passport.
 
 ## Connecting an MCP server
 
