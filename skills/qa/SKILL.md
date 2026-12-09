@@ -121,7 +121,10 @@ frontend task has a related backend task in a suitable status on the same enviro
 — proposed to the user, not decided alone: when and how wide the round runs is a start question, asked now, before step 2 makes the
 folder, and an option resting on a fact the task never states (a limit read off the developer's report, a refusal measured earlier) names
 that source and says the task is silent on it (the entry is in `references/planning.md`, «What the plan rests on», which is read only at step 3).
-Related tasks that pass the filter enter the scope, the plan and the briefs. **Each of the three ways is a query you RUN and whose result you
+Related tasks that pass the filter enter the scope, the plan and the briefs. **The scope is DATA: the front block of `0-session.md`** —
+`scope:` the ids tested, `related:` every other id the Tasks line names (a tool, context, a neighbour); the user's «not that one» moves
+an id to `related` in the same move. Watchers read the block, not the prose, and `check_session.py --passport` (a hook on every write
+in Claude Code) refuses a named id that sits in neither: a declined neighbour written as «not taken, a tool» read as scope. **Each of the three ways is a query you RUN and whose result you
 write into `0-session.md`, not a box you tick** — «relations came back empty» closes way (1) only, and the subtask scan is the one that gets
 skipped, because the tracker shows no hint that it is missing. Where the tracker's API makes subtasks awkward to list (a timeout on the
 child-of filter, a parent field that is not searchable), the project's tracker skill names the working route; run it. And **every related
@@ -188,7 +191,7 @@ old scheme»: what is left as it is, and the two files that are renamed even so.
 
 The file skeletons live in `templates/` next to this skill:
 ```
-0-session.md           # meta (tasks, mode, env, status, round log) + the task's raw source
+0-session.md           # front block (scope, related) + meta (tasks, mode, env, status, round log) + the task's raw source
 1-plan.md              # the plan: what we test, why, scenarios by priority
 2-manual-task.md       # the manual tester's brief
 3-manual-result.md     # written by the manual tester, incrementally; the automator's evidence

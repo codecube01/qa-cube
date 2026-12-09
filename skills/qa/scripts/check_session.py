@@ -4,8 +4,9 @@
     check_session.py <sessions>/2026-09-14_acme-412-coupon/3-manual-result.md
     check_session.py <sessions>/2026-09-14_acme-412-coupon/          # the whole folder
     check_session.py --max-cell 850 --min-sections 3 <file> …
+    check_session.py --passport <sessions>/2026-09-14_acme-412-coupon/0-session.md   # the front block alone
 
-Six rules the engine states in prose and, until now, asked an agent to honour by eye:
+Seven rules the engine states in prose and, until now, asked an agent to honour by eye:
 
 - **no secret value goes into a session file.** The rule is repeated in four instructions because an
   instruction is the only thing that ever enforced it — and session folders are committed into the
@@ -29,6 +30,11 @@ Six rules the engine states in prose and, until now, asked an agent to honour by
   never reset, and round 2+ takes its names from `session.py next-file`; a round that counted by
   hand named three files `8-…` once, and the folder's order of work was gone with it. Checked only
   when the target is a folder; `0-session.md` and `99-report.md` sit outside the numbering.
+- **the passport's scope is data, not prose.** `0-session.md` opens with a front block — `scope:` the
+  tasks the session tests, `related:` the ones it names and does not — and every task id on the Tasks
+  line (the header's first item) sits in one of the two. Watchers and digests read the block; prose
+  they had to guess from, and «a neighbour, not taken: used as a tool» read as scope until the guess
+  learned that wording too. `--passport` runs this rule alone (the Claude Code hook on every write).
 - **every scenario of the brief has a heading in the manual result.** The brief's scenario table is
   keyed by ids in its `#` column, and the executor's sections carry them (`## S3 — …`, `## S2b + S6 — …`).
   A result's closing tables are written last, from the executor's context, and cite every step even
@@ -400,6 +406,127 @@ def scan_questions(lines: list[str]) -> list[tuple[int, str]]:
     return out
 
 
+# --- the passport's front block ------------------------------------------------------------------
+#
+# Which tasks a session tests used to live in one prose line, and every reader outside the engine — a
+# queue dashboard, a digest — parsed that prose. Each new turn of phrase was a new wrong answer: «a
+# neighbour, not taken into scope, used as a tool» read as scope, because the parser knew «not in
+# scope» and not «in scope: not taken». Precedent: a watcher showed a task the user had explicitly
+# declined as part of another session's bundle; its exclusion rules had grown by ten precedents and
+# missed the eleventh. So the scope is written as data, and the prose line is checked against it: an
+# id the line names is either tested (`scope`) or named and left out (`related`) — the manager
+# decides which at the moment of writing it, not a reader's regex afterwards. The qa-day digest reads the same block
+# (`skills/qa-day/scripts/qa_day.py`, `parse_passport`) — a change to its format edits both.
+
+PASSPORT = "0-session.md"
+SESSION_FOLDER = re.compile(r"^\d{4}-\d{2}-\d{2}_")
+PASSPORT_SCHEMA = "1"
+FRONT_KEYS = ("qa-session", "scope", "related")
+# A task id as trackers shape them: `ACME-412`, or `<project path>#<number>` — `service#456`.
+TASK_ID = re.compile(r"^[A-Za-z][\w./-]*?[-#]\d+$")
+ID_PREFIX = re.compile(r"^(.*?)[-#]\d+$")
+FLOW_LIST = re.compile(r"^\[(.*)\]$")
+LINKED_ID = re.compile(r"\[\s*([A-Za-z][\w./-]*?[-#]\d+)\s*\]\(")
+HEADER_ITEM = re.compile(r"^[-*]\s+\*\*")
+FRONT_HINT = ("open the file with the front block of `templates/0-session.md`: `---` / `qa-session: 1` / "
+              "`scope: [<ids the session tests>]` / `related: [<ids it names and does not test>]` / `---`")
+
+
+def front_block(lines: list[str]) -> tuple[dict[str, tuple[int, str]], int] | None:
+    """The `---`-fenced block on the file's first line: {key: (line number, raw value)} and the index of
+    the first line after it. None when the file does not open with one, or never closes it."""
+    if not lines or lines[0].strip() != "---":
+        return None
+    for end in range(1, len(lines)):
+        if lines[end].strip() == "---":
+            fields: dict[str, tuple[int, str]] = {}
+            for n in range(1, end):
+                key, _, value = lines[n].partition(":")
+                if key.strip():
+                    fields[key.strip()] = (n + 1, value.strip())
+            return fields, end + 1
+    return None
+
+
+def id_list(raw: str) -> list[str] | None:
+    """`[ACME-1, service#456]` → the ids; `[]` → []; anything else → None."""
+    m = FLOW_LIST.match(raw)
+    if not m:
+        return None
+    return [item.strip() for item in m.group(1).split(",") if item.strip()]
+
+
+def tasks_item(lines: list[str], start: int) -> tuple[int, str] | None:
+    """The header's first `- **…:**` item — the Tasks line, matched by position because its caption is
+    in the session's language — with its indented continuation lines, and its line number."""
+    for i in range(start, len(lines)):
+        if lines[i].startswith("## "):
+            return None
+        if HEADER_ITEM.match(lines[i]):
+            parts = [lines[i]]
+            for nxt in lines[i + 1:]:
+                if not nxt.strip() or not nxt[:1].isspace() or HEADER_ITEM.match(nxt.lstrip()):
+                    break
+                parts.append(nxt.strip())
+            return i + 1, " ".join(parts)
+    return None
+
+
+def named_ids(item: str, prefixes: set[str]) -> set[str]:
+    """The task ids the Tasks line names: every id written as a link's text, and every bare id under a
+    prefix the block already uses. A bare token of an unknown prefix may be a requirement marker
+    (`FR-1`, `AC-2`), so it is not counted; a path segment (`/browse/ACME-1/`) is a link's target."""
+    found = {hit.upper() for hit in LINKED_ID.findall(item)}
+    for prefix in prefixes:
+        pattern = rf"(?<![\w./#-]){re.escape(prefix)}[-#]\d+(?!\w)"
+        found |= {hit.upper() for hit in re.findall(pattern, item, re.I)}
+    return found
+
+
+def scan_passport(lines: list[str]) -> list[tuple[int, str]]:
+    block = front_block(lines)
+    if block is None:
+        return [(1, f"no front block — {FRONT_HINT}; watchers and digests read the session's tasks from it")]
+    fields, body_at = block
+    out: list[tuple[int, str]] = []
+    for key in fields:
+        if key not in FRONT_KEYS:
+            out.append((fields[key][0], f"front block: unknown key `{key}` — the schema has {', '.join(FRONT_KEYS)}"))
+    missing = [k for k in FRONT_KEYS if k not in fields]
+    if missing:
+        out.append((1, f"front block: no {', '.join(f'`{k}`' for k in missing)} — {FRONT_HINT}"))
+    if "qa-session" in fields and fields["qa-session"][1] != PASSPORT_SCHEMA:
+        out.append((fields["qa-session"][0], f"front block: `qa-session: {fields['qa-session'][1]}` — "
+                                             f"this engine writes schema {PASSPORT_SCHEMA}"))
+    declared: dict[str, set[str]] = {}
+    for key in ("scope", "related"):
+        if key not in fields:
+            continue
+        n, raw = fields[key]
+        ids = id_list(raw)
+        if ids is None:
+            out.append((n, f"front block: `{key}` is not a one-line list — `{key}: [ACME-1, ACME-2]`, `[]` when empty"))
+            continue
+        for bad in [i for i in ids if not TASK_ID.match(i)]:
+            out.append((n, f"front block: `{bad}` in `{key}` is not a task id (`ACME-412`, `service#456`)"))
+        declared[key] = {i.upper() for i in ids if TASK_ID.match(i)}
+    if "scope" in fields and id_list(fields["scope"][1]) == []:
+        out.append((fields["scope"][0], "front block: `scope` is empty — the session tests at least its main task"))
+    both = declared.get("scope", set()) & declared.get("related", set())
+    for task in sorted(both):
+        out.append((fields["related"][0], f"front block: {task} is in both `scope` and `related` — one of them"))
+
+    item = tasks_item(lines, body_at)
+    if item is not None and declared:
+        known = declared.get("scope", set()) | declared.get("related", set())
+        prefixes = {m.group(1) for task in known if (m := ID_PREFIX.match(task))}
+        for task in sorted(named_ids(item[1], prefixes) - known):
+            out.append((item[0], f"{task} is named on the Tasks line and sits in neither `scope` nor `related` — "
+                                 f"tested in this session → `scope`; named but not tested (a tool, context, a "
+                                 f"neighbour the user declined) → `related`"))
+    return out
+
+
 # --- structure -----------------------------------------------------------------------------------
 
 
@@ -437,7 +564,19 @@ def check_file(path: Path, max_cell: int, min_sections: int) -> list[str]:
     sections_needed = min_sections if "result" in path.stem.lower() else 0
     problems = (scan_secrets(lines) + scan_tables(lines, max_cell) + scan_structure(lines, sections_needed)
                 + scan_screenshots(lines, session_folder(path)) + scan_scenarios(lines, path))
+    if path.name == PASSPORT and SESSION_FOLDER.match(path.parent.name):  # not the engine's own template
+        problems += scan_passport(lines)
     return [f"{path}:{n}: {message}" for n, message in sorted(problems)]
+
+
+def check_passport(path: Path) -> list[str]:
+    """The front-block rule alone, for the hook that runs on every write of a passport: the file is
+    mid-round there, and the other rules have their own moment (the result, the report)."""
+    try:
+        lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
+    except OSError as exc:
+        return [f"{path}: cannot read — {exc}"]
+    return [f"{path}:{n}: {message}" for n, message in sorted(scan_passport(lines))]
 
 
 def question_notes(path: Path) -> list[str]:
@@ -509,7 +648,15 @@ def main() -> int:
     parser.add_argument("--max-cell", type=int, default=MAX_CELL, help=f"table cell limit (default {MAX_CELL})")
     parser.add_argument("--min-sections", type=int, default=MIN_SECTIONS, help=f"default {MIN_SECTIONS}")
     parser.add_argument("--no-structure", action="store_true", help="skip the section-count check")
+    parser.add_argument("--passport", action="store_true",
+                        help="only the passport's front-block rule, over each given 0-session.md")
     args = parser.parse_args()
+
+    if args.passport:
+        found = [p for t in args.targets for p in check_passport(Path(t).expanduser())]
+        for problem in found:
+            print(f"  · {problem}")
+        return 1 if found else 0
 
     files = collect(args.targets)
     data_files = collect_data(args.targets)  # a logs folder holds no markdown and is still scanned

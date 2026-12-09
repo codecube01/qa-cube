@@ -161,7 +161,19 @@ def parse_passport(text: str) -> dict:
     lines = text.splitlines()
     title = ""
     start = 0
-    for i, line in enumerate(lines):
+    scope: list[str] = []
+    # the front block (`templates/0-session.md`): the session's tested ids. The same block is parsed and checked by
+    # `skills/qa/scripts/check_session.py` (`front_block`, `scan_passport`) — a change to its format edits both.
+    if lines and lines[0].strip() == "---":
+        for i in range(1, len(lines)):
+            if lines[i].strip() == "---":
+                start = i + 1
+                break
+            key, _, value = lines[i].partition(":")
+            match = re.match(r"^\[(.*)\]$", value.strip())
+            if key.strip() == "scope" and match:
+                scope = [item.strip() for item in match.group(1).split(",") if item.strip()]
+    for i, line in enumerate(lines[start:], start):
         if line.startswith("# "):
             title = line[2:].strip()
             start = i + 1
@@ -176,7 +188,7 @@ def parse_passport(text: str) -> dict:
         if re.match(r"^\s*-\s+\*\*", line):
             header.append(line.strip())
     rows = table_rows(lines[body_at:])
-    return {"title": title, "header": header, "last_round": rows[-1] if rows else ""}
+    return {"title": title, "header": header, "last_round": rows[-1] if rows else "", "scope": scope}
 
 
 def parse_report(text: str) -> dict:
@@ -243,7 +255,10 @@ class Session:
     def tasks(self) -> list[str]:
         """The session's task ids: the folder name (the main task) plus the passport's title (a multi-task session names
         the rest there). Deliberately NOT the whole passport — its body lists parent tasks, neighbors and past rounds, and
-        that noise would make every digest line claim half the tracker."""
+        that noise would make every digest line claim half the tracker. A passport with the front block states its
+        scope outright, and that list is the answer; the guess above is for sessions from before the block."""
+        if (self.passport or {}).get("scope"):
+            return list(self.passport["scope"])
         found: list[str] = []
         for text in (self.slug, (self.passport or {}).get("title", "")):
             for hit in ID_RE.findall(text or ""):

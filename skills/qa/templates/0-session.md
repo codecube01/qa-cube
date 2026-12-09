@@ -1,6 +1,11 @@
+---
+qa-session: 1
+scope: [<main task id>, <each related task pulled into scope>]
+related: [<each task the Tasks line names but the session does NOT test — a tool, context, a neighbour; or empty>]
+---
 # Session: <name>
 
-- **Tasks:** <link to the main one> <+ related tasks pulled into scope (front+back in one session)>
+- **Tasks:** <link to the main one> <+ related tasks pulled into scope (front+back in one session)> <+ tasks named here but left out, and why — every id on this line sits in `scope` or `related` above>
 - **Mode:** full cycle | automation-only (status→mode mapping — in the profile)
 - **Requirements:** spec-grade | draft — <one-phrase rationale: are there acceptance criteria / FRs / numbered items>
 - **Environment:** <env>

@@ -270,6 +270,17 @@ class TaskIdTest(TempProject):
         folder = self.session("2026-09-01_rbac-review", passport="# An initiative run\n")
         self.assertEqual(qa_day.Session(folder).tasks, [])
 
+    def test_the_front_block_scope_is_the_answer(self):
+        """A neighbour the title names but the session declined stays out; the block decides, not the title."""
+        folder = self.session(
+            "2026-09-01_acme-412-coupon",
+            passport="---\nqa-session: 1\nscope: [ACME-412, ACME-430]\nrelated: [ACME-777]\n---\n"
+                     "# Session: ACME-412 and ACME-777\n\n- **Tasks:** x\n",
+        )
+        session = qa_day.Session(folder)
+        self.assertEqual(session.tasks, ["ACME-412", "ACME-430"])
+        self.assertEqual(session.passport["title"], "Session: ACME-412 and ACME-777")
+
 
 # --- walking the folders -------------------------------------------------------------------------
 

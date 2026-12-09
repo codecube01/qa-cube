@@ -13,6 +13,9 @@ section gathers everything since the previous one.
 
 ### Added
 
+- the passport's front block: `0-session.md` opens with `qa-session: 1` / `scope:` / `related:`, every task id on the Tasks line
+  in one of the two lists; `check_session.py --passport` checks it, a Claude Code `PostToolUse` hook (`hooks/check-passport.sh`) runs it
+  on every passport write, `qa_day.py` takes a session's tasks from `scope`. Budgets: SKILL.md +10%, session-folder.md +10%.
 - session status `waiting (<what for>)`: a round paused on an external event (development's answer, a deploy, a moment written as `YYYY-MM-DD HH:MM ±HH:MM` for watchers to read) — parked, not abandoned; the report and the retro wait for the round's end, the next `/qa` continues the same round (template, SKILL.md steps 2 and 8, session-folder). Budgets: session-folder.md +10%, SKILL.md +500.
 - planning: a «without a role — refused» requirement on a feature's new operations gets one control read of an older protected registry under the same identity — the new guard proves nothing about the old operations.
 - browser-techniques: a padded substituted list follows the tab's filter variables, the frozen template serving the tab that answers empty.

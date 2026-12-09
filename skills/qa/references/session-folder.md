@@ -20,6 +20,7 @@ a way the folder has already been broken once, and the precedent that closes it 
 **Continuing a session: round 2+**
 
 - before the first write: is another manager running this folder right now — then stop, writing nothing
+- a passport without the front block gets one in the round's first write to it
 - a `waiting` round is parked, not abandoned: what it waits for in one parsable form, and continuing it is the same round
 - date the round's trigger before anything else
 - the previous findings' triage is read in every thread they were posted into, not only the task's own
@@ -76,6 +77,16 @@ folder whose transcript ended on the card is parked, and is continued (`prefligh
 one (below). Precedent: a watcher
 launched a preflight on a round another manager had briefed minutes before and was signing its identities into; the preflight
 stopped with nothing written — its own access check would have overwritten the sessions the running round had just opened.
+
+### A passport without the front block gets one in the round's first write to it
+
+A session from before the block (`templates/0-session.md`: `qa-session`, `scope`, `related`) gets it in the round's first write to
+`0-session.md`, filled from the Tasks line as it reads TODAY — ids the session tests to `scope`, ids it only names to `related`;
+an id the earlier rounds took into scope and this one drops goes to `related`, and the round log says so. The Claude Code hook hands
+every write of a passport whose block is absent or disagrees with its Tasks line back to the agent (the write has landed; the
+next move fixes the block), so the block cannot be put off to the finale.
+Precedent: the block replaced a dashboard's prose parser that had collected ten exclusion phrasings and still read «a neighbour,
+not taken: a tool» as scope.
 
 ### A `waiting` round is parked, not abandoned — and continuing it is the same round
 
