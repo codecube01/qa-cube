@@ -23,20 +23,21 @@ do not launch the executor until `playwriter --version` answers. The profile's B
 Chrome and click the Playwriter icon once; launch the executor only once a second `browser list` shows the key (mid-run:
 below). Then one probe in a session of your own: open a tab, read its URL and title. The `playwriter --version` you read goes into the brief as part of
 the build fingerprint — the CLI can change under a running round («Known failures»). An `is outdated (extension requires X)` notice
-goes into the brief once, as a decision — the CLI is upgraded between rounds, with the user's go-ahead; unbriefed, twelve executors of
-one session each reported it.
+goes into the brief once, as a decision — the CLI is upgraded between rounds, with the user's go-ahead.
 
 ## Connect and pick the tab
 
 A session per actor: `playwriter session new --tab-group qa-<task> [--browser <key>]` prints its id, then tips — take it by
-`grep -oE '^(Session )?[0-9]+' | grep -oE '[0-9]+'` (0.11.0: `Session <N> created`), never `tail` (a tip line taken for it once cost a second session); every later call is
+`grep -oE '^(Session )?[0-9]+' | grep -oE '[0-9]+'` (0.11.0: `Session <N> created`), never `tail` (a tip line once cost a second session); every later call is
 `playwriter -s <id> -e '<code>'` (or `-f <file>`, «Page scripts and their budget»). **One group per task, not per actor**: `<task>` is the tracker id in lower case (`qa-acme-412`), or
 the session folder's name without its date — one string for every actor and round, given in the brief.
 Sessions with one group name share one Chrome group (0.9.0) and keep their own `state`: actors stay apart by session id and the
-marker below. Precedent: one task spelled two ways split its tabs into two groups. `session list` shows the other sessions on the machine — the user's other work
-included — and they are never reset or deleted from a round. There is no default page: `state.page = await context.newPage()` opens a tab in the
+marker below. `session list` shows the other sessions on the machine — the user's other work
+included — never reset or deleted from a round. There is no default page: `state.page = await context.newPage()` opens a tab in the
 session's group with no click, and `context.pages()` lists only the tabs of sessions sharing that group, never another group's — so a tab is kept in `state.page` or found by a marker
-it carries (below). On 0.13.0 a new session's `context.pages()` sees only orphaned tabs; reuse live tabs via `-s <owner>`. A round's tabs outlive it.
+it carries (below). A call dropped after `newPage()` has usually opened the tab: look for its marker (set in that call) before opening another. On 0.13.0 a new session's `context.pages()` sees only orphaned tabs; reuse live tabs via `-s <owner>`.
+Network listeners stop at the same boundary: `context.on('response')` never hears another group's tab; other tabs'
+traffic is read server-side (access log by host and time). A round's tabs outlive it.
 
 **Another actor's tab is reached through that actor's session, never by URL.** When the manager presses an irreversible step the
 executor prepared, two actors' tabs may sit on the same URL, so the press goes through `-s <the executor's session id>` and its
@@ -44,8 +45,7 @@ executor prepared, two actors' tabs may sit on the same URL, so the press goes t
 identity oracle, and the interceptor's armed flag in `state` — any of them off, the call aborts before the click. The executor's
 request therefore carries its session id, tab group, marker and the control's selector — or, for a step prepared as a function in
 `state`, the line that calls it and prints its return value (below, «Page scripts and their budget»); for a step behind a dialog that
-function opens, fills and checks it inside the call — a modal left open in a background tab can close by itself. Precedent: three
-irreversible submits went through the executor's session and marker with no clarification.
+function opens, fills and checks it inside the call — a modal left open in a background tab can close by itself. Precedent: three irreversible submits went through this way.
 
 ## Page scripts and their budget
 
@@ -54,13 +54,12 @@ irreversible submits went through the executor's session and marker with no clar
   `json.loads`. A one-line snippet goes in single quotes (the shell leaves `$`, backticks and `\` alone); **anything longer goes into a
   file written by the Write tool at an absolute path and runs as `playwriter -s <id> --timeout <ms> -f <absolute path>`** — one plain line,
   because a command that wraps the code (`cd … &&`, `-e "$(cat f.js)"`, a multi-line `-e '…'`) stops on the harness's permission prompt
-  (`../shell-pitfalls.md`, the entry on files the round produces). Precedent: a multi-line call held the round until the user
-  approved it by hand; with `-f` the rest ran unprompted.
+  (`../shell-pitfalls.md`, the entry on files the round produces). Precedent: a multi-line call held the round until approved
+  by hand; with `-f` the rest ran unprompted.
 
   *And a function stored in `state` by an earlier call logs into that call, not the one that runs it* — its own `console.log` lines never
   reach a later call's output. A function prepared for another actor's call (the manager pressing a step the executor set up) returns its
-  result, and the calling line prints the return value. Precedent: a prepared step's dry run, called without printing, looked like
-  nothing had happened.
+  result, and the calling line prints the return value. Precedent: a stored step's unprinted dry run looked like nothing had happened.
 - **One call has 10 s by default; `--timeout <ms>` raises it** (a wait up to 300 s passes in one call, the timeout
   20 s above it). Size the timeout per call instead of splitting a wait; a call that timed out has still run
   (`../browser-techniques.md`, «A call that timed out»).
@@ -71,12 +70,15 @@ irreversible submits went through the executor's session and marker with no clar
 
   *And the harness's own shell call has a limit of its own*, which `--timeout` does not lift, so both are set above the wait; past the
   harness's ceiling no shell `timeout` holds the call, and the wait becomes polls (`../shell-pitfalls.md`, «A wait is a bounded poll in
-  the FOREGROUND», its last rider). Precedent: a six-minute wait with `--timeout` set went to the background at the shell's two-minute
-  default.
+  the FOREGROUND», its last rider). Precedent: a six-minute wait under `--timeout` went to the background at the shell's default.
 - **The code runs with the cwd of the relay process, not of your session** — started by whichever project called
   Playwriter first, so a relative path in `-e` (a helper spawned with `child_process`, a file read with `fs`) resolves
-  inside another project. Every path in page-script code is absolute. Precedent: a helper spawned by a relative path resolved in a
-  neighbouring project and failed after spending a rate-limited login link.
+  inside another project. Every path in page-script code is absolute. Precedent: a relative helper path resolved in a neighbouring
+  project and cost a login link.
+
+  *And `fs` reaches only where `session new` ran, `/tmp` and the OS temp folder* — elsewhere `EPERM`: a file for a page script goes
+  into the project's secrets folder by absolute path, deleted after use. Each `-f` file imports `fs` itself; only `state` crosses files.
+  Precedent: a cookie transfer hit both.
 - **`state` lives on the Node side and survives navigation and reload; `window.*` of the page dies on reload as usual.** So `page.on(...)`
   loggers and CDP sessions persist across navigations, while an in-page `fetch` wrapper is reinstalled after each — by
   `page.addInitScript`, before the page's own code runs.
@@ -87,8 +89,10 @@ irreversible submits went through the executor's session and marker with no clar
   Playwriter's own listeners too, whatever a brief says. Precedent: a logger kept writing 5 h past the round.
 
   *And an init script cannot be taken back*: a wrapper put in by `page.addInitScript` returns on every reload of the tab, the user's
-  included. Disarm it by a SECOND init script restoring the saved original (`window.fetch = window.__origFetch`), proven by a reload and
-  `window.fetch === window.__origFetch`. Precedent: a brief said «remove the fail-closed wrapper»; the executor found no removal.
+  included. Disarm it by a SECOND init script restoring the saved original (`window.fetch = window.__origFetch`, XHR's too), proven by a reload and
+  `String(window.fetch)` reading `[native code]` — never by `window.fetch === window.__origFetch`, which can read `false` after a
+  clean restore. The disarm returns too: a later round in those tabs re-arms by a third, its brief saying so.
+  Precedent: «remove the wrapper» found no removal; the disarm then met the next round.
 - **A secret captured only in the page reaches the profile's secrets source unprinted**: `fs.writeFileSync(<secrets path>, await
   page.evaluate(...), {mode: 0o600})` (`fs` from `await import('node:fs')`); a write the harness refuses for its shape → the page's
   `localStorage` under a named key, the route named in the result.
@@ -97,15 +101,15 @@ irreversible submits went through the executor's session and marker with no clar
 
 ## Screenshots
 
-`await state.page.screenshot({path: '<absolute path>'})` writes a PNG there; `fullPage: true` for the whole page. The path is the session
+`await state.page.screenshot({path: '<absolute path>'})` writes a PNG there; `fullPage: true` for the whole page — not over clear-text secrets (`qa-manual.md`, «Recording»). The path is the session
 folder's `screenshots/` with the candidate's name (`qa-manual.md`, «Recording»), absolute, never a guess. `screenshotWithAccessibilityLabels()` is for
 your own eyes.
 On high DPR with a wide viewport, `clip` at `scale: 'device'` comes back blank: shoot at `scale: 'css'`, then crop.
 
 *And an element taller than the viewport* — a side drawer, a long dialog — is cut at the window's edge by `locator.screenshot()`: the
 block the candidate is about may simply be missing from the file. Scroll the block itself into view (`scrollIntoViewIfNeeded`) and shoot
-a `clip` from that block's own `boundingBox()`. Precedent: a drawer's screenshot stopped above the table the
-retest was about; a clip from the table's box took it whole.
+a `clip` from that block's own `boundingBox()`. Precedent: a drawer's shot lost the very table under retest; a clip
+from the table's box took it whole.
 
 ## Network
 
@@ -119,21 +123,22 @@ handler object; a predicate pattern and a handler match by reference — a fresh
 
 - **A route armed across a `goto` or reload can stall the page's own load, and while one is armed the HTTP cache is off**: a module
   request sits paused, the root stays empty with no `pageerror`, each reload re-downloads the bundle (rate limits). A read-only tab
-  carries no route — its guard is an in-page wrapper by `page.addInitScript`. Precedent: six rounds lost ~30 min each to an empty root.
+  carries no route — its guard is an in-page wrapper by `page.addInitScript`, over `fetch` AND `XMLHttpRequest.prototype.open`/`send`
+  where the bundle names `XMLHttpRequest` (a `fetch`-only wrapper misses XHR writes). Precedent: six rounds lost ~30 min each to an empty root.
 - **A string `pattern` is a glob over the WHOLE URL, query included** — `**/path` misses `…/path?x=1`; match with a function on
-  `new URL(u).pathname`. Precedent: a «pass one, abort the rest» route on a GET with a query hit zero times on its dry run.
+  `new URL(u).pathname`. Precedent: a glob route on a GET with a query hit zero times.
 - **The request log is not the wire.** A `FormData` with a file gives an empty `request.postData()`: read it with a read-only in-page
   `fetch` wrapper cloning the request (`req.clone().formData()`), **installed by `page.addInitScript` and a reload** — a wrapper over a
   global the client captured at init logs nothing; with no reload, the server's trace counts the files. Precedent: spies on a loaded
   form caught no upload; the backend's trace counted it.
 
   *And a body rewritten by `route.continue({postData})`* reaches the log as the page's ORIGINAL — what went out is the route
-  handler's own journal. Precedent: a swapped id was logged as the real one; only the route's journal proved it.
+  handler's own journal. Precedent: a swapped id was logged as the real one.
 - **WebSocket frames are logged from Node — `page.on('websocket')` with the socket's `framesent` / `framereceived` / `close`** — not by
   the in-page prototype patch of `../browser-techniques.md`, which dies with every navigation. It survives transitions and reloads and
   shows a subscription's whole life (`subscribe`, `complete`, the socket closing), which tells «this screen never subscribed» from «no
-  event came»; it sees only sockets opened after it is attached — attach, then navigate into the screen. Precedent: it proved a «status does
-  not refresh» screen held no subscription at all.
+  event came»; it sees only sockets opened after it is attached — attach, then navigate into the screen. Precedent: a «status does not
+  refresh» screen proved to hold no subscription.
 - **`route.fetch()` from a route handler crashed the relay in extension mode** and dropped every session on the machine (1/1). Substitute with `route.fulfill` from a body you already hold, or with an in-page
   `fetch` wrapper. `route.continue()` for an hour did not.
 
@@ -147,7 +152,9 @@ handler object; a predicate pattern and a handler match by reference — a fresh
   *And the output IS cut, at about 10 000 characters (0.9.0)*, silently: a population dump is written to a file from the page script
   and only its summary printed, or the tail is lost and the read repeated.
 - **`context.cookies()` fails in extension mode (0.9.0)** (`No tab found`) — read per page: `getCDPSession({page})` +
-  `Network.getCookies({urls})`, into a file, never printed.
+  `Network.getCookies({urls})`, into a file, never printed. Writes one cookie at a time — `Network.deleteCookies({name, domain, path})`,
+  `Network.setCookie` with attributes copied from the replaced cookie — never `context.clearCookies`/`addCookies`: in the user's
+  profile a missed filter clears every site, unrestorably. Same call: an unrelated domain's cookie count before = after.
 - **`page.setViewportSize` sticks (0.9.0)**: later resizes ignored, frames cropped — a narrow window goes over CDP
   (`Emulation.setDeviceMetricsOverride` / `clear…`), frames by `Page.captureScreenshot`.
 - **Locale and time-zone overrides are refused (0.11.0)** — the locale goes into the page (`../browser-techniques.md`, «Independence
@@ -164,27 +171,34 @@ handler object; a predicate pattern and a handler match by reference — a fresh
   *And where the closing page is the one an ENTRY goes through* (a sign-in form the login helper sends from), the auth requests go
   from a same-origin page that does not boot the app (`../browser-techniques.md`, «A session is observed without the application» —
   for an entry any JSON GET serves, the logout endpoint too while there is no session to lose) and the one-time link opens in a fresh
-  tab; each attempt through the closing page may have spent a rate-limited link. Precedent: three logins died on the sign-in page; moved to the logout endpoint's JSON page, the helper entered at once.
+  tab; each attempt through the closing page may have spent a rate-limited link. Precedent: three logins died on the sign-in page; from the logout endpoint's JSON page the helper entered at once.
 - **A CLI of another version than the running relay restarts the relay and drops EVERY session on the machine.** The call prints
   `CDP relay server version mismatch (server: X, client: Y), restarting...`, then every session id answers `Session <id> not
   found`; the tabs survive in Chrome. The mismatch is against the RELAY, not the extension: read the running relay's version off its process
-  first — a CLI at that version restarts nothing. A restart is dated in the result as the tool's incident; other sessions are not reset or deleted — gone already. The executor opens a new
-  session and finds its tabs by a marker in the page, never by position or title: `window.name` survives a reload, `window.__x` does not. Precedent: a mid-round upgrade dropped every session; the round went on by such a marker.
+  first — a CLI at that version restarts nothing. A restart is dated in the result as the tool's incident. The executor opens a new
+  session and finds its tabs by a marker in the page, never by position or title: `window.name` survives a reload, `window.__x` does not. Precedent: a mid-round upgrade; the round went on by such a marker.
 
   *And the same loss arrives without the version message* — a call returns `Target page, context or browser has been closed` (or
   «Page closed … for state.page», «not connected»), its `state` handles dead while `context.pages()` still lists the tabs: re-bind
   `state.page` by the marker (it may show `about:blank`) and read the state reached; its guards are re-armed — the old `page.on`
   handler `off` first (it outlives the handle: records double) — proven by one blocked
   probe before the next click; the gap is «observed after the event», never replayed as
-  live. Precedent: an observation call hung 27 minutes behind a degraded proxy; its handles died, all three marked tabs lived on
-  their final pages. `browser list` empty past the brief's «N attempts» → the user clicks the extension's icon, then re-bind.
+  live. Precedent: a call hung 27 min; its handles died, its three marked tabs lived on. `browser list` empty past the brief's «N attempts» → the user clicks the extension's icon, then re-bind.
 
-  *And where it drops every few seconds all round* (the relay log repeats `Target inventory timeout`), work in short IDEMPOTENT calls: a step sets
-  the target state («open unless open»), never «click N times»; arguments in the script file, not a separate call; helpers read
-  `state.page` at run time, not by a closure; results saved per measurement. Precedent: 45 drops in 116 calls, one chain restarted from a lost argument.
+  *And where it drops every few seconds all round* (the relay log repeats `Target inventory timeout`), a chain of timed steps runs INSIDE the page:
+  a same-origin page that itself never navigates holds the app in an `iframe`, journals to `sessionStorage`, keeps its timers in a Worker;
+  a short-lived carrier is created only once the tab answers. Other calls are short and IDEMPOTENT («open unless open», never «click N times»), arguments in the script file, `state.page`
+  read at run time, results saved per measurement. Precedent: two carriers were lost to drops before that.
+- **Its tabs stay `visible` and render while another is in front** (0.13.0), so a hidden tab (throttled timers) cannot be had:
+  the return-to-the-tab half by visibility substitution (`../browser-techniques.md`, «The hidden tab»), the throttling half «not
+  covered», a human step.
 - **Files cross the extension badly both ways**: `setInputFiles(<path>)` hangs to the timeout — pass `{name, mimeType, buffer}`,
   clearing a selected file through the form first where it hides the input; `download.saveAs()` fails (`ENOENT`) — take
-  the file from the browser's download folder by name and time, and hash it there.
-- Controlled tabs show Chrome's automation banner — a top-edge layout scenario accounts for it.
+  the file from the browser's download folder by name and time, and hash it there. A multi-megabyte buffer takes seconds: a minute's
+  timeout; after a tool error the product's file list is read first (`../browser-techniques.md`, «A call that timed out»).
+
+  *And a file cannot be DRAGGED in*: a trusted drag is refused (`Not allowed`), a synthetic `drop` never fills
+  `input[type=file]` — a drag scenario is a human step or «not covered». Precedent: four briefed drag checks were lost.
+- Controlled tabs show an automation banner — a top-edge layout check accounts for it.
 - `snapshot()` diffs against its previous call — an empty diff is «nothing changed», not «nothing there»; on a page that rewrites its
   address (`replaceState`) it throws «Page navigated…»: use `evaluate`.

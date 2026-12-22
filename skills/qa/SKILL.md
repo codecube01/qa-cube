@@ -300,7 +300,7 @@ nothing» groups of the same Contents are read again when the result comes back.
   the **case candidates**: a scenario uncovered during the run with no case behind it the manual tester does not create but names — you
   decide, and the decision is one of two: take the candidate into the next round's plan, or hand it back to the analyst together with a
   widened scope. Mention the result's list of case corrections in the report in one line: it shows where a case drifted from the
-  requirement). Gaps → an addendum to the brief and a second pass, not a manual redo. **Before reading the result yourself, run the checker over it**: `python3 "<plugin root>/skills/qa/scripts/check_session.py" <the result file> <each folder the round wrote logs or scripts into>` — leaked secret values, shifted table columns, oversized cells and a brief's scenario no heading names, none of which survive being noticed later (a folder's logs and scripts are scanned for secrets alone: a request log carries what the prose masked); it also lists the lines that ask a question, to read against the closing open questions. It judges nothing about the content: that part is yours;
+  requirement). Gaps → an addendum to the brief and a second pass, not a manual redo. **Before reading the result yourself, run the checker over it**: `python3 "<plugin root>/skills/qa/scripts/check_session.py" <the result file> <each folder the round wrote logs or scripts into>` — leaked secret values, shifted table columns, oversized cells, a brief's scenario no heading names and a filed finding the brief names and the result does not, none of which survive being noticed later (a folder's logs and scripts are scanned for secrets alone: a request log carries what the prose masked); it also lists the lines that ask a question, to read against the closing open questions. It judges nothing about the content: that part is yours;
 - **before locking findings into the report — reconcile their class against the tracker** (with `tracker` ≠ none), closed tasks included:
   already filed → «confirmation of a known issue»; related → «a new trigger for task N»; closed as done but absent from the product → a
   different conversation with the team; a closed task whose body is its title alone → none of these (`references/report.md`, «The table's own mechanics», «Filed in the tracker»). The search itself — by the operation's name and the requirement's subject, beyond your own task and
@@ -367,7 +367,7 @@ mismatch with the requirements that genuinely blocks a section) → `Major` (mis
 
 **ID numbering:** running across the project, numbers are not reused, gaps are normal; the next number is
 `session.py max-id <sessions> --prefix <prefix>`, run BEFORE the draft (after it, it finds your own fresh numbers), never taken from memory —
-it counts assignments across every report, the month archives and the side-findings registry included, not mentions. The prefixes and conventions come from the profile. **The screenshot follows the id:** in the same pass, a candidate that becomes a
+it counts assignments across every report, the month archives and the side-findings registry included, not mentions, and warns of a higher id only MENTIONED (a draft's withdrawn id is burned too — read the mention before taking the next). The prefixes and conventions come from the profile. **The screenshot follows the id:** in the same pass, a candidate that becomes a
 finding is renamed by `session.py shot <folder> c<N>[-<round>] <ID>` — the file to `<ID>….png` (the round suffix stays), every `📎` in the folder with it;
 a frontend finding's *Tech.* part ends with `📎 <ID>.png` (with that suffix, `📎 <ID>-2.png`; a backend finding has no screenshot and no marker) — the bare file name, the one thing a person filing the
 bug needs to pick the attachment; the checker below confirms every marker resolves to a file.
@@ -403,12 +403,13 @@ buries the two rows that needed reading. **Icons never enter a file**: `99-repor
 fares exactly as the HTML in a cell does (`references/report.md`), and a line must read correctly without its icon — a terminal may not
 render it and a reader may not separate red from green. In round 2+ a changed verdict carries its transition: «🟢 FR-5 — was 🔴, fixed».
 
-**Right under the status list — the block «Not covered — what is needed»** (in the session's language): one line per uncovered
-requirement or group of requirements sharing one cause, no table and no ⚪, sorted by importance and opened by an importance mark —
-🔺 high · 🔸 medium · 🔹 low (shapes, so they never read as a verdict colour): `🔺 <what was not checked, in business words> (<requirement
-ids>) — needed: <whose action, its price>`. Importance is the manager's call — how far the unchecked item reaches into the task's goal and
+**Right under the status list — the block «Not covered — what is needed»** (in the session's language): a **numbered** list, one line per uncovered
+requirement or group of requirements sharing one cause, no table and no ⚪, sorted by importance, each line opened by its number and an importance mark —
+🔺 high · 🔸 medium · 🔹 low (shapes, so they never read as a verdict colour): `1. 🔺 <what was not checked, in business words> (<requirement
+ids>) — needed: <whose action, which measurement, its price>`. Importance is the manager's call — how far the unchecked item reaches into the task's goal and
 into the findings already filed — and a finding that raises it is named in the line. The chat block is the short form of `99-report.md`'s
-«Not covered (with reasons)», which keeps the measured reason and the round in full. A `fail` is never folded into this block, save the
+«Not covered (with reasons)», which keeps the measured reason and the round in full, its rows under the same numbers in the same order: the user answers «do 1 and 3». The
+numbers belong to the delivery, not to the requirement — a closed row leaves and the rest are numbered anew. A `fail` is never folded into this block, save the
 failure whose cause is proven to lie outside the product (`references/report.md`, «Is this a finding at all»). Precedent: a delivery
 carried the uncovered requirements only as ⚪ lines of a few words each, and the user could not find what was missed and why.
 
@@ -634,5 +635,6 @@ do what the right-hand cell says.
 | «The background reviewer must be done by now — I'll apply its return» | a return is applied only from its arrival notification; a duplicate of one notification is not a new pass (step 3) |
 | «It's only a preflight — I'll ask and they'll answer soon» / «the entry is alive and the brief is ready — I'll launch it myself» | in a preflight run no question waits and nothing is launched: both go into the card (`references/preflight-run.md`) |
 | «It is about the process, so it goes into the engine» | a process rule that needs the product's nouns is a domain rule — the noun test first, then the profile's «Domain rules» (step 7) |
+| «The executor stopped on a timer with a PENDING line — the round is still running, the status can wait for the result» | a round paused on a later moment is `waiting (<what for, due when>)` in `0-session.md` and the registry in the same turn the continuation is scheduled (step 7, «A round paused») |
 | «The round went cleanly, there is nothing for a retro» | the retro is mandatory; «no edits» is an outcome written after it, not a reason to skip it (step 7) |
 | «It is our own secrets file — I'll mask the fields that look secret» | a secrets file, and any dump whose keys you did not write, is printed by its structure or a whitelist of named fields, never through a mask: the mask misses the field name it did not foresee (`references/shell-pitfalls.md`, «The shape of a secrets file») |

@@ -104,6 +104,31 @@ class MaxId(unittest.TestCase):
             self.assertEqual(n, 9)
             self.assertEqual(where.name, "side-findings.md")
 
+    def test_an_id_mentioned_above_the_assigned_maximum_is_warned_of(self):
+        with tempfile.TemporaryDirectory() as d:
+            s = Path(d)
+            (s / AUG).mkdir()
+            (s / AUG / "99-report.md").write_text("| **ABC-5 · Minor** | FR-1 | x |\n")
+            (s / OCT).mkdir()
+            (s / OCT / "7-retro.md").write_text("the draft's ABC-6 was withdrawn before delivery\n")
+            out, err = io.StringIO(), io.StringIO()
+            with redirect_stdout(out), redirect_stderr(err):
+                code = session.main(["max-id", str(s), "--prefix", "ABC-"])
+            self.assertEqual(code, 0)
+            self.assertIn("next ABC-6", out.getvalue())
+            self.assertIn("ABC-6 is mentioned above it", err.getvalue())
+            self.assertIn("7-retro.md", err.getvalue())
+
+    def test_no_warning_when_nothing_is_mentioned_above(self):
+        with tempfile.TemporaryDirectory() as d:
+            s = Path(d)
+            (s / AUG).mkdir()
+            (s / AUG / "99-report.md").write_text("| **ABC-5 · Minor** | FR-1 | x |\nsee ABC-3\n")
+            err = io.StringIO()
+            with redirect_stdout(io.StringIO()), redirect_stderr(err):
+                session.main(["max-id", str(s), "--prefix", "ABC-"])
+            self.assertEqual(err.getvalue(), "")
+
     def test_a_prefix_without_its_separator_is_refused_not_answered_with_one(self):
         with tempfile.TemporaryDirectory() as d:
             s = Path(d)

@@ -58,16 +58,17 @@ BROWSER_QUESTIONS = ("## Install", "## Preflight", "## Connect and pick the tab"
 # Lower a number when its file shrinks, so the room does not come back. SKILL.md has its own budget in
 # validate-plugin.py.
 BUDGETS = {
-    "skills/qa/references/planning.md": 260_150,  # its index carries the rules (~21k) since 0.18.19; +10% at 0.19.42 (215k full) and at 0.19.154 (236k full)
-    "skills/qa/references/manual-brief.md": 186_340,  # its index carries the rules since 0.18.23; +10% at 0.19.105 (154k full) and at 0.19.156 (169k full)
-    "skills/qa/references/report.md": 104_500,  # its index carries the rules since 0.18.23; +10% at 0.19.105 (95k full)
-    "skills/qa/references/browser-techniques.md": 43_560,  # lowered after the tool-specific entries left for browser/ (33.3k); +10% at 0.19.42 and 0.19.105
+    "skills/qa/references/planning.md": 286_165,  # its index carries the rules (~21k) since 0.18.19; +10% at 0.19.42 (215k full), 0.19.154 (236k full) and 0.19.225 (260k full)
+    "skills/qa/references/manual-brief.md": 204_975,  # its index carries the rules since 0.18.23; +10% at 0.19.105 (154k full), 0.19.156 (169k full) and 0.19.225 (186k full)
+    "skills/qa/references/report.md": 114_950,  # its index carries the rules since 0.18.23; +10% at 0.19.105 (95k full) and at 0.19.225 (104k full)
+    "skills/qa/references/browser-techniques.md": 47_915,  # lowered after the tool-specific entries left for browser/ (33.3k); +10% at 0.19.42, 0.19.105 and 0.19.225 (43.5k full)
     # the default budget, full at 0.19.42 — +10% each
-    "skills/qa/references/automation.md": 18_150,  # +10% more at 0.19.105 (16.5k full)
-    "skills/qa/references/session-folder.md": 19_965,  # +10% at 0.19.155 (16.5k full), the `waiting` status; +10% at 0.19.157 (18.1k full), the passport's front block
-    "skills/qa/references/executor.md": 16_500,
-    "skills/qa/references/browser/playwriter.md": 19_965,  # +10% more at 0.19.105 (16.5k full) and at 0.19.156 (18.1k full)
-    "agents/qa-manual.md": 25_000,  # lowered after the 0.18.25 audit (22.7k), so the room does not come back
+    "skills/qa/references/automation.md": 19_965,  # +10% more at 0.19.105 (16.5k full) and at 0.19.225 (18.1k full)
+    "skills/qa/references/session-folder.md": 21_960,  # +10% at 0.19.155 (16.5k full), the `waiting` status; +10% at 0.19.157 (18.1k full), the passport's front block; +10% at 0.19.225 (19.9k full)
+    "skills/qa/references/executor.md": 18_150,  # +10% more at 0.19.225 (16.5k full)
+    "skills/qa/references/shell-pitfalls.md": 16_500,  # the default budget, full at 0.19.225 — +10%
+    "skills/qa/references/browser/playwriter.md": 21_960,  # +10% more at 0.19.105 (16.5k full), 0.19.156 (18.1k full) and 0.19.225 (19.9k full)
+    "agents/qa-manual.md": 27_500,  # lowered after the 0.18.25 audit (22.7k), so the room does not come back; +10% at 0.19.225 (24.9k full)
 }
 DEFAULT_BUDGET = 15_000
 

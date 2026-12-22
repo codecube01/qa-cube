@@ -53,9 +53,9 @@ _A living document: one per session, every round updates it in place. The sectio
 
 ## Not covered (with reasons)
 
-| What | Reason | What closes it | Round |
-|---|---|---|---|
-| <scenario/requirement, or a group sharing one cause> | <why, as measured: no access, needs a second artifact, requires a day of waiting, «X never appeared in N tries»> | <whose action, its price> | <N> |
+| # | What | Reason | What closes it | Round |
+|---|---|---|---|---|
+| <1, 2, … by importance; the same numbers as in the chat block> | <scenario/requirement, or a group sharing one cause> | <why, as measured: no access, needs a second artifact, requires a day of waiting, «X never appeared in N tries»> | <whose action, which measurement, its price> | <N> |
 
 ## Automation
 

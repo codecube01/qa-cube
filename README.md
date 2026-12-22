@@ -92,9 +92,9 @@ Test results — round 2 on ACME-412, stage3
 ⚪ FR-6 — the discount on a payment rollback: the worker runs once a day
 
 Not covered — what is needed
-🔺 Coupon stacking with a loyalty discount (FR-5) — B-17 already applies a discount twice —
+1. 🔺 Coupon stacking with a loyalty discount (FR-5) — B-17 already applies a discount twice —
    needed: a loyalty account on stage3, five minutes of the team's time
-🔹 The discount returned on a payment rollback (FR-6) — needed: a round tomorrow, after the nightly worker
+2. 🔹 The discount returned on a payment rollback (FR-6) — needed: a round tomorrow, after the nightly worker
 
 Verdict: bugs — one finding stands (B-17 · Critical)
 …the findings, the answer to your question, the tracker comment, what was automated, the session folder…
@@ -163,10 +163,10 @@ Fixed: B-15 · Major — the expiry message showed a UTC date to a local-time us
 
 ## Not covered (with reasons)
 
-| What | Reason | What closes it | Round |
-|---|---|---|---|
-| Coupon stacking with a loyalty discount (FR-5) | no loyalty accounts on the environment | a loyalty account on stage3, from the team | 2 |
-| The discount returned on a payment rollback (FR-6) | the rollback worker runs once a day | a round after the nightly run | 2 |
+| # | What | Reason | What closes it | Round |
+|---|---|---|---|---|
+| 1 | Coupon stacking with a loyalty discount (FR-5) | no loyalty accounts on the environment | a loyalty account on stage3, from the team | 2 |
+| 2 | The discount returned on a payment rollback (FR-6) | the rollback worker runs once a day | a round after the nightly run | 2 |
 ```
 
 Findings are written in business language on purpose: the table is read by a developer who has
@@ -248,7 +248,8 @@ skills/qa/              the test-session engine: SKILL.md — the pipeline's pro
                         templates/ — the session file skeletons,
                         scripts/check_session.py — a session's mechanical checks: secrets (the
                         round's logs and scripts included), table columns, the brief's scenarios
-                        against the result's headings, 📎 markers against screenshots/
+                        against the result's headings and its filed findings against the
+                        result's text, 📎 markers against screenshots/
                         scripts/session.py — file numbers, finding ids, screenshots, the monthly sweep
                         scripts/transcripts.py — the retro's numbers from the session's transcripts
 skills/qa-setup/        wiring a project in and updating its profile: interview → profile

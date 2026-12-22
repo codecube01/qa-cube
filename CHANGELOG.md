@@ -11,6 +11,187 @@ section gathers everything since the previous one.
 
 ## [Unreleased]
 
+### Added
+
+- automation, the decision: an option that rebuilds an existing test names the asserts it gives up, and a neighbour is said to
+  cover them only after its asserts are read.
+- planning, scenario shapes: a requirement of the form «the same for the second entity» has its cheap read-only scenarios
+  planned on both entities.
+- the manual brief's pause protocol: a form prepared for the user's click is checked against the values the product serves
+  and for its own error messages before the request goes out.
+- browser-techniques, the client cache: a list restored by «Back» may send no request — the kept filter is proven by row ids,
+  the total and the variables of the next page's request; `pushState` is never used before a «Back» check, since it erases the
+  router's position.
+- playwriter, files: a file cannot be dragged into a drop zone through the extension (trusted drag refused, synthetic drop
+  never fills a file input) — a drag scenario is a human step or «not covered» in the brief; a large file gets a minute's
+  timeout and the product's file list is read back after any tool error.
+- planning, the gate protecting other objects: its reads run once at preflight, so a gate phrased by class is rephrased
+  before the brief, not fired in the run.
+- planning, a round changing its own fixture: a scenario that decides on a shared fixture inside the round gets its own
+  fixture or runs last on it, and a metered plan counts the undecided fixtures.
+- manual-brief, «Expendables»: a scenario expected to cost nothing of a paid budget is named with its reserve, and the stop
+  rule says whether it runs after the budget is spent.
+- manual-brief, preflight: where the product routes the round's operations among candidates, the recon lists other people's
+  candidates too, with their dates; a foreign one is routed around or its side effects budgeted and its owner named.
+- report, «Is this a finding at all»: a task that fixes a known defect's mechanism going forward — the known id is judged on
+  the mechanism, records damaged before the fix are a requirements gap with an id of their own.
+- qa-manual, autonomy rules: a blocker resting on a project file's contents is written only after re-reading the file during
+  the run, its `grep` quoted in the result.
+- browser-techniques, the delayed-response race: a dialog that copies the screen's data at the click is opened once with
+  the screen's read held back.
+- manual-brief, «WHICH object takes the mutation»: «can serve» also reads the bundle's condition for offering the sanctioned
+  action against the named object's state; a mismatch puts a spare object into the same question.
+- playwriter: its tabs stay visible when another is brought to front — a hidden tab is substituted for the return half, the
+  throttling half goes to «not covered».
+- browser-techniques: a timed action that the app's tabs share through storage is forced in the observed tab by substituting the read.
+- manual-brief, «Set the retest of a finding on substituted responses»: a substitution meant to outlast the client's retries ends by a clock or
+  a switch, not after a number of reads taken from the bundle; a substituted body the brief writes (and its template slot) gives the values
+  only, the shape (type markers, fragment fields) comes from the client's own intercepted operation at run time.
+- planning, «What arrived WITH the fix»: where a fix tightens what an input accepts, a value saved before it is copied from the product's own
+  screens and fed back to that input.
+- check_session, manual-brief «Accepting the result» and the brief's «Deliverable» slot: every registered finding the brief names gets a
+  line in the manual result — reproduces / fixed / not looked at; the checker names the missing ones.
+- planning, recon: a requirement about every page takes its population from the routes, the views without a route and the shared component's
+  call sites, each view opened under the role that has its action controls.
+- planning, «Claims in the task description»: a branch promised only by the developer's description of the fix gets its own row and never
+  tightens the requirement's `pass` condition; a fix extended to a neighbouring kind of object is judged by that kind's own clause.
+- report, the first bold sentence: «missing from a form» is proven on the form filled in up to its submit, or by the served bundle.
+- manual-brief, the retest verdict (and its template slot): a finding that offered several ways out is closed by any one of them; what
+  the other would have added is a question for the analyst, not a `partial`.
+- check_session lists cited PNG screenshots that are almost one flat colour, and qa-manual opens the file that stays after its last crop.
+- planning, «FLIPS A SETTING»: a refusal after a setting is lowered or removed counts only when the previous value, already in force, would
+  have allowed the operation.
+- browser/playwriter, «Connect and pick the tab»: a call dropped after `newPage()` is retried by looking for the tab's marker first.
+- automation, «A merge reuses the host's setup»: a test that reaches the feature only through a temporary swap in the product is not offered
+  as a host; the test creates its carrier directly.
+- browser/playwriter, a channel that drops every few seconds: a chain of timed steps runs inside the page, in an `iframe` held by a
+  same-origin page that itself never navigates. browser-techniques: an overlap is looked for apart from clipping; `sips` crops from the centre at offset `0 0`.
+- planning, «Before a requirement is planned as "not covered"»: before a paid carrier or a wait on a third party, the whole population is
+  scanned for the needed state by a grouping, a neighbouring subject kind included; a wait is offered with its cadence and «no guarantee».
+- planning, «Borrowing an object»: an object is borrowed for a probe only when the probe succeeding would be harmless and undoable without
+  its owner; otherwise a spare one, and the start question prices both outcomes. The same condition now
+  stands in executor (a guard checked on someone else's entity) and manual-brief (a negative that needs someone else's entity).
+- report, «Setting the priority»: damage that rests on a service the test environment shares is rated after production's wiring is looked up.
+  A priority moved in a retest with the behaviour unchanged names the measurement that moved it and what would move it back.
+- report, «What "not covered" is allowed to claim»: «worked on <date>» in an uncovered row is read off that round's own result file.
+- manual-brief, the build's fingerprint (and its template slot): where an answer names the build that served it, the helper prints it
+  beside every answer.
+- planning, «Overlapping operations»: a race its developer has already re-checked is planned from the phase their calls did not reach, read
+  off the log; a burst aimed by the trigger's lag hits that phase only when the lag's spread and one call's latency are shorter than
+  the phase, otherwise density or «not reachable from outside», and no attempt is voided wholesale.
+- preflight run, «Nobody answers»: a scenario the round can close with levers it may move and restore itself goes into the plan, not onto
+  the card as a question.
+- planning, the requirement split by «and»: a line that says to look at what happens on a failure gets a step that causes the failure, or
+  a «not covered» row written together with the plan.
+- report, «Wording a finding»: how long a state lasted is the distance between two timestamps in the evidence, not the polling step.
+- planning, «Requirements about filters, search and sorting»: the records a filter should return are picked by the raw field it compares,
+  not by the column, which may show a fallback value; a range filter is run with each bound alone and with a bound cleared; a filter
+  kept across navigation is judged by the request and the total, not by its chip.
+- planning, the fallback table for expendable artifacts: a fallback that gives up a requirement names the free step that makes the same
+  carrier fit first, and the cleanup of a paid carrier waits for it.
+- planning, «The gate before an irreversible step»: a process that spawns its steps one by one counts as stopped only after everything it
+  spawned has been re-read past its terminal status.
+- manual-brief, «Accepting the result»: what the manager measures at acceptance is written into the result file before the report cites it.
+- planning, «Dating the build»: a build that arrived before the team could read the round's findings is no retest trigger; the next
+  round takes the «not covered» lines only and asks for the paid steps those lines need.
+- planning, «Before a requirement is planned as "not covered"»: a requirement left out only to keep the round small stays in the
+  plan unless the user drops it — a priced line in a start question already being asked; the plan's «Out of scope» slot quotes that answer.
+- planning, the stuck-state family: a delayed operation the system closes early is watched past its original due moment by its effect,
+  with the closing condition put back.
+- planning, «Before a requirement is planned as "not covered"»: a requirement about the code (tests added, a path removed) is the
+  manager's read at the served build's tag and its pipeline's job log, not an «unobservable» row.
+- manual-brief, «An orchestrator step reported COMPLETED»: work done by a third party is judged by the status inside its answer, not by
+  an accepted call, a callback's arrival or the product's own «completed»; report, «the other side changed state», reads a signal the same way.
+- manual-brief, the rehearsal of a package, and the «Who presses» slot: a form's required fields are read with its switches in the final position;
+  a gate that re-checks state between steps is rehearsed across a step boundary.
+- manual-task template, «Deliverable»: a «Candidates from» slot — a round split across several executors numbers its candidates on from the
+  last one; qa-manual never overwrites a screenshot already in `screenshots/`.
+- shell-pitfalls, helpers: two files never differ by case alone — on a case-folding disk a redirect between them appends a file to itself.
+- browser-techniques, icon-only controls: a drag selection in a clickable row ends in a click and opens the record; it is done on
+  a row of the round's own.
+- browser-techniques, component-library interaction: «this option cannot be selected» holds only beside a control — the
+  same method selecting an enabled option of the same list in the same call.
+- report, «A finding about TEXT THE USER SEES»: a server refusal that answers with a bare code is looked up in the served client before
+  its clarity is rated; mapped, the message is judged, not the code.
+- report, «"Not covered — no access to X" is a claim about a fact»: an anonymous refusal or a truncated credential listing is no
+  proof of no access; the try is the authenticated tool's query for that host.
+- preflight-run, «The continuation»: besides «Entry state», every window the brief counts up to «now» (log slices, nights, «the latest»
+  fixture, bounded counts) is moved to the launch time.
+- planning, «The order of the server-side checks»: required-field checks listed without their message type are mapped to the type
+  that carries each field before the brief writes a probe body.
+- automation, «The decision» and «The brief»: with no manual round the run's price takes one operation's duration from the host test's
+  own recent step timings on the priced channel, not from the helpers' constants; a negative control of a step deep in a long host
+  test runs in the short form (the step copied to the method's head, then an early return).
+- manual-brief, «A state created by preflight»: the browser instance is one where no other live round of the project has a session, not
+  merely one already logged in; in a shared instance a sign-in entry that forces no prompt is not navigated to, the round's identity goes
+  in by cookie transfer.
+- browser/playwriter: page-script `fs` reaches only the session's allowed directories and is imported per `-f` file; cookies are
+  written and deleted one at a time over CDP, never by `context.clearCookies`/`addCookies` on the user's profile. The session's network
+  listeners, like `context.pages()`, never see another tab group — other tabs' traffic is read from the server's access log.
+- SKILL.md «Red flags»: an executor that stopped on a timer with a PENDING line leaves the round `waiting`, set in the same turn the
+  continuation is scheduled.
+- check_session `--passport` (and so the Claude Code hook on every write of `0-session.md`): a `waiting` status needs its
+  `(<what for>)`, and every clock time in it is a full moment `YYYY-MM-DD HH:MM ±HH:MM`. session-folder, «A `waiting` round», and the hook's description say so.
+- preflight-run, «The finale: the card»: where one layer of the task's own fix is absent from the served build, the `❗` line offers
+  «run the deployed layer only» beside «run all» and «wait», and the brief marks each row's layer and each irreversible step's channel so that answer is a cut; the file gains a «Contents» index.
+- templates/4-automator-task: a scenario or branch that runs only if a fact the run will measure holds carries «only if <fact>» in
+  its own row of «What to automate», not in a facts section above the table.
+- session-folder, «Continuing a session»: a residual round — one «not covered» line is the whole scope; its «needed» is the
+  scenario verbatim, no new plan file, one catalogue reviewer; so the delivery's «needed» slot (SKILL.md, 6.5) names the measurement too.
+- planning, «The oracle is DEGENERATE on live data»: a check that a per-row attribute is DISPLAYED (author, owner) needs at least two rows with non-empty,
+  different values; on blank or shared fixtures a value taken from the wrong row reads as correct.
+- manual-brief, «What a recon fact may claim»: a value read off the bundle (a page size, a limit, a timeout) belongs to the product
+  only where it sits in the product's own code — inside a bundled library it is that library's default; the brief writes it as a hypothesis.
+- manual-brief, browser-profile egress entry: an address the round writes into an allow-list (a key's allowed networks) is measured
+  as the environment records the caller, never by a public IP echo.
+- executor, «A run that resumes after a gap»: a state that must HOLD through a window is witnessed by the same background journal; «the
+  whole window» is claimed only for the span the journal covers, earlier reads are named as points.
+- planning, scenario shapes: an observation waiting for an event the round does not trigger is sized by the event's measured cadence;
+  longer than the round, it becomes the manager's later check with a saved query, the round `waiting` on its deadline.
+- qa-manual: a page that shows a credential or a contact in clear text is captured as the element, never the whole page.
+- manual-task template, «Carriers»: a helper that opens tabs takes their marker prefix as a parameter.
+
+### Changed
+
+- `browser-techniques.md`, the fail-closed wrapper: the stub's own toast stays on screen, so the tab is reloaded before the next
+  evidence screenshot; a sweep that clicks controls across many screens picks them from an allow-list of controls that only open
+  something, never by skipping a deny-list of write verbs.
+- report, a plausible explanation: a fact quoted inside an analyst question is measured on the screen before the question goes
+  out, not read off the bundle.
+- manual-brief, «a deadline the executor holds DURING a pause»: enforced by a background alarm the executor arms just before its turn
+  ends on the request, never by a clock only the manager holds; the manual-task template's «Pause protocol» gets a slot for it.
+- planning, «an ADJACENT system's own preconditions»: a scenario chaining several systems' acceptance reads every downstream gate on
+  its own object at preflight and again right before the first human step it could waste — a verdict on the object, a receiving
+  limit against the sender's minimum.
+- planning, «DATED evidence» (automation-only tasks): commits the tracker logs at the merge are checked against the request's head and the
+  build the round ran — a squash and a merge commit are not late fixes.
+- shell-pitfalls, helpers: the unique-name rule for a helper's output covers re-runs too, so a re-check does not overwrite the evidence.
+- The «Not covered — what is needed» block is a numbered list, and the report's «Not covered» table carries the same numbers in a `#`
+  column (`SKILL.md`, step 6.5; `templates/99-report.md`): the user picks rows by number.
+- browser/playwriter, «Network» and «an init script cannot be taken back»: the read-only tab's in-page guard wraps
+  `XMLHttpRequest` as well as `fetch` where the bundle sends by XHR (browser-techniques' fail-closed rider now defers the XHR case to
+  it); a removed init-script wrapper is proven by the restored function reading as native, not by a reference comparison with the
+  saved original — and the disarming script returns too, so a later round reusing the tabs re-arms by a third one, its brief saying so.
+- session.py max-id: warns (stderr) of an id mentioned anywhere in the sessions above the assigned maximum — an id a draft
+  assigned and withdrew before delivery is burned, not free.
+- planning, «Before a requirement is planned as "not covered"»: a WRITE the round needs on a console held read-only is asked for with its
+  price like any access; one grant closes every uncovered row it reaches in the same pass.
+- check_session: a secret-shaped key is caught inside a body logged as an escaped JSON string (`\"key\":\"…\"`).
+- planning, «The order of the server-side checks»: the made-up-id deployment probe dates only the front service when the change lives
+  in a component behind it; the component is dated by its first real execution.
+- planning, overlapping operations: the server's clock may also be read off a time-bearing id in each response (UUIDv7, ULID), and
+  it, not a client mark, orders a series of calls against a stored state change.
+- browser-techniques, «The hidden tab»: whether the tab runs hidden is a fact of the tool, stated in its adapter (Claude in Chrome: usually; Playwriter: no).
+- **Budgets +10%, the files being full** (`check_engine_edits.py`): planning.md 286 165, manual-brief.md 204 975, report.md 114 950,
+  browser-techniques.md 47 915, session-folder.md and browser/playwriter.md 21 960, automation.md 19 965, executor.md 18 150,
+  shell-pitfalls.md 16 500, qa-manual.md 27 500.
+- manual-brief, manager-pressed packages: over an API the package's gates ship as one read-only script printing GATE OPEN or GATE CLOSED.
+
+### Fixed
+
+- hooks/rename-session: a mid-session re-invocation of the qa skill no longer renames the session after a step or round
+  number from its args; the Skill path names only an untitled session, a typed `/qa …` still renames.
+
 ## [0.19.157] — 2026-12-09
 
 ### Added

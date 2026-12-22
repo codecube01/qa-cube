@@ -8,6 +8,15 @@ opens a session for it. The preparation (reading the task, the plan, the preflig
 fresh; whether the round runs is the user's call, made later and per session. So the run does everything up to the first executor that
 touches the environment, stops, and leaves a card the user can decide on from its first line.
 
+## Contents
+
+- the mode of the session → where the run stops («Where it stops»)
+- a step that would ask the user and wait → a question in the card instead («Nobody answers») · a scenario within reach of levers that need no
+  sanction → planned and briefed, named in the card's «Plan» line, never a question
+- the run reaches its stop → the files, then the card («The finale: the card») · one layer of the task's own fix absent from the served build → a third
+  answer on the `❗` line, «run the deployed layer only», and a brief that can be cut to it
+- the user answers the card, here or in a new session → apply the answer, re-establish the entry and every window counted to «now», launch («The continuation»)
+
 ## Where it stops
 
 - **Full cycle**: steps 1, 2, 3 and 3.5, then step 4's preflight, the brief and its catalogue review. Stop before `qa-manual` is launched.
@@ -34,6 +43,9 @@ holds the run until somebody happens to look, which is exactly what the run exis
 - **A choice that shapes the plan** — the environment, the width of a bundle of related tasks, step 1's start question → the plan is built
   on an assumption stated in it, and the card puts that assumption as a question together with what changes if the answer differs —
   except a layer of the bundle deployed but not in testing, which goes on the card's `❗` line instead («The finale: the card»).
+- **A scenario the round can close with levers it may move and restore itself** — no sanction needed, else it is the mutation below →
+  into the plan and the brief, never onto the card as «shall we add it?» (the rule and its precedent:
+  `planning.md`, «A requirement the round could close»). The card names it in the «Plan» line, where the user can strike it.
 - **What needs the user's hands** — a sign-in the profile says only the user can make, a signer, a one-time code, the «Window and focus»
   slot → not attempted; the scenarios resting on it are marked blocked in the plan, and the card names what is needed — a value the user is to type is
   asked by value, as `planning.md`'s «The human's instrument has PROPERTIES» asks: «do you HOLD X here, and may it overwrite Y», never
@@ -77,16 +89,29 @@ CAVEATS at most, and the question about it is not repeated below. The line is ch
 backend is still in to-do — take it into the bundle?» as the first of four questions under READY WITH CAVEATS; the user's answer was
 to drop the round and wait for the backend, and to have that fact stand out next time.
 
+*And where the missing layer is a half of the task under test itself* — the task is in testing, one layer of its fix is on the
+environment and the other is absent from the served artifact — the `❗` line offers three answers, not two: run everything (the absent
+half verdicted «not fixed on the served build»), **run the deployed layer only**, or wait. The brief is written for the middle answer
+too: each scenario row names the layer it measures, and each irreversible step names the channel it is pressed through, so «the
+deployed layer only» is a cut of rows rather than a rewrite of the brief and its sanction blocks. Precedent: a card offered «now or
+wait»; the user chose «test the backend at least», and a brief built around the screen — its irreversible steps pressed in a browser
+tab — was rewritten for API calls and went through the catalogue review a second time before the launch.
+
 ## The continuation
 
 - **In the same session** — the user's answer arrives. Apply the answers first: one that changes the scenarios edits the plan and the
   brief, and the step-4 catalogue reviewer reads the brief again. Then **re-establish the entry, never trust it**: the card's state is
-  hours old by now, so the liveness oracle runs again (a new tab, as step 1 says) and the brief's «Entry state» gets the new time. Then
-  the launch, and the session goes on as normal from step 4 — acceptance, step 5, the report, the retro. The retro covers the preflight
-  too: its decisions are in the plan and the brief.
+  hours old by now, so the liveness oracle runs again (a new tab, as step 1 says) and the brief's «Entry state» gets the new time. **So
+  does everything in the brief counted up to «now»**: the log windows and their slice counts, the nights or runs to sweep, the fixture
+  picked as «the latest», a count stated with its boundary — each moved to the launch time, or the executor measures the card's day and
+  the budget it was sized for is wrong. Then the launch, and the session goes on as normal from step 4 — acceptance, step 5, the report,
+  the retro. The retro covers the preflight too: its decisions are in the plan and the brief. Precedent: a launch three days after the
+  card carried «~9 log slices» and «the nights of the 10th and 11th» for a window that had grown to twenty slices and five nights; the
+  re-review caught it, the re-established Entry state did not.
 - **In a new session** — `/qa <task>` without the flag. Step 2 finds the folder with `preflight-done`: this is **not a new round** — no
   rename, no round suffix, the numbering goes on. Read `0-session.md`, the plan and the brief; append the task comments that appeared since
-  the preflight to «Raw source» (one that changes the requirements reopens the plan); redo the preflight check, not the plan; then launch.
+  the preflight to «Raw source» (one that changes the requirements reopens the plan); redo the preflight check, not the plan —
+  the entry and every window counted up to «now», as above; then launch.
 - **«stop»** — the status `dropped`, the registry's verdict cell «preflight: dropped by the user», and `environment-state.md` gets what the
   preflight left behind (issued keys, open sessions). No retro, no tracker comment.
 

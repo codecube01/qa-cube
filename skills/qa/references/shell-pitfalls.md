@@ -8,7 +8,7 @@ project's tooling stays in its profile.
 
 - reading and output — markdown by the Read tool, a quoted separator line, a wide search by `python3` + `re`
 - time and processes — no `timeout`, a stop by PID, a background task judged by its artifact, a wait as a bounded foreground poll (its end as leaving the pending set, an exact second, an absolute moment, the harness's limit), the lid and the power source, a monitor buffered by its last stage
-- helpers — a temp file unique to the call, no helper named after a standard-library module, path arguments resolved before `cd`
+- helpers — an output file unique to the call (parallel runs, re-runs over evidence), names differing by more than case, no helper named after a standard-library module, path arguments resolved before `cd`
 - zsh — no word-splitting, words starting with `=`, unmatched globs, tied and read-only parameters, a colon after a variable, one stream redirected twice
 - secrets and files — a secrets file or a foreign dump read by structure or a whitelist, a non-ASCII source written with a coding line, files written by Write/Edit at absolute paths and commands in a shape the permission check parses (no `cd` chain, no `$(…)`/backticks), no secret on argv, a `\uXXXX` in a tool's JSON
 
@@ -61,10 +61,10 @@ project's tooling stays in its profile.
   (`manual-brief.md`, «The executor stopped»), and named in the result. Precedent: three runs of one test broke in a row and the first
   two were written off as a proxy fault; the third left two accounts flagged as the default handler, ready to intercept other runs'
   operations, until they were restored by hand.
-- **A helper that can run in two processes at once writes its temp files under a name unique to the call** — `mktemp`, or the pid plus a
-  counter. A fixed `_out.txt` shared by a background batch and the foreground checks lets one call's body land in another call's
-  comparison, and it reads as a product answer: a `200` with a body of the wrong shape. Precedent: a background batch of detail reads
-  overwrote the listing response a foreground check was comparing, and one false failure cost a re-run of the whole scenario.
+- **A helper's output file has a name unique to the call** — `mktemp`, or the pid plus a counter or a timestamp. With a fixed `_out.txt` a
+  parallel call's body reads as this one's product answer, and a quick re-check over an empty window replaces the evidence file with `[]`.
+- **Two files never differ by case alone** — the macOS disk folds case, so `cat part x5a.js > x5A.js` appends a file to itself and fills the
+  disk (436 GB once).
 - **A helper is never named after a standard-library module (`types.py`, `json.py`, `secrets.py`)** — the script's directory comes first on
   Python's path, so every `import` of that name beside it, a library's own included, loads the helper and fails far from the cause. A
   helper with side effects (a request sent, a file written) keeps them under `if __name__ == '__main__':`, or importing it for one

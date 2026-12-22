@@ -2,7 +2,7 @@
 """The mechanical half of a session folder's housekeeping: file numbers, finding ids, screenshots, the monthly sweep.
 
     session.py next-file <session folder> <role> <round>       # 8-manual-task-2.md
-    session.py max-id <sessions> --prefix ABC-                   # the highest id assigned, and the next one
+    session.py max-id <sessions> --prefix ABC-                   # the highest id assigned, the next one; a higher mention → stderr
     session.py sweep <sessions> [--dry-run] [--today YYYY-MM-DD]
     session.py links <sessions>                                 # every path to a session folder resolves
     session.py shot <session folder> c3-2 ABC-15                # screenshots/c3-2.png → ABC-15-2.png, markers too
@@ -120,6 +120,22 @@ def max_id(sessions: Path, prefix: str) -> tuple[int, Path | None]:
         for n in assigned_ids(path.read_text(encoding="utf-8", errors="replace"), prefix):
             if n > best:
                 best, where = n, path
+    return best, where
+
+
+def mentioned_above(sessions: Path, prefix: str, assigned: int) -> tuple[int, Path | None]:
+    """The highest id MENTIONED in any session file above the assigned maximum. An id a draft report assigned and the
+    manager withdrew before delivery survives only as prose — in a retro, a result file — and is burned all the same:
+    the scan of assignments hands it out again. A brief's «start at N» shows up here too; the warning names the file,
+    and the reader decides."""
+    pat = re.compile(rf"(?<![\w-]){re.escape(prefix)}(\d+)\b")
+    best, where = assigned, None
+    for path in sorted(sessions.rglob("*.md")):
+        if not path.is_file():
+            continue
+        for m in pat.finditer(path.read_text(encoding="utf-8", errors="replace")):
+            if int(m.group(1)) > best:
+                best, where = int(m.group(1)), path
     return best, where
 
 
@@ -285,7 +301,7 @@ def main(argv: list[str] | None = None) -> int:
     sh = sub.add_parser("shot", help="a candidate's screenshot takes the finding's id, its markers follow")
     sh.add_argument("folder", type=Path)
     sh.add_argument("candidate", help="the file's name without the extension: c3, or c3-2 from round 2 on")
-    sh.add_argument("finding", help="the id the report assigned, e.g. ABC-15")
+    sh.add_argument("finding", help="the id the report assigned, e.g. ABC-15; whatever follows the candidate's number is kept, so add no letter for it: c3b ABC-15 → ABC-15b.png")
     a = ap.parse_args(argv)
 
     if a.cmd == "next-file":
@@ -319,6 +335,11 @@ def main(argv: list[str] | None = None) -> int:
                 continue
             src = f" ({where.relative_to(a.sessions)})" if where else " (none assigned yet)"
             print(f"{prefix}: max {n}{src}, next {prefix}{n + 1}")
+            m, mwhere = mentioned_above(a.sessions, prefix, n)
+            if mwhere:
+                print(f"{prefix}: {prefix}{m} is mentioned above it in {mwhere.relative_to(a.sessions)} — an id a draft"
+                      f" assigned and withdrew is burned, not free: read the mention; burned → next {prefix}{m + 1}",
+                      file=sys.stderr)
         return code
     if a.cmd == "sweep":
         return sweep(a.sessions, a.today, a.dry_run)

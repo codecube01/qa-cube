@@ -14,8 +14,10 @@ Run: python3 -m unittest discover -s tests
 from __future__ import annotations
 
 import importlib.util
+import os
 import tempfile
 import unittest
+import zlib
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
@@ -69,6 +71,11 @@ class SecretsCaughtTest(unittest.TestCase):
     def test_a_quoted_key_in_a_logged_json_body(self):
         """A request log is JSON: the key arrives in quotes and the value is followed by `}`."""
         self.assertTrue(secrets('{"url": "https://hook.example.com", "secret": "Ab3xY9kLmN0pQr5s"}\n'))
+
+    def test_a_key_inside_a_body_logged_as_an_escaped_string(self):
+        """A response body logged as a JSON string escapes its quotes: `\\"access_key\\":\\"…\\"`."""
+        value = "bWMt" + "MDFhQWxwaGFCZXRh0123"
+        self.assertTrue(secrets('{"body": "{\\"access_key\\":\\"' + value + '\\"}"}\n'))
 
     def test_an_underscore_prefixed_key_in_an_oauth_log(self):
         """`\\b` sees no boundary between `_` and a letter: `access_token` slipped past the key list."""
@@ -274,6 +281,32 @@ class ScreenshotTest(unittest.TestCase):
         self.put("c1.jpeg", self.jpeg(1232))
         self.assertEqual(self.shots("📎 c1.jpeg\n"), [])
 
+    @staticmethod
+    def picture(rows: list[bytes], row_filter: int = 0) -> bytes:
+        def chunk(kind: bytes, body: bytes) -> bytes:
+            return len(body).to_bytes(4, "big") + kind + body + b"\x00" * 4  # the checksum is not read
+        stream = zlib.compress(b"".join(bytes([row_filter]) + row for row in rows))
+        half = len(stream) // 2  # an encoder may split the stream over several chunks
+        header = (len(rows[0]) // 3).to_bytes(4, "big") + len(rows).to_bytes(4, "big") + b"\x08\x02\x00\x00\x00"
+        return b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", header) + chunk(b"IDAT", stream[:half]) + chunk(b"IDAT", stream[half:])
+
+    def test_a_blank_crop_is_listed_and_a_drawn_one_is_not(self):
+        self.put("c1.png", self.picture([b"\x00" * 3000] * 50))
+        self.put("c2.png", self.picture([b"\x00" * 2900 + b"\x7f" * 100] * 50))
+        result = self.dir / "3-manual-result.md"
+        result.write_text("- c1 📎 c1.png\n- c2 📎 c2.png\n> quoted 📎 c1.png\n", encoding="utf-8")
+        self.assertEqual([n.rsplit(" ", 1)[-1] for n in check_session.blank_notes(result)], ["`c1.png`"])
+
+    def test_the_filter_byte_of_each_row_does_not_hide_a_narrow_blank_crop(self):
+        """Real encoders filter every row (Up = 2): on 1200 px those bytes alone are 0.00028 of the stream."""
+        self.put("c1.png", self.picture([b"\x00" * 3600] * 50, row_filter=2))
+        self.assertTrue(check_session.looks_blank(self.dir / "screenshots" / "c1.png"))
+
+    def test_a_file_that_does_not_decode_is_not_judged(self):
+        self.put("c1.png", self.png(314))
+        self.assertFalse(check_session.looks_blank(self.dir / "screenshots" / "c1.png"))
+        self.assertFalse(check_session.looks_blank(self.dir / "screenshots" / "missing.png"))
+
 
 # --- the driver ---------------------------------------------------------------------------------
 
@@ -434,6 +467,9 @@ class ScenarioHeadingsTest(unittest.TestCase):
         self.assertEqual(self.missing("## 0\n## S1\n## 1.5 — the probe (14:21:19)\n## S3\n"), [])
         self.assertEqual(self.missing("## 0\n## S1 (14:21:19)\n## S3\n"), ["1.5"])
 
+    def test_a_date_in_a_heading_vouches_for_no_numbered_scenario(self):
+        self.assertNotIn("14", check_session.heading_tokens(["## S1 — once (2026-12-17)"]))
+
     def test_a_bare_numbered_brief_is_answered_by_s_prefixed_headings(self):
         brief = BRIEF.replace("| S1 |", "| 1 |").replace("| S2 |", "| 2 |").replace("| S3 |", "| 3 |")
         (self.dir / "2-manual-task.md").write_text(brief, encoding="utf-8")
@@ -462,6 +498,80 @@ class ScenarioHeadingsTest(unittest.TestCase):
         (self.dir / "2-manual-task.md").write_text("# Brief\n\n- scenario one\n", encoding="utf-8")
         self.assertEqual(self.missing("## Summary\n"), [])
         self.assertEqual(self.missing("## Summary\n", "5-automator-result.md"), [])
+
+
+class FiledFindingsTest(unittest.TestCase):
+    """A finding the brief names and the result never does; ids count only when the registry assigned them."""
+
+    def setUp(self) -> None:
+        self._tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self._tmp.name)
+        self.addCleanup(self._tmp.cleanup)
+        (self.root / "side-findings.md").write_text(
+            "| # | Finding |\n|---|---|\n| API-7 / **Minor** | a raw id, see API-9 |\n| Р-3 / **Major** | no separators |\n",
+            encoding="utf-8")
+        self.dir = self.root / "2026-09-14_coupon"
+        self.make(self.dir)
+
+    def make(self, folder: Path) -> None:
+        folder.mkdir(parents=True)
+        (folder / "2-manual-task.md").write_text("Filed: API-7, Р-3. FR-2, API-9, API-70\n", encoding="utf-8")
+
+    def found(self, result: str, name: str = "3-manual-result.md", folder: Path | None = None) -> str:
+        return " ".join(m for _, m in check_session.scan_filed(result.splitlines(), (folder or self.dir) / name))
+
+    def test_an_unanswered_finding_is_named_in_any_script(self):
+        found = self.found("API-7 reproduces")
+        self.assertIn("Р-3", found)
+        self.assertNotIn("API-7", found)
+
+    def test_ids_the_registry_did_not_assign_are_quiet(self):
+        self.assertEqual(self.found("API-7 fixed, Р-3 not looked at"), "")
+
+    def test_a_longer_id_does_not_answer_a_shorter_one(self):
+        self.assertIn("API-7", self.found("API-70 fixed, Р-3 fixed"))
+
+    def registry(self, rows: str, brief: str) -> None:
+        (self.root / "side-findings.md").write_text(rows, encoding="utf-8")
+        (self.dir / "2-manual-task.md").write_text(brief, encoding="utf-8")
+
+    def test_an_id_without_a_hyphen_counts_and_a_task_linked_in_its_cell_does_not(self):
+        self.registry("| # | Finding |\n|---|---|\n| **B14 · Minor** *(see ACME-412)* | text |\n", "B14, ACME-412\n")
+        found = self.found("nothing")
+        self.assertIn("B14", found)
+        self.assertNotIn("ACME-412", found)
+
+    def test_a_date_column_before_the_id_is_skipped(self):
+        self.registry("| Date | Finding |\n|---|---|\n| 2026-09-01 | API-7 · a raw id |\n", "API-7\n")
+        self.assertIn("API-7", self.found("nothing"))
+
+    def test_a_range_names_everything_inside_it(self):
+        self.registry("| # |\n|---|\n| B14 |\n| B15 |\n| B16 |\n", "B14, B15, B16\n")
+        self.assertEqual(self.found("B14–B16 reproduce"), "")
+        self.assertIn("B15", self.found("B14-" + "16.png"))
+        self.registry("| # |\n|---|\n| API-7 |\n| API-8 |\n| API-9 |\n", "API-7…API-9\n")
+        self.assertIn("API-8", self.found("API-7, API-9 fixed"))
+
+    def test_a_scenario_numbered_like_a_finding_is_not_a_finding(self):
+        self.registry("| # |\n|---|\n| B1 |\n", "| # | Scenario | Steps | Effect |\n|---|---|---|---|\n| B1 | a | b | c |\n")
+        self.assertEqual(self.found("nothing"), "")
+
+    def test_a_month_archive_finds_the_registry_above_it(self):
+        archived = self.root / "2026-08" / "2026-08-14_coupon"
+        self.make(archived)
+        self.assertIn("API-7", self.found("Р-3 fixed", folder=archived))
+
+    def test_no_registry_or_not_a_manual_result_is_quiet(self):
+        self.assertEqual(self.found("", "5-automator-result.md"), "")
+        (self.root / "side-findings.md").unlink()
+        self.assertEqual(self.found(""), "")
+
+    def test_a_relative_path_still_finds_the_registry(self):
+        back = os.getcwd()
+        self.addCleanup(os.chdir, back)
+        os.chdir(self.dir)
+        found = check_session.scan_filed(["API-7 fixed"], Path("3-manual-result.md"))
+        self.assertIn("Р-3", found[0][1])
 
 
 class QuestionNotesTest(unittest.TestCase):
@@ -538,6 +648,60 @@ class PassportCaughtTest(unittest.TestCase):
         found = [m for _, m in check_session.scan_passport(text.splitlines())]
         self.assertEqual(len(found), 1)
         self.assertIn("ACME-430", found[0])
+
+
+def waiting(status: str) -> list[str]:
+    text = f"{BLOCK}# Session: x\n\n- **Tasks:** [ACME-412](x)\n- **Status:** {status}\n\n## Round log\n"
+    return [m for _, m in check_session.scan_passport(text.splitlines())]
+
+
+class WaitingCaughtTest(unittest.TestCase):
+    def test_a_bare_clock_time_with_seconds_and_z(self):
+        # the shape that paid for the rule: no date, seconds, `Z` — the watcher showed no deadline
+        found = waiting("waiting (the token expires for S3: due 12:00:30Z, the executor resumes at 12:02Z)")
+        self.assertEqual(len(found), 1)
+        self.assertIn("`12:00:30Z`, `12:02Z`", found[0])
+
+    def test_an_iso_moment_is_not_the_engine_form(self):
+        found = waiting("waiting (the nightly job — 2026-12-07T21:00Z)")
+        self.assertEqual(len(found), 1)
+        self.assertIn("2026-12-07T21:00Z", found[0])
+
+    def test_seconds_inside_a_full_moment(self):
+        self.assertEqual(len(waiting("waiting (2026-12-07 21:00:30 +03:00 — the nightly job)")), 1)
+
+    def test_no_parentheses(self):
+        found = waiting("waiting")
+        self.assertEqual(len(found), 1)
+        self.assertIn("what for", found[0])
+
+    def test_an_emphasised_status_is_read(self):
+        for status in ("**waiting** (12:00)", "`waiting` (12:00)", "_waiting_ (12:00)"):
+            self.assertEqual(len(waiting(status)), 1, status)
+
+    def test_a_continuation_line_is_read(self):
+        text = (f"{BLOCK}# Session: x\n\n- **Tasks:** [ACME-412](x)\n- **Status:** waiting (the deploy,\n"
+                f"  then the timer at 21:00)\n\n## Round log\n")
+        self.assertEqual(len(check_session.scan_passport(text.splitlines())), 1)
+
+
+class WaitingQuietTest(unittest.TestCase):
+    def test_the_engine_form(self):
+        self.assertEqual(waiting("waiting (2026-12-07 21:00 +03:00 — the nightly job's report)"), [])
+
+    def test_no_moment_at_all(self):
+        self.assertEqual(waiting("waiting (development: whose side the API-1 error is)"), [])
+
+    def test_a_localized_caption(self):
+        text = f"{BLOCK}# Сессия: x\n\n- **Задачи:** [ACME-412](x)\n- **Статус:** waiting (ответ разработки)\n"
+        self.assertEqual(check_session.scan_passport(text.splitlines()), [])
+
+    def test_other_statuses_are_not_read(self):
+        self.assertEqual(waiting("in progress — round 2 started 12:00"), [])
+
+    def test_a_time_below_the_header_is_not_the_status(self):
+        text = f"{BLOCK}# Session: x\n\n- **Status:** in progress\n\n## Round log\n\n- waiting (12:00)\n"
+        self.assertEqual(check_session.scan_passport(text.splitlines()), [])
 
 
 class PassportQuietTest(unittest.TestCase):

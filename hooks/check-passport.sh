@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # A PostToolUse hook on Write/Edit/MultiEdit: after every write of a session's `0-session.md` it runs
-# the front-block rule of `check_session.py --passport` and, on a problem, hands it back to the agent
+# the passport rule of `check_session.py --passport` (the front block, the `waiting` moment) and, on a
+# problem, hands it back to the agent
 # (exit 2: stderr goes to the model, which fixes the block in its next move). The rule lives in the
 # script, so a harness without hooks gets the same check from the script by hand.
 #
@@ -26,7 +27,7 @@ folder=$(basename "$(dirname "$file")")
 root="${CLAUDE_PLUGIN_ROOT:-$(cd "$(dirname "$0")/.." && pwd)}"
 if ! out=$(python3 "$root/skills/qa/scripts/check_session.py" --passport "$file" 2>&1); then
   {
-    echo "The session passport's front block does not match its Tasks line — fix it now:"
+    echo 'The session passport breaks a rule watchers read it by (the front block, the `waiting` moment) — fix it now:'
     echo "$out"
   } >&2
   exit 2
