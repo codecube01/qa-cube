@@ -70,6 +70,26 @@ class RenameSession(unittest.TestCase):
         self.assertEqual(self.skill("continue session 2026-12-11_acme-412 — round 2"), "")
         self.assertEqual(self.titles(), ["412"])
 
+    # A comment after the link carries numbers of its own (finding ids), and the last of them is not the task.
+    def test_a_task_key_beats_the_numbers_of_the_comment(self):
+        self.prompt("/qa https://tracker.example/acme/browse/ACME-412/ only recheck: B198 - now B199 - now")
+        self.prompt("/qa ACME-413 only recheck B198 and AC-7")
+        self.prompt("/qa recheck B198 https://tracker.example/acme/browse/ACME-414/")
+        self.assertEqual(self.titles(), ["412", "413", "414"])
+
+    def test_a_link_beats_a_key_written_before_it(self):
+        self.prompt("/qa recheck AC-7 of https://tracker.example/browse/ACME-412/ #5")
+        self.assertEqual(self.titles(), ["412"])
+
+    def test_a_requirement_label_is_not_a_task_key(self):
+        self.prompt("/qa recheck AC-7 for task 412")
+        self.prompt("/qa recheck FR-1 of ACME-413")
+        self.assertEqual(self.titles(), ["412", "413"])
+
+    def test_a_hash_number_beats_a_key(self):
+        self.prompt("/qa #449 after ACME-7")
+        self.assertEqual(self.titles(), ["449"])
+
     def test_automatic_title_does_not_count_as_a_name(self):
         self.transcript.write_text('{"type":"ai-title","aiTitle":"Look around","sessionId":"s1"}\n')
         self.skill("ACME-412")

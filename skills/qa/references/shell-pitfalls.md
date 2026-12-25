@@ -10,7 +10,7 @@ project's tooling stays in its profile.
 - time and processes — no `timeout`, a stop by PID, a background task judged by its artifact, a wait as a bounded foreground poll (its end as leaving the pending set, an exact second, an absolute moment, the harness's limit), the lid and the power source, a monitor buffered by its last stage
 - helpers — an output file unique to the call (parallel runs, re-runs over evidence), names differing by more than case, no helper named after a standard-library module, path arguments resolved before `cd`
 - zsh — no word-splitting, words starting with `=`, unmatched globs, tied and read-only parameters, a colon after a variable, one stream redirected twice
-- secrets and files — a secrets file or a foreign dump read by structure or a whitelist, a non-ASCII source written with a coding line, files written by Write/Edit at absolute paths and commands in a shape the permission check parses (no `cd` chain, no `$(…)`/backticks), no secret on argv, a `\uXXXX` in a tool's JSON
+- secrets and files — a secrets file or a foreign dump read by structure or a whitelist, a request log masked in the parsed object, a non-ASCII source written with a coding line, files written by Write/Edit at absolute paths and commands in a shape the permission check parses (no `cd` chain, no `$(…)`/backticks), no secret on argv, a `\uXXXX` in a tool's JSON
 
 ## The pitfalls
 
@@ -100,6 +100,10 @@ project's tooling stays in its profile.
   at every level, or the fields you named. Precedent: three blacklists, three leaks — a key-name mask let a keys file's two-letter field
   through whole and a two-word mask a suffixed sign-in credential, and an «everything that does not look secret» listing printed nine
   secrets its value-shape test misjudged.
+  *And a helper's own request log is masked in the PARSED object, never by a pattern over the raw response text*: a JSON serialiser may
+  escape `&` as `\u0026`, a pattern that stops at a backslash cuts the signed link there, and the signature stays in the log after a
+  mask that looks applied. Search the first log for the link's signature parameters by name before the second call. Precedent: a log full of
+  «masked» storage links kept every signature.
 - **A script whose source carries non-ASCII text (Cyrillic strings, quoted UI captions) goes into a file via Write, not into a heredoc,
   and its first line is `# -*- coding: utf-8 -*-`.** The system Python rejects such a source with a "Non-UTF-8 code" SyntaxError and
   runs nothing — silently enough to be mistaken for an empty result — and the file being valid UTF-8 does not save it: a line past ~8 KB of

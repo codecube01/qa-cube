@@ -486,7 +486,7 @@ a family. The full rubric — the twin search, the form by what failed, the inde
 
 **A round paused on an external event** (the user: «we wait for development's answer»; a check due at a later moment) **is not finished:**
 the status `waiting (<what for>)`, a round-log row, the stop; the report and the retro (step 7) wait for the round's end
-(`references/session-folder.md`, «A `waiting` round»).
+(`references/session-folder.md`, «A `waiting` round») — unless the wait has no date and a part is measured: then the round closes now.
 
 **8. The finale.** Update `0-session.md` (the status, a row in the round log) and **the session registry `<sessions>/README.md`** — the
 session's row, per `templates/registry.md`: a table and nothing else, the verdict one phrase, the details in the report (no file — create

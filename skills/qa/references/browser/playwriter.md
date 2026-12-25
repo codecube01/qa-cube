@@ -89,10 +89,13 @@ function opens, fills and checks it inside the call — a modal left open in a b
   Playwriter's own listeners too, whatever a brief says. Precedent: a logger kept writing 5 h past the round.
 
   *And an init script cannot be taken back*: a wrapper put in by `page.addInitScript` returns on every reload of the tab, the user's
-  included. Disarm it by a SECOND init script restoring the saved original (`window.fetch = window.__origFetch`, XHR's too), proven by a reload and
-  `String(window.fetch)` reading `[native code]` — never by `window.fetch === window.__origFetch`, which can read `false` after a
-  clean restore. The disarm returns too: a later round in those tabs re-arms by a third, its brief saying so.
-  Precedent: «remove the wrapper» found no removal; the disarm then met the next round.
+  included. So the guard reads an on/off key in `sessionStorage` at each load from its first install, wraps nothing while the key is
+  off, and is switched by the key, not by more scripts (the gating of `../browser-techniques.md`'s locale substitute): a disarm script
+  returns too, and one that also clears the run's flags undoes every later re-arm in the same tab on each load. A guard already in
+  without a key is disarmed by a SECOND init script restoring the saved original (`window.fetch = window.__origFetch`, XHR's too), and a
+  later round in those tabs re-arms by a third, its brief saying so. Either way «off» is proven by a reload and `String(window.fetch)`
+  reading `[native code]` — never by `window.fetch === window.__origFetch`, which can read `false` after a clean restore. Precedent:
+  «remove the wrapper» found no removal; the disarm then met the next round, and a same-tab re-arm lost one measurement to it.
 - **A secret captured only in the page reaches the profile's secrets source unprinted**: `fs.writeFileSync(<secrets path>, await
   page.evaluate(...), {mode: 0o600})` (`fs` from `await import('node:fs')`); a write the harness refuses for its shape → the page's
   `localStorage` under a named key, the route named in the result.
@@ -194,7 +197,9 @@ handler object; a predicate pattern and a handler match by reference — a fresh
   covered», a human step.
 - **Files cross the extension badly both ways**: `setInputFiles(<path>)` hangs to the timeout — pass `{name, mimeType, buffer}`,
   clearing a selected file through the form first where it hides the input; `download.saveAs()` fails (`ENOENT`) — take
-  the file from the browser's download folder by name and time, and hash it there. A multi-megabyte buffer takes seconds: a minute's
+  the file from the browser's download folder by time, and hash it there. Nothing new under a visible name → `ls -lat` the folder, no
+  mask: the file may sit there as a hidden temporary one (`.com.google.Chrome.*`) that never gets its name — not a blocked download; content and
+  requested name are then judged at the source (`../browser-techniques.md`, «Downloads»), the name on disk is a human step. A multi-megabyte buffer takes seconds: a minute's
   timeout; after a tool error the product's file list is read first (`../browser-techniques.md`, «A call that timed out»).
 
   *And a file cannot be DRAGGED in*: a trusted drag is refused (`Not allowed`), a synthetic `drop` never fills

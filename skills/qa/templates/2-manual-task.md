@@ -39,7 +39,8 @@
 - Build fingerprint: <how it is read — the bundle hash, the deploy ref, the image version; taken FIRST, repeated as the LAST action, and again
   right after any anomaly (data vanishing, sessions dropping, 5xx on a healthy endpoint) and before a UI finding is written down; where an
   answer, or the process it starts, names the build that served it, the request helper prints that build beside every answer; «development must confirm the fix is in the build» is
-  a full answer, silence is not; where the target is served from a branch that keeps being redeployed, the bundle each reading names is
+  a full answer, silence is not; changed mid-round → the old and the new artifact diffed for what the scenarios read: unchanged → the passed ones stand,
+  each with its build named, changed → those run again; where the target is served from a branch that keeps being redeployed, the bundle each reading names is
   saved into the session folder at that reading — `planning.md`, «Dating the build»>
 - Matching versions prove nothing: <the one behavioural probe of the previous round's sharpest finding — the blocked page, the failing
   operation, the wrong field — before a single measurement is inherited; a server can be redeployed under the same reported version>
@@ -101,7 +102,8 @@ Kinds, each with what its row must add:
 - **state / count** («in state X», «free remainder 0», «observations 4/4/3») — dated to the minute, with the window, the filter and the page;
   «re-check that the precondition still holds; if not — do not bend it, look for a direct discriminator and say so»;
 - **negative** («nothing of that kind here») — a property of the places looked, in the terms the executor will look in (the screen's columns,
-  not the response's keys), plus the channel;
+  not the response's keys), plus the channel; «this step costs nothing» — off every past record of that step's kind: the list filtered by
+  kind, its length beside the total;
 - **ids of a short-lived contour** (an adjacent system's object and its counterpart) — collected while that session lives; a name is not a lookup key there.
 
 A row without a value is not a fact — it goes to «Open hypotheses». A state older than the build is re-measured before anything rests on it.
@@ -130,12 +132,12 @@ The wording that keeps a row a question:
 - Acting identity and carrier: <as in scenario <N>'s row — never restated here>
 - Body: <written out whole, field by field, its shape from the operation's served contract — each checked against the knowledge base for a value known to crash or page someone; the other fields chosen by the order of the checks>
 - Read channel for the effect: <alive, proven by <a read the manager took at planning> — a probe whose oracle recon already showed dead is not sanctioned; it is deferred with its carrier recorded>
-- Who presses: <the executor — a reversible step | the user, through the pause protocol | the manager, by its own call or in the executor's prepared tab (through the executor's session where the tool has sessions, `browser/<tool>.md`) — an IRREVERSIBLE step is never the executor's; the sanction question already said who; several pressed by the manager → one ordered package, each command with its own gate and a latch against a second run, rehearsed first with every step's request sent on an inert target, a form's required fields read with its switches in the final position, a gate that re-checks state between steps run against the state the previous step leaves, and returning its partial result on an exception; a step the page under test takes itself → held from the page, sent by the manager, the result handed back to the page>
+- Who presses: <the executor — a reversible step | the user, through the pause protocol | the manager, by its own call or in the executor's prepared tab (through the executor's session where the tool has sessions, `browser/<tool>.md`) — an IRREVERSIBLE step is never the executor's; the sanction question already said who; several pressed by the manager → one ordered package, each command with its own gate (every condition of the permission, and a build other than the rehearsed one, a stop in its code, never a printed warning) and a latch against a second run, closed before the request leaves, rehearsed first with every step's request sent on an inert target, a form's required fields read with its switches in the final position, a gate that re-checks state between steps run against the state the previous step leaves, and returning its partial result on an exception; a step the page under test takes itself → held from the page, sent by the manager, the result handed back to the page>
 - Combining hostile values: <allowed into one artifact if each stays identifiable in the output; one failing the operation → unwind into separate probes | not allowed>
 - Unanticipated refusal: <names the cause literally → the response proves the mechanism, no control; generic → one control call with <a value known to resolve> is authorised, leaving <residue>>
 - Overshoot cap: <exceed the available amount by the smallest amount that still proves the guard is gone>
 - Reverse: <works | known not to work — the stuck value is the expected artifact and the evidence; record it under environment artifacts, not as a protocol failure | a switch-off of a process — the residue it leaves (a queue, a retry, a job) and its drain: <…>, gated | not yet known — a probe parked on it runs once scenario <N> proves it, never «not covered»>
-- Budget unit: <one pair of mutations per PROPERTY to be shown, on the same object, each reversed before the next; restorations count>
+- Budget unit: <one pair of mutations per PROPERTY to be shown, on the same object, each reversed before the next; restorations count; a PAID unit — with the verdict only it can move>
 - A process the probe starts: <not terminated by you — record its id, state and attempt count at the end of the round; the report hands the decision to the team>
 - Timed burst (a paid probe of simultaneous and offset calls): <rehearsed first, free — the same code with a harmless read under the mutation's alias, no budget flag, nothing stored; the offsets, read on the server's clock, reported before the pause | not a burst>
 - When it runs: <a step in scenario <N>'s row, between <step> and <step> — written there, not only here | any point of the round>
@@ -150,6 +152,9 @@ The wording that keeps a row a question:
   separate instance; where the control is a session or token, its expiry stated beside the observation window — it must outlive the window plus the pauses before it (the rule: `planning.md`, «A scenario whose own RUNNING TIME»)>
 - Waits over an hour: <observations may run in parallel on isolated environments (profiles, contours): yes / no — «one session at a time»
   forbids a login over a live session, not two isolated environments>
+- Quiet window (another person may be working on the round's carriers): <before each block, and once more after it, read <the log> for foreign writes; one found before →
+  wait for <N> minutes of silence, at most <ceiling>, then a fresh snapshot; past the ceiling — restore your own changes and stop; a block
+  with a foreign write inside it is repeated>
 - Amount cap: <the cap, with the platform's fee or the minimum viable amount beside it; where the cost is paid BEFORE the refusal (a
   fee per try, a one-time token) — no figure: «measure the fee across a few amounts, take the smallest that leaves a positive result,
   record it»>
@@ -186,6 +191,7 @@ message opening with `CLICK NEEDED:` (the marker the manager greps the result fo
 - Account to type: <the exact handle — a pre-filled login form may hold a neighbour's>
 - What the step does TO THE STAND: <amount, recipient, which entity changes>
 - Kind of window: <a free, reversible approval | an irreversible paid commit, its cost>
+- If the window does not surface: <where the user opens it by hand (the extension's icon, the app's own list), and which older request may sit on top of it and is rejected first>
 - Target allowed: <the one target on which confirming is allowed; a window on any other — reject, whatever it would prove>
 - Boundary instead of a value: <«click at any value up to X, above that — do not click», when the on-screen value is computed live>
 - Window in time (a click timed against a running multi-step operation): <an absolute clock window, anchored at the observed start of the
@@ -221,7 +227,7 @@ session-bound block, its mutations included, as a batch while the session lives,
 before each block; and where the session may die in minutes, the reading list above is split the same way — before the session-bound
 block only what it cannot run safely without, the rest right after it.
 
-- If a gate step fails: <step <k> → falls with it: <scenarios, recorded «blocked by <k>» with what the failure left> · runs anyway: <scenarios> — one line per step whose SUCCESS later rows need | no row needs another's success>
+- If a gate step fails: <step <k> → falls with it: <scenarios, recorded «blocked by <k>» with what the failure left> · runs anyway: <scenarios> — one line per step whose SUCCESS later rows need; a condition on a later step carries what it protects from and the move when the earlier one returned nothing | no row needs another's success>
 
 | # | Scenario | Expected effect + channel | Fixture | Acting identity | Session-bound | Closable alone | Disarm after |
 |---|---|---|---|---|---|---|---|

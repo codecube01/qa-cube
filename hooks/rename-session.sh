@@ -40,12 +40,17 @@ else
   fi
 fi
 
-# Priority: a link to a work item / issue → the #<num> form → the last number.
+# Priority: a link to a work item / issue → a browse/<KEY>-<num> link → the #<num> form → the first
+# <KEY>-<num> → the last number. The key goes before the last number because a comment typed after the
+# task («recheck B198, B199») ends in numbers of its own.
+# Requirement labels (AC-7, FR-1) have the key's shape and are never the task.
 # stageN is dropped in advance («ACME-449 on stage3» ≠ task 3); the last number rather than the
 # first, because in a URL like .../group/team/project/-/work_items/676 the first number is the «2» in the group name.
 args_clean=$(sed -E 's/stage[0-9]+//g' <<<"$args")
 num=$(grep -oE '(work_items|issues)/[0-9]+' <<<"$args_clean" | grep -oE '[0-9]+' | head -1 || true)
+[ -n "$num" ] || num=$(grep -oE 'browse/[A-Z][A-Z0-9_]*-[0-9]+' <<<"$args_clean" | head -1 | grep -oE '[0-9]+$' || true)
 [ -n "$num" ] || num=$(grep -oE '#[0-9]+' <<<"$args_clean" | head -1 | tr -d '#' || true)
+[ -n "$num" ] || num=$(grep -oE '[A-Z][A-Z0-9_]*-[0-9]+' <<<"$args_clean" | grep -vE '^(AC|FR|NFR|US)-' | head -1 | grep -oE '[0-9]+$' || true)
 [ -n "$num" ] || num=$(grep -oE '[0-9]+' <<<"$args_clean" | tail -1 || true)
 [ -n "$num" ] || exit 0
 

@@ -21,7 +21,8 @@ a way the folder has already been broken once, and the precedent that closes it 
 
 - before the first write: is another manager running this folder right now — then stop, writing nothing
 - a passport without the front block gets one in the round's first write to it
-- a `waiting` round is parked, not abandoned: what it waits for in one parsable form, and continuing it is the same round
+- a `waiting` round is parked, not abandoned: what it waits for in one parsable form, and continuing it is the same round; a wait
+  with no date behind a measured part → closed now with its report, the rest is the next round
 - date the round's trigger before anything else
 - the previous findings' triage is read in every thread they were posted into, not only the task's own
 - «posted» is checked in the thread itself: a previous comment that never reached the tracker carries its questions forward in full
@@ -92,8 +93,8 @@ not taken: a tool» as scope.
 ### A `waiting` round is parked, not abandoned — and continuing it is the same round
 
 `waiting` is a round paused on an external event: an answer from development or the analyst, a deploy, a moment (a nightly job, a
-timer, a date). Set it when the user says so («we wait for development's answer») or the round needs a later moment; the
-parentheses say, in the session's language, what for — `waiting (development: whose side the API-1 error is)`. A moment goes in
+timer, a date) — with a part already measured, only within the limit of this entry's last paragraph. Set it when the user says so («we
+wait for development's answer») or the round needs a later moment; the parentheses say, in the session's language, what for — `waiting (development: whose side the API-1 error is)`. A moment goes in
 ONE form, `YYYY-MM-DD HH:MM ±HH:MM` — `waiting (2026-12-07 21:00 +03:00 — the nightly job's report)`: watchers read it out of
 the status, and `check_session.py --passport` refuses any other clock time there. With it: a round-log row «paused: <what for>», the registry's cell saying the same, and the stop (a pause:
 `manual-brief.md`, «While the executor is running»). The report and the retro wait for the round's end. Not `blocked` (nothing to test with, no event to wait for), not
@@ -103,6 +104,11 @@ The next `/qa` continues the SAME round — no rename, no new round number. Firs
 answer in the tracker, the moment passed); not yet → say what is still awaited and stop, status unchanged. A new build with the
 awaited fix is a new round. Precedent: pauses lived as free words after the status («preflight-done — postponed by the user»),
 a watcher guessed them from one word, and a round paused under `in progress` read as one whose agent had died.
+
+*And a wait with no date behind a part already measured is not a pause but the round's end* (a deploy nobody has scheduled): report,
+retro, the waiting requirements as «not covered» rows, and they become the next round. With a part measured, `waiting` is only for an
+answer due within the day or a known moment. Precedent: half a round's verdicts sat in a result file with no report until the user went
+looking for it.
 
 ### Date the round's trigger before anything else
 

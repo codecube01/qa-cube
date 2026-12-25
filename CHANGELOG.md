@@ -13,6 +13,53 @@ section gathers everything since the previous one.
 
 ### Added
 
+- planning, the gate before an irreversible step: a precondition the product shows from its own copy of another system's data is read at
+  the system that enforces it.
+- browser-techniques, the network section: a lost connection is made by switching the tab's network off, not by a mock, and the recovery
+  of every failed control is measured after it returns.
+- manual-brief, the build's fingerprint: it is also a stop condition in the gate of every irreversible press; the brief template's
+  «Who presses» line says it.
+- manual-brief, the «Fixture» column: an expectation that names a neighbouring row needs a carrier and neighbours that all
+  differ in the list's sort key, or the list re-read after the change.
+- manual-brief, «A retest round»: an earlier round's mutating script is read before a retest brief calls it ready — one-time ids, relative paths,
+  borrowed state, the place of its restore step.
+- manual-brief, a gate step: a condition on a later step names what it protects from and the move when the earlier step returned
+  nothing; the brief template's line says it.
+- manual-brief, «What a recon fact may claim»: «this step costs nothing» is read off every past record of the step's kind, not
+  off a page of them; the brief template's «negative» kind says it.
+- report, «What not covered is allowed to claim»: an uncovered path sharing its mechanism with a measured one is weighed by the difference
+  no passed run carried; a new consequence of a filed finding goes into its registry row in the same pass.
+- the brief template, «Pause protocol»: a slot for where the user finds an approval window that does not surface by itself, and which older
+  request to reject first.
+- manual-brief, «While the executor is running»: another person working on the round's carriers makes the executor wait for a quiet
+  window with a ceiling, not end the round; the brief template has a slot for it.
+- planning, a past «always / never» finding: a setup step the plan skips because a past finding makes it unnecessary is checked
+  against the finding's newest dated mention before the skip enters the plan.
+- shell-pitfalls, secrets: a helper's request log is masked in the parsed object — a pattern over the raw text stops at an escaped
+  ampersand and leaves the signature of a signed link in the log.
+- manual-brief, a sanctioned probe shaped as a timed burst: a branch that rests on a grade a third party assigns at run time is gated
+  on that grade before the first paid press; a forbidding grade swaps the carrier, one budget unit is reserved for the draw.
+- planning, «Before a requirement is planned as not covered»: access to another environment is requested together with the question whether
+  the fix is deployed there.
+- session-folder, «A `waiting` round»: a wait with no date behind a measured part closes the round with its report; the rest is the next round.
+- manual-brief, the acting identity: a read on a screen gated by a permission of its own takes its role from that permission list,
+  like a mutating row.
+- manual-brief, the build's fingerprint: a fingerprint that changes mid-round is followed by a diff of the two artifacts for what the
+  round measures, which decides whether passed scenarios stand or run again; the brief template's fingerprint slot says it.
+- browser-techniques, patching a response: a non-zero substitution counter is no proof; the value the screen renders is.
+- planning, the main run and its control: a synthetic input reused from an earlier round has its extras neutralised before a
+  metered attempt.
+- report, «Wording a finding»: a state the round set by a lever is named by the lever, not by the natural event its status is called after.
+- planning, the gate before an irreversible step: an input meant to be refused by a downstream component is chosen by that component's
+  published schema for the exact field, then rehearsed through every component on its way, the product's own entry point included.
+- report, «Is this a finding at all»: a quoted clause is read with the operation its section describes; another path → a requirements gap.
+- manual-brief, the sanctioned probe: every condition of the user's permission is a stop in the gate's code, and each paid unit
+  is matched to the verdict only it can move before its price is put to the user; a packaged step's latch closes before the request
+  leaves, not on success; the brief template's block has a place for all three.
+- planning, recon: a requirement that a check or a warning stands before every action of a kind takes its population from the
+  operations that perform the action, not from the call sites of the check.
+- browser-techniques, the fail-closed wrapper: the body is parsed as JSON before the operation is matched — a pattern on the raw
+  text passes a query that opens with a line break.
 - automation, the decision: an option that rebuilds an existing test names the asserts it gives up, and a neighbour is said to
   cover them only after its asserts are read.
 - planning, scenario shapes: a requirement of the form «the same for the second entity» has its cheap read-only scenarios
@@ -153,6 +200,8 @@ section gathers everything since the previous one.
 
 ### Changed
 
+- playwriter, files, and browser-techniques, «Downloads»: a download may stay a hidden temporary file that never gets its name — list the
+  folder with hidden files before blaming the browser's block, judge content and requested name at the source; the name on disk is a human step.
 - `browser-techniques.md`, the fail-closed wrapper: the stub's own toast stays on screen, so the tab is reloaded before the next
   evidence screenshot; a sweep that clicks controls across many screens picks them from an allow-list of controls that only open
   something, never by skipping a deny-list of write verbs.
@@ -161,8 +210,8 @@ section gathers everything since the previous one.
 - manual-brief, «a deadline the executor holds DURING a pause»: enforced by a background alarm the executor arms just before its turn
   ends on the request, never by a clock only the manager holds; the manual-task template's «Pause protocol» gets a slot for it.
 - planning, «an ADJACENT system's own preconditions»: a scenario chaining several systems' acceptance reads every downstream gate on
-  its own object at preflight and again right before the first human step it could waste — a verdict on the object, a receiving
-  limit against the sender's minimum.
+  its own object at preflight, after every submission of it (a re-submission included) and again right before the first human or paid
+  step it could waste — a verdict on the object, a receiving limit against the sender's minimum.
 - planning, «DATED evidence» (automation-only tasks): commits the tracker logs at the merge are checked against the request's head and the
   build the round ran — a squash and a merge commit are not late fixes.
 - shell-pitfalls, helpers: the unique-name rule for a helper's output covers re-runs too, so a re-check does not overwrite the evidence.
@@ -172,6 +221,8 @@ section gathers everything since the previous one.
   `XMLHttpRequest` as well as `fetch` where the bundle sends by XHR (browser-techniques' fail-closed rider now defers the XHR case to
   it); a removed init-script wrapper is proven by the restored function reading as native, not by a reference comparison with the
   saved original — and the disarming script returns too, so a later round reusing the tabs re-arms by a third one, its brief saying so.
+  A guard installed from now on reads an on/off key in `sessionStorage` and is switched by that key, never by more scripts: a disarm
+  script also undoes every later re-arm in the same tab.
 - session.py max-id: warns (stderr) of an id mentioned anywhere in the sessions above the assigned maximum — an id a draft
   assigned and withdrew before delivery is burned, not free.
 - planning, «Before a requirement is planned as "not covered"»: a WRITE the round needs on a console held read-only is asked for with its
@@ -189,6 +240,8 @@ section gathers everything since the previous one.
 
 ### Fixed
 
+- hooks/rename-session: numbers in a comment typed after the task no longer name the session. The order is a work item / issue link,
+  a `browse/<KEY>-<num>` link, `#<num>`, the first `<KEY>-<num>` (requirement labels like `AC-7` skipped), the last number.
 - hooks/rename-session: a mid-session re-invocation of the qa skill no longer renames the session after a step or round
   number from its args; the Skill path names only an untitled session, a typed `/qa …` still renames.
 
