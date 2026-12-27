@@ -56,7 +56,7 @@
 
 - Sanctions the previous rows rested on: <each row the previous round measured only under the user's sanction (a delay on a shared stub, a
   flag switched and restored) — a sanction covers one round and does not carry over, so it was re-asked in the retest's START message with
-  the rows and the price of «no»: the answer, or «none»; asked only after the result, the same «yes» costs a second launch and a recount>
+  the rows and the price of «no»: the answer, or «none»; asked only after the result, the same «yes» costs a second launch and a recount; a class that is `do` in «Permissions» → cite the row, do not ask>
 - What remains: <what recon shows still unfixed — named here it comes back as a separate finding, unnamed it comes back as a doubt>
 - Already filed on these surfaces: <finding ids from the session reports and the side-findings registry — this task's and the neighbours' —
   on the header, the shared formatter, the pass-through text the round will meet>
@@ -144,6 +144,8 @@ The wording that keeps a row a question:
 
 ## Budget & limits (delete a line that does not apply)
 
+- Permissions: <the rows of the profile's «Permissions» the scenarios touch, copied: `own-data: do`, `shared: ask — the user's yes of <date> for <what>`, `tms: do` — a class not listed here is not done>
+- Outside supplier's quota (paid calls): <remaining, read when and where | unreadable → the paid scenarios in order of importance, the goal's own first: <list>>
 - Expendables (the instances the round burns — sessions, accounts, one-time artifacts; a sanctioned probe's mutation budget is its
   «Budget unit» line above): <N = the minimum per scenario + 1 for the control of an outcome the plan did not foresee + 1 for an environment transient;
   the unit is what is actually spent (not «activations» if an activation spends nothing); a restoration spends the same budget; recompute
@@ -191,6 +193,8 @@ message opening with `CLICK NEEDED:` (the marker the manager greps the result fo
 - Account to type: <the exact handle — a pre-filled login form may hold a neighbour's>
 - What the step does TO THE STAND: <amount, recipient, which entity changes>
 - Kind of window: <a free, reversible approval | an irreversible paid commit, its cost>
+- The path that decides the verdict: <asked ALONE; a substitute reaching the same end state by another path goes into a second request, sent
+  only after the user says the first failed and what the screen showed — offered beside it, the easier path is the one taken | only one path>
 - If the window does not surface: <where the user opens it by hand (the extension's icon, the app's own list), and which older request may sit on top of it and is rejected first>
 - Target allowed: <the one target on which confirming is allowed; a window on any other — reject, whatever it would prove>
 - Boundary instead of a value: <«click at any value up to X, above that — do not click», when the on-screen value is computed live>

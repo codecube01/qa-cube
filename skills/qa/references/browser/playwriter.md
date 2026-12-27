@@ -192,9 +192,15 @@ handler object; a predicate pattern and a handler match by reference — a fresh
   a same-origin page that itself never navigates holds the app in an `iframe`, journals to `sessionStorage`, keeps its timers in a Worker;
   a short-lived carrier is created only once the tab answers. Other calls are short and IDEMPOTENT («open unless open», never «click N times»), arguments in the script file, `state.page`
   read at run time, results saved per measurement. Precedent: two carriers were lost to drops before that.
-- **Its tabs stay `visible` and render while another is in front** (0.13.0), so a hidden tab (throttled timers) cannot be had:
-  the return-to-the-tab half by visibility substitution (`../browser-techniques.md`, «The hidden tab»), the throttling half «not
-  covered», a human step.
+- **Whether its tab is `visible` between calls differs from round to round** (0.13.0: in some it stayed so behind another tab, in one it
+  was `visible` only while a call ran) — read it by an in-page `visibilitychange` log across the gap between two calls, before planning on
+  either. Visible only during calls → a renewal or an expiry that needs a visible tab is watched inside ONE long call, and the
+  return-to-the-tab half comes from the gap itself. Visible throughout → the return half goes by substitution
+  (`../browser-techniques.md`, «The hidden tab»), the throttling half is «not covered», a human step.
+
+  *And where several sites each need a long wait, one call polls their tabs side by side*, when each reads `visible` in it — one wait
+  instead of one per site; past the harness's ceiling the call starts in the background and logs to a file (`../shell-pitfalls.md`,
+  «A wait is a bounded poll in the FOREGROUND», its last rider). Precedent: two sites' tabs stayed visible in one call for 20 minutes.
 - **Files cross the extension badly both ways**: `setInputFiles(<path>)` hangs to the timeout — pass `{name, mimeType, buffer}`,
   clearing a selected file through the form first where it hides the input; `download.saveAs()` fails (`ENOENT`) — take
   the file from the browser's download folder by time, and hash it there. Nothing new under a visible name → `ls -lat` the folder, no

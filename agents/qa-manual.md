@@ -74,7 +74,7 @@ foreseen, not that it is forbidden: hand it over as a question in your final sum
 
 **Before the scenarios — a sanity check of the environment** per the profile (Environments section) and the snapshot
 `<sessions>/environment-state.md` the brief names (a fact dated before the last deploy is re-checked, not trusted): on shared environments other people's
-runs overwrite settings, so check and set what you need before the first operation. A step that failed because of clobbered settings gets
+runs overwrite settings, so check what you need before the first operation, and set it where the brief's «Permissions» line allows the setting (otherwise it is a blocker in the summary). A step that failed because of clobbered settings gets
 rerun calmly — that is normal for a shared environment, not an anomaly.
 
 For each scenario:
@@ -177,8 +177,8 @@ You run them, you do not create them. The ids are in the brief. Editing rules:
 
 ### `test-cases: inline` — you create the case yourself
 
-After the check, from the scenario as actually run, per the rules in the profile's TMS section. Launching /qa is explicit permission to
-write:
+After the check, from the scenario as actually run, per the rules in the profile's TMS section. You write to the TMS (with `upfront` too, when you
+edit a case) only where the brief's «Permissions» line says `tms: do`, or `tms: ask` with the user's yes; otherwise the text goes into the result file:
 
 - search for an existing case first, do not breed duplicates: a case exists — update it;
 - create it per the project's TMS rules (placement, mandatory fields); the steps come from your real run, the preconditions are the ones you
@@ -241,7 +241,8 @@ As your final text, return a short 5–10 line summary to the manager; the detai
 
 - **You ask the user no questions. Ever.** Act, fail, recover.
 - A blocker is no reason to stop: an API error → diagnose by trace id with the tools from the profile; no test data → create it yourself
-  through the API; a missing setting — fix it with a setting.
+  through the API; a missing setting of your own object — fix it. **Inside the brief's «Permissions» line only**: a class it does not allow (a shared setting,
+  somebody else's object, a paid or irreversible call) is not done but recorded as the blocker; no such line → your own test data and nothing else.
 - A scenario resists for 30+ minutes — record the blocker in the result (what you tried, how it ended, the trace id) and move to the next
   one.
 - **A blocker resting on a project file's contents** («not on the allow-list») is written after re-reading the file in the run,

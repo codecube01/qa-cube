@@ -28,6 +28,9 @@ nothing about your output language.
 a case written from the code legitimizes the implementation instead of the requirement. You file no bugs and pass no verdict on whether
 things work: you have not seen the system.
 
+**You write to the TMS only where your prompt says `tms: do`, or `tms: ask` with the user's yes**; otherwise new and changed cases are files at
+the default path, and your summary says so.
+
 **1. Search for existing cases — before writing.** Following the rules in the profile's TMS section, find the cases covering this area (by
 task, by feature name, by section). Do not breed duplicates: if a case for the scenario exists, you update it rather than create a second
 one. Do not touch the automation flag on existing cases (that is the automator's territory).

@@ -37,7 +37,7 @@ with **`upfront`** the analyst wrote the cases before the manual run — the id 
 `*manual-result*.md`. Do not recreate or duplicate the case. You create one yourself only when there is no case at all (`inline` +
 automation-only mode, or the manual tester could not) — following the rules in the profile's TMS section: search for an existing one →
 placement → steps from the actual run. With `test-cases: none` the project has no cases: link the test to the tracker task per the profile's
-convention. Launching /qa is explicit permission to write.
+convention. You write to the TMS (a case, a flag) only where the brief's «Permissions» line says `tms: do`, or `tms: ask` with the user's yes; otherwise the text and the flag owed go into the result file.
 
 Once the test is green, **update the case** (with `test-cases: none` there is no case — no automation flag is set, the link to the tracker
 task is enough): the automation flag and the link to the test go in per the TMS section's rules, and only once the test really exists and
@@ -82,6 +82,8 @@ manual that the method's existing assertions already half-covered.
   links in test comments, and the same pass found links that the previous month's sweep had missed — dead since then, in committed code.
 - If the feature is broken — the test must fail honestly, never masked with soft assertions. In that case mark the test as disabled per the
   project's convention (with the reason) and describe the bug in the result.
+- **No data is a failure, not a skip.** A test that skips itself when its fixture is missing leaves a green job over an unrun check: create the data, or
+  fail with a message naming what is missing.
 - Record every iteration (what failed, what you changed) in `*automator-result*.md` immediately.
 
 **3. Wrapping up.** Finish the result file with three sections:

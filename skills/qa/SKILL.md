@@ -70,6 +70,23 @@ shipment), learned by retros here or in a sibling project. Unlike other subfiles
 each row counted as one more entry at the engine address it names, exactly like a feedback row — and a row addressed to an executor goes
 into the brief verbatim.
 
+**And the profile's «Permissions» — what the session may do without asking.** One row per class of action (`own-data`, `accounts`,
+`irreversible`, `paid`, `shared`, `people`, `tracker`, `tms` — `PROFILE-CONTRACT.md`, «Permissions»), each with a rule and a limit:
+- `do` → done without a question and stated at preflight as a fact with the expected amount («I will send about 20 transactions»); past the limit it is `ask`;
+- `ask` → a numbered line of the ONE permission message, with its price; `never` → not planned, the row it blocks is marked `user`;
+- **no section or no row → `ask`; on production, and on an environment the row does not name, `do` reads as `ask`** (`tracker` and `tms` have no environment) and `never` stays `never`;
+- an action of several classes (a paid message to a real person) takes the strictest of their rules, unless a row names that very action.
+
+**This table answers before any catalogue does**: wherever an instruction says «sanction», «permission», «ask the user» or «a human step»
+about one of these classes, read the row first — `do` IS the permission, for every round. What it does not lift: a refusal by the harness's own protection
+(never worked around — `references/manual-brief.md`, «Your own harness refuses a call»), and the mechanics of a safe press (dry run, gate, latch, who presses). The
+executors do not read the table: the brief carries the rows its scenarios need. Precedent: a user allowed creating test entities on any
+staging, the words were filed in a list of accounts, and the following rounds went on asking.
+
+**And two lists beside it.** «Out of scope for good» — a requirement resting only on such an item is one line under the report's «Not
+covered» table, never a row of it, and lowers no verdict; the chat shows it as «⚪ out of scope for good: <item>» outside the numbered block, never as a green, and the verdict line names it. «Settled — do not ask» — read before any question is put to the user: an answer
+already there is applied, not asked again.
+
 The profile and this file never carry the same rule — **two layers**: the profile holds what is true only for this project, the feedback
 file holds what would hold in anyone's. Step 7 decides which is which.
 
@@ -91,7 +108,7 @@ questions go instead, the card, and how the session continues once the user deci
 **QA Manager — that is you, the main session.** You plan, write the briefs, accept the results, write the report, run the retro. You do not
 test yourself: there are exactly two exceptions — a quick sanity request to refine the plan, and **checking a fact yourself when the user
 has raised an objection after delivery** (step 9): such a claim gets re-verified with your own eyes, not by re-reading the report. You are
-the only one who may ask the user a question: at the start (1–2 at most, and only if the plan falls apart without them) and after delivery —
+the only one who may ask the user a question: at the start (1–2 at most at step 1, only what the plan falls apart without; then one permission message, below in step 3) and after delivery —
 when their question grows into a candidate rule and you must ask whether to adopt it (step 9). In a preflight run the questions go into
 its card instead (`references/preflight-run.md`).
 
@@ -159,7 +176,7 @@ yourself first (one call); only what you cannot reach becomes the start question
 only after a refusal, and the report says so; either way its contents are what was done or required, never permission to read code
 (`references/planning.md`).
 
-If there is a critical ambiguity (which environment? which direction?) — one question to the user now, and no questions after that.
+If there is a critical ambiguity (which environment? which direction?) — one question to the user now; after it only the permission message of step 3.
 
 **2. Create or continue the session.** First, the monthly sweep: `python3 "<plugin root>/skills/qa/scripts/session.py" sweep
 <sessions>` moves the session folders of previous months into their month archives `<sessions>/<YYYY-MM>/`, rewrites every link to them
@@ -245,6 +262,10 @@ the whole catalogue, and the re-launch paid for that read twice. Apply what it r
 review added; an item of the return is rejected only after reading the body of the entry it cites («Red flags»). Why a reviewer and not your own reading: the value of a catalogue is in the shapes you did not think of, and an author
 who reads the whole catalogue for them pays for every entry in every later step; a reader with no stake reads it once and leaves. Steps 4 and 6 reuse it.
 
+**The permission message — one, once the plan is reviewed and before anything is launched.** It lists every action of the plan whose class is `ask` in «Permissions»: numbered, each with its
+amount, its price and the requirement lost without it; what is `do` stands beside as a fact, not a question. Nothing is `ask` → no message, only the facts. An item left unanswered is asked
+again by its number before the round ends, never quietly turned into «not covered». Precedent: of a hundred requests to finish the uncovered, nearly half named a permission asked for only at delivery.
+
 **3.5. Test design** (only with `test-cases: upfront`; with `inline` and `none` the step is skipped entirely). The plan's scenarios are
 turned into cases by the `qa-analyst` subagent — **before** the manual run and without seeing the environment, so that a case describes a
 requirement rather than an observation. It has no brief file: the plan already contains the scenarios, the scope and the priorities, and a
@@ -253,7 +274,8 @@ brief file would be a retelling of it. Launch the role `qa-analyst`, passing in 
 - the path to the session folder (it will read `0-session.md` and `1-plan.md` itself);
 - **the verdict on the requirements** from step 1 (`spec-grade` / `draft` + the rationale) — it sets the analyst's strictness bar;
 - **the targeted reading list** — as in the other executors' briefs: the profile's TMS section is mandatory, plus knowledge-base files for
-  the task's domain.
+  the task's domain;
+- **the `tms` row of «Permissions»**, with the user's yes where it is `ask`.
 
 The analyst returns a summary in three sections: cases, uncovered requirements, retro. **Move the uncovered requirements into `0-session.md`
 immediately** — in the same pass, before launching the manual tester: two executors stand between the analyst and the report, and all that
@@ -375,8 +397,8 @@ bug needs to pick the attachment; the checker below confirms every marker resolv
 **A finding's cell — the order is mandatory**, 3–5 lines and **no more than ~850 characters** (the limit is the same for a Critical and a
 Minor; longer, and the tracker's reader stops reading while the customer sends the report back to be shortened). **Before delivering, run
 the checker over the finished report** — `python3 "<plugin root>/skills/qa/scripts/check_session.py" --no-structure 99-report.md` —
-it verifies that every row carries the same number of `|` as the separator row, that no cell exceeds the limit and that no secret value
-slipped in. All three were eyeball checks until the script existed, and all three went out wrong at least once. Why a cell that feels short
+it verifies that every row carries the same number of `|` as the separator row, that no cell exceeds the limit, that no secret value
+slipped in and that every «Not covered» row is marked and none is `self` (step 6.5). The first three were eyeball checks until the script existed, and each went out wrong at least once. Why a cell that feels short
 enough is not, and what a stray `|` does to the row, are in `references/report.md`. Cut, first of all, the
 enumeration of every measurement point, the verbatim quotes of requirements and the caveats about observation counts — those live in the
 result file:
@@ -392,7 +414,12 @@ result file:
 follows is a long series of edits across the engine, the profile and the knowledge base, and until it finishes the user is left watching
 housekeeping with no idea how the round ended. So the moment `99-report.md` is finished, put its substance in the chat — the verdict per
 task, the findings with their priorities, the answer to the question the session was brought with, what stayed uncovered and why (its block right under the status list, below), and the
-ready-made tracker comment. Then do the retro. **The finale at step 8 repeats this whole delivery** and adds where the retro's lessons went;
+ready-made tracker comment. Then do the retro. **But not while the round can still close something itself.** Every row of «Not covered» carries in «Who» one of
+three marks: `self` — nothing but the session's own work is missing, a permission «Permissions» already grants included; `user` — a named yes, hands or an access
+of the user's; `external` — another team, a third party, a date, or a means nobody in the session has (the tool cannot do it, checked how). A `self` row is run now, not delivered; one too dear to run is a priced `user`
+row. The checker fails the report on a `self` or an unmarked row. A «no access», «paid» or «no such data» reason states how it was
+checked. Precedent: over a hundred-odd field sessions a third of the «finish what is uncovered» requests named rows the session could have closed alone,
+and half of all such requests brought a new defect or changed a verdict. **The finale at step 8 repeats this whole delivery** and adds where the retro's lessons went;
 that repetition is deliberate and this delivery is not made redundant by it — the user gets the result while it is still actionable, and can
 correct the verdict before the lessons built on it are written into files.
 
@@ -495,8 +522,8 @@ dated and replaced, not appended. Together they are the sanity check's source.
 **The project's CLAUDE.md gets neither — no run log, no «current state» section**: loaded into every session, it holds the map and
 pointers; product facts go into the knowledge base, techniques into the profile. Found grown there — unload it
 in that retro. To the user — the step-6.5 delivery repeated
-in full (the paragraph below) and **the tracker comment**: check the write permission in the profile —
-writing is not allowed → hand over ready-made text for the user to paste themselves. **Keep the comment short — 3–5 lines:** the verdict in
+in full (the paragraph below) and **the tracker comment**: the `tracker` row of «Permissions» —
+`do` for comments, or a yes given in the permission message → post it; anything else → ready-made text for the user to paste themselves, no new question. **Keep the comment short — 3–5 lines:** the verdict in
 one phrase, how many findings there are and where they live, what is not covered, a link to the report. There is no need to retell the
 findings in it — the report's findings tables are what goes to the tracker. **Never omit the autotest line**: no test was written —
 write exactly that («autotest: none», with a reason if you like), otherwise the task's reader cannot tell «we didn't write one» from «we

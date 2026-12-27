@@ -16,15 +16,22 @@ its endpoints, its wrappers, its own auth flow — stays in the profile. Every r
 
 ## Contents
 
-- requests and answers — the replay, the status and raw text, an error body printed whole, a redirect chain hop by hop, a write-then-read helper that checks the read's own status, a rate-limited series run outside the page and the tab parked before it, a session store never written back from an error answer, which layer answered read off every log line of the window
+- requests and answers — the replay, the status and raw text, an error body printed whole, a redirect chain hop by hop, a write-then-read helper that checks the read's own status, a filter or a list proven to have been applied, a rate-limited series run outside the page and the tab parked before it, a session store never written back from an error answer, which layer answered read off every log line of the window
 - does it exist — the SPA catch-all and the responder that answers every key alike, a «new bundle» path that is the fallback page
 - GraphQL (only where the product's API is GraphQL) — the schema, replaying an operation, the error object and a null `data`, the client's cache, what arrived and what is missing
 
 ## Requests and answers
 
 - **Replay beats composing.** Take the captured request as it is and change only its parameters: the request is valid by construction (the GraphQL form — «GraphQL», below). Filters, limits and permissions are checked by comparing responses across parameter values — and with and without a secondary argument, which is how a filter silently ignored in the presence of another argument is found. No captured request yet → read the contract first, compose second.
+- **A filter is believed only after it has been seen to filter, and a list only with its range stated.** A server may silently ignore an unknown
+  parameter name or value and return everything, or apply a default date window nobody asked for: before «N records» or «no such records», send a
+  value that certainly matches nothing — the answer must come back empty — and give the list an explicit early lower date. Precedent: «no old
+  records» was a default window, and «0 live» an ignored filter; two unrelated projects paid for it.
 - **Read the status and the raw text first, never a parsed body** (`r.status` + `r.text()` in a page, `resp.status_code` + `resp.text` or `curl -sS -w '%{http_code}'` from the shell) — an expired session answers `401` with an empty or non-JSON body, and a parser replaces the cause with a parse error. **Print the whole error body**, and in a «write, then read» script log the write's result BEFORE the read — a read that throws must not take the record of the writes with it (the GraphQL shapes of both — «GraphQL», below).
 - **A «write, then read back» helper — and any read that serves as an ABSENCE oracle («not issued», «no record») — checks the READ's own status before comparing values** — a throttled (`429`), expired or failed read (a transport error with no HTTP code included) that returns no object must come out as «read failed», never as a field equal to `null` or an empty list: for an absence oracle «empty» IS the verdict, so a dropped connection writes it for you (GraphQL's `200` with `errors` — «GraphQL», «A batch result is a fact only where…»). Otherwise a rate limit reads as «the write erased the field», and the finding is filed against the write path. Precedent: a validation sweep paired every write with a read; one read hit the environment's rate limit, the helper mapped the missing profile to `null`, and «a four-character address wipes the field» stood in the result until the journal showed the write had landed. Pace a sweep below the environment's limit and retry the read on `429`.
+
+  *And a SCREEN drawn in the second of a `429` proves nothing about rights or data* — an application may render a failed read as «access
+  denied» or an empty page: look for the `429` in the network log first, then reload after a pause. Precedent: a rights map was built from such screens.
 
   *And where a series may hit the limit, it runs outside the page* wherever the browser tool has an outside (Playwriter's Node side, the credential from its state): a `429` may reload the page and kill an in-page loop with its count. Precedent: a series broke twice in the page and ran clean from Node.
 

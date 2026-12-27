@@ -12,7 +12,7 @@ touches the environment, stops, and leaves a card the user can decide on from it
 
 - the mode of the session → where the run stops («Where it stops»)
 - a step that would ask the user and wait → a question in the card instead («Nobody answers») · a scenario within reach of levers that need no
-  sanction → planned and briefed, named in the card's «Plan» line, never a question
+  sanction → planned and briefed, named in the card's «Plan» line, never a question · an action whose class is `do` in «Permissions» → the «Plan» line too, with its amount
 - the run reaches its stop → the files, then the card («The finale: the card») · one layer of the task's own fix absent from the served build → a third
   answer on the `❗` line, «run the deployed layer only», and a brief that can be cut to it
 - the user answers the card, here or in a new session → apply the answer, re-establish the entry and every window counted to «now», launch («The continuation»)
@@ -50,6 +50,8 @@ holds the run until somebody happens to look, which is exactly what the run exis
   slot → not attempted; the scenarios resting on it are marked blocked in the plan, and the card names what is needed — a value the user is to type is
   asked by value, as `planning.md`'s «The human's instrument has PROPERTIES» asks: «do you HOLD X here, and may it overwrite Y», never
   by its risk alone — «may we save the key, no rollback» got «fine», and at the slice the user held no key at all.
+- **A mutation whose class is `do` in the profile's «Permissions»** → no question: the card's «Plan» line states it with the expected
+  amount («~20 transactions on the test network»), performed after the launch.
 - **A mutation a normal round sanctions with the user** → not performed; the brief carries it as the sanction question, answered at the
   continuation.
 - **What a normal preflight does without asking** — issuing access from inside the product, signing in identities that need no hands,

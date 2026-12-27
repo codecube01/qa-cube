@@ -7,8 +7,8 @@ project's tooling stays in its profile.
 ## Contents
 
 - reading and output — markdown by the Read tool, a quoted separator line, a wide search by `python3` + `re`
-- time and processes — no `timeout`, a stop by PID, a background task judged by its artifact, a wait as a bounded foreground poll (its end as leaving the pending set, an exact second, an absolute moment, the harness's limit), the lid and the power source, a monitor buffered by its last stage
-- helpers — an output file unique to the call (parallel runs, re-runs over evidence), names differing by more than case, no helper named after a standard-library module, path arguments resolved before `cd`
+- time and processes — no `timeout`, every `curl` bounded, a stop by PID, a background task judged by its artifact, a wait as a bounded foreground poll (its end as leaving the pending set, an exact second, an absolute moment, the harness's limit), the lid and the power source, a monitor buffered by its last stage
+- helpers — an output file unique to the call (parallel runs, re-runs over evidence), names differing by more than case, no helper named after a standard-library module, path arguments resolved before `cd`, no `sys.exit` below a helper that must restore a setting
 - zsh — no word-splitting, words starting with `=`, unmatched globs, tied and read-only parameters, a colon after a variable, one stream redirected twice
 - secrets and files — a secrets file or a foreign dump read by structure or a whitelist, a request log masked in the parsed object, a non-ASCII source written with a coding line, files written by Write/Edit at absolute paths and commands in a shape the permission check parses (no `cd` chain, no `$(…)`/backticks), no secret on argv, a `\uXXXX` in a tool's JSON
 
@@ -16,7 +16,9 @@ project's tooling stays in its profile.
 
 - **Open markdown with the Read tool, never `cat` through the shell.** The profile's subfiles and knowledge files are large, a large output
   spills into a persisted-output file, and the file has to be read again anyway.
-- **macOS has no `timeout`** — bound time in the script.
+- **macOS has no `timeout`** — bound time in the script; every `curl` carries `--connect-timeout` and `--max-time`, the first probe of an
+  environment above all: a host behind a dead tunnel does not refuse, it stays silent. Precedent: an unbounded version check held a
+  recon command to the tool's limit while the tunnel read «connected» and carried nothing.
 - **A separator line is quoted: `echo '====='`.** zsh expands a word that starts with `=` into a command's path, so an unquoted
   `echo =====` aborts the line with `not found` — and the output it was meant to frame with it. Precedent: three executors who had read
   this file lost a call each to it while the rule sat in the middle of the zsh entry below.
@@ -69,6 +71,9 @@ project's tooling stays in its profile.
   Python's path, so every `import` of that name beside it, a library's own included, loads the helper and fails far from the cause. A
   helper with side effects (a request sent, a file written) keeps them under `if __name__ == '__main__':`, or importing it for one
   function fires them again.
+- **A Python helper that switches a shared setting never calls `sys.exit` below the code that restores it.** `SystemExit` is not an
+  `Exception`: it passes `except Exception`, skips the retries and the rollback placed there, and the setting stays switched on. The lower functions
+  raise `RuntimeError`, the exit is the top level's; the rollback is then run once against a stub whose reads fail after the switch.
 - **A helper that changes directory resolves its path arguments BEFORE the `cd`** — a relative body file read after it is a missing
   file, the request goes out with an empty body and the server answers `400 bad request`, in the shape of a product answer.
   Precedent: a helper handed to an executor did `cd` to the project root first, and twelve reads in a row came back `400`.

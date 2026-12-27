@@ -13,6 +13,31 @@ section gathers everything since the previous one.
 
 ### Added
 
+- **the project profile, contract version 8**: three sections every profile has — «Permissions» (eight classes of action, `do` / `ask` / `never`
+  with a limit and the environments it holds on; missing → `ask`), «Out of scope for good», «Settled — do not ask». `/qa-setup` asks about them in one table.
+- one permission message after the plan is reviewed carries every permission it needs, numbered and priced; a `do` action is only stated at preflight.
+- the delivery gate: every «Not covered» row of the report says who it waits for (`user`, `external`); a row the session can close itself (`self`)
+  is run first, and `check_session.py` fails the report until it is.
+- the executors no longer change a shared setting or write to the TMS on their own judgment: the brief's «Permissions» line decides.
+- planning: the merge request's description is read at step 1; «role A grants access» is proven by an account with role A alone; a rule about a field is
+  a matrix over the operations that write it; two linked fields are made different before an edit of one is measured.
+- api-techniques: a filter is believed after a value that matches nothing returns nothing; a screen drawn during a `429` proves nothing.
+- executor: an unchanged `updated_at` no longer counts as proof that an entity was not touched.
+- manual-brief: «no such log line / letter» counts only beside a neighbour found by the same query.
+- browser-techniques: a hidden tab and a tab's time zone are handled through CDP emulation where the tool has it.
+- report: a side finding of the two top priorities is raised to the verdict line. The automator's test fails, not skips, without data.
+- shell pitfalls: a helper that switches a shared setting raises instead of exiting below its restore, and the rollback is rehearsed
+  on a stub.
+- shell pitfalls: every `curl` is bounded by `--connect-timeout` and `--max-time`; a dead tunnel stays silent instead of refusing.
+- planning, a scenario sensitive to cost: a granted budget is not the supplier's remaining quota — read it at preflight, or run the paid
+  scenarios by importance; the brief template has a slot for it, and manual-brief's «cheap repeats first» yields to it.
+- planning, a server guard hidden behind the client: under a substituted read a form that saves the whole record is not edited or saved —
+  the substituted value would be stored.
+- planning and report: a requirement that forbids an outcome is measured on every path to it, other roles' controls included; until then
+  its verdict is `partial`.
+- planning, recon of a frontend feature: one required «everywhere» a component opens is planned per branch of the component, not only
+  per entry point.
+- the brief template's pause protocol: the path that decides the verdict is asked alone, its substitute only after it failed.
 - planning, the gate before an irreversible step: a precondition the product shows from its own copy of another system's data is read at
   the system that enforces it.
 - browser-techniques, the network section: a lost connection is made by switching the tab's network off, not by a mock, and the recovery
@@ -88,8 +113,9 @@ section gathers everything since the previous one.
   the screen's read held back.
 - manual-brief, «WHICH object takes the mutation»: «can serve» also reads the bundle's condition for offering the sanctioned
   action against the named object's state; a mismatch puts a spare object into the same question.
-- playwriter: its tabs stay visible when another is brought to front — a hidden tab is substituted for the return half, the
-  throttling half goes to «not covered».
+- playwriter: whether a tab stays visible between calls differs from round to round and is read at the start, not assumed; where it
+  stays visible, the return half is substituted, the throttling half goes to «not covered»; one long call can watch tabs of several
+  sites at once, so parallel waits cost one wait.
 - browser-techniques: a timed action that the app's tabs share through storage is forced in the observed tab by substituting the read.
 - manual-brief, «Set the retest of a finding on substituted responses»: a substitution meant to outlast the client's retries ends by a clock or
   a switch, not after a number of reads taken from the bundle; a substituted body the brief writes (and its template slot) gives the values
@@ -232,7 +258,7 @@ section gathers everything since the previous one.
   in a component behind it; the component is dated by its first real execution.
 - planning, overlapping operations: the server's clock may also be read off a time-bearing id in each response (UUIDv7, ULID), and
   it, not a client mark, orders a series of calls against a stored state change.
-- browser-techniques, «The hidden tab»: whether the tab runs hidden is a fact of the tool, stated in its adapter (Claude in Chrome: usually; Playwriter: no).
+- browser-techniques, «The hidden tab»: whether the tab runs hidden is a fact of the tool, stated in its adapter (Claude in Chrome: usually; Playwriter: read per round).
 - **Budgets +10%, the files being full** (`check_engine_edits.py`): planning.md 286 165, manual-brief.md 204 975, report.md 114 950,
   browser-techniques.md 47 915, session-folder.md and browser/playwriter.md 21 960, automation.md 19 965, executor.md 18 150,
   shell-pitfalls.md 16 500, qa-manual.md 27 500.

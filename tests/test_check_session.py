@@ -761,6 +761,44 @@ class PassportDriverTest(unittest.TestCase):
         self.assertEqual(check_session.check_passport(self.path), [])
 
 
+class UncoveredTest(unittest.TestCase):
+    HEAD = "## Не покрыто (с причинами)\n\n| # | Что | Почему | Кто | Чем закрыть |\n|---|---|---|---|---|\n"
+
+    def scan(self, text):
+        return [m for _, m in check_session.scan_uncovered(text.splitlines())]
+
+    def test_marked_rows_pass(self):
+        self.assertEqual(self.scan(self.HEAD + "| 1 | a | b | `user` | c |\n| 2 | a | b | `external` | c |\n"), [])
+
+    def test_a_row_the_session_can_close_fails(self):
+        self.assertIn("run it before", self.scan(self.HEAD + "| 1 | a | b | `self` | c |\n")[0])
+
+    def test_an_unmarked_row_fails_in_a_table_and_a_list(self):
+        self.assertEqual(len(self.scan(self.HEAD + "| 1 | a | b | c | d |\n")), 1)
+        self.assertEqual(len(self.scan("## Not covered and why\n\n- the export\n1. the import\n")), 2)
+
+    def test_prose_and_other_sections_are_left_alone(self):
+        self.assertEqual(self.scan("## Not covered\n\nNothing.\n\n## Automation\n\n- Test: x\n"), [])
+        self.assertEqual(self.scan("### Не покрыто в раунде 3\n\n- x\n"), [])
+
+    def test_a_numbered_heading_is_known_and_self_is_refused_under_any(self):
+        table = "\n\n| # | What | Who |\n|---|---|---|\n| 1 | a | `self` |\n"
+        for heading in ("## 5. Not covered", "## Nicht abgedeckt", "## Непокрытое"):
+            self.assertEqual(len(self.scan(heading + table)), 1, heading)
+
+    def test_the_mark_is_a_cell_of_its_own(self):
+        self.assertEqual(len(self.scan(self.HEAD + "| 1 | role `user` refused | b | | c |\n")), 1)
+        self.assertEqual(self.scan(self.HEAD + "| 1 | field `self` in the answer | b | `external` — support | c |\n"), [])
+        self.assertEqual(self.scan(self.HEAD + "| — | — | — | — | — |\n"), [])
+
+    def test_only_the_report_is_checked(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            for name, count in (("99-report.md", 1), ("1-plan.md", 0)):
+                path = Path(tmp) / name
+                path.write_text("## Not covered\n\n- the export\n", encoding="utf-8")
+                self.assertEqual(len(check_session.check_file(path, 850, 0)), count, name)
+
+
 class EngineFilesTest(unittest.TestCase):
     """The engine's own corpus is the largest body of correct prose available, and it is full of the
     shapes this checker hunts: masked credentials, wide tables, long cells. A false positive here is

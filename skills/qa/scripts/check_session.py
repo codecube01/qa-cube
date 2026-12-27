@@ -492,6 +492,51 @@ def scan_filed(lines: list[str], path: Path) -> list[tuple[int, str]]:
                 f"reproduces / fixed / not looked at, and why")]
 
 
+# --- what the round did not cover ------------------------------------------------------------------
+#
+# Over a hundred-odd field sessions a third of the user's «finish what is uncovered» requests named rows the
+# session could have closed without them. So every row says who is needed, in an English code word whatever
+# the report's language, and a report with a `self` row is not ready to be delivered.
+
+UNCOVERED = re.compile(r"^##\s+(?:\d+[.)]\s*)?(?:not covered|(?:что\s+)?не\s*покрыт\w*)\b", re.I)
+ITEM = re.compile(r"^(?:[-*]|\d+[.)])\s")
+WHO_WORD = re.compile(r"`(self|user|external)`")
+
+
+def scan_uncovered(lines: list[str]) -> list[tuple[int, str]]:
+    """Every row of the report's «Not covered» section names who it waits for, and none waits for the session.
+    A `self` cell is refused under any heading: the heading may be written in a language this pattern does not know."""
+    out: list[tuple[int, str]] = []
+    inside = fenced = False
+    for n, raw in enumerate(lines, 1):
+        line = raw.strip()
+        if line.startswith("```"):
+            fenced = not fenced
+        if fenced:
+            continue
+        if re.match(r"^##?\s", line):
+            inside = bool(UNCOVERED.match(line))
+            continue
+        if line.startswith("|"):
+            if SEPARATOR.match(line) or (n < len(lines) and SEPARATOR.match(lines[n].strip())):
+                continue  # the separator and the table's header
+            cells = [c.strip("` *") for c in split_cells(line)]
+            # inside the section a mark opens its cell («`user` — a yes to one paid call»); elsewhere it is the whole cell
+            opening = [m for c in split_cells(line) if (m := WHO_WORD.match(c.strip("* ")))]
+            marks = {m.group(1) for m in opening if inside or m.end() == len(m.string)}
+            empty = sum(bool(re.search(r"\w", c)) for c in cells) < 2
+        elif ITEM.match(line):
+            marks, empty = set(WHO_WORD.findall(line)), False
+        else:
+            continue
+        if "self" in marks and (inside or line.startswith("|")):
+            out.append((n, "a `self` row in «Not covered» — the session can close it, so run it before delivering"))
+        elif inside and not marks and not empty:
+            out.append((n, "a «Not covered» row without `user` or `external` — say who it waits for (a row nobody but the "
+                           "session is needed for is run, not listed; nothing uncovered is plain prose, no row)"))
+    return out
+
+
 # --- questions raised mid-file -------------------------------------------------------------------
 
 
@@ -525,6 +570,7 @@ def scan_questions(lines: list[str]) -> list[tuple[int, str]]:
 # (`skills/qa-day/scripts/qa_day.py`, `parse_passport`) — a change to its format edits both.
 
 PASSPORT = "0-session.md"
+REPORT = "99-report.md"
 SESSION_FOLDER = re.compile(r"^\d{4}-\d{2}-\d{2}_")
 PASSPORT_SCHEMA = "1"
 FRONT_KEYS = ("qa-session", "scope", "related")
@@ -704,6 +750,8 @@ def check_file(path: Path, max_cell: int, min_sections: int) -> list[str]:
     problems = (scan_secrets(lines) + scan_tables(lines, max_cell) + scan_structure(lines, sections_needed)
                 + scan_screenshots(lines, session_folder(path)) + scan_scenarios(lines, path)
                 + scan_filed(lines, path))
+    if path.name == REPORT:
+        problems += scan_uncovered(lines)
     if path.name == PASSPORT and SESSION_FOLDER.match(path.parent.name):  # not the engine's own template
         problems += scan_passport(lines)
     return [f"{path}:{n}: {message}" for n, message in sorted(problems)]
