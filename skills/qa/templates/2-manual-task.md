@@ -182,7 +182,7 @@ The wording that keeps a row a question:
 - <a session that may die in minutes: split this list into «Before the session-bound steps» (only what those steps cannot be run safely
   without) and «After them» — `manual-brief.md`, «The order of the scenarios is the order of what DIES WITH THE ACCESS»>
 
-## Pause protocol (a step needs the user's own hands, or the round logs in through the browser — delete the section otherwise)
+## Pause protocol (a step needs the user's own hands, or the round logs in through the browser — delete the section otherwise; a step the product times out sooner than a relay takes is the manager's own, `SKILL.md`, «Roles»)
 
 The executor prepares everything up to the step (forms — each value the product itself serves elsewhere (an id, an address, a
 rate) compared with that, never with the script's constant it was typed from, and the form's own error messages read; interceptors, **a recorder of the state the pause is about, armed BEFORE the

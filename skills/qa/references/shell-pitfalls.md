@@ -7,10 +7,10 @@ project's tooling stays in its profile.
 ## Contents
 
 - reading and output — markdown by the Read tool, a quoted separator line, a wide search by `python3` + `re`
-- time and processes — no `timeout`, every `curl` bounded, a stop by PID, a background task judged by its artifact, a wait as a bounded foreground poll (its end as leaving the pending set, an exact second, an absolute moment, the harness's limit), the lid and the power source, a monitor buffered by its last stage
+- time and processes — no `timeout`, every `curl` bounded, a stop by PID, a background task judged by its artifact, a wait as a bounded foreground poll (its end as leaving the pending set, an unknown value into a read series, an exact second, an absolute moment, the harness's limit), the lid and the power source, a monitor buffered by its last stage
 - helpers — an output file unique to the call (parallel runs, re-runs over evidence), names differing by more than case, no helper named after a standard-library module, path arguments resolved before `cd`, no `sys.exit` below a helper that must restore a setting
 - zsh — no word-splitting, words starting with `=`, unmatched globs, tied and read-only parameters, a colon after a variable, one stream redirected twice
-- secrets and files — a secrets file or a foreign dump read by structure or a whitelist, a request log masked in the parsed object, a non-ASCII source written with a coding line, files written by Write/Edit at absolute paths and commands in a shape the permission check parses (no `cd` chain, no `$(…)`/backticks), no secret on argv, a `\uXXXX` in a tool's JSON
+- secrets and files — a secrets file or a foreign dump read by structure or a whitelist, an agent's prompt naming them, a request log masked in the parsed object, a non-ASCII source written with a coding line, files written by Write/Edit at absolute paths and commands in a shape the permission check parses (no `cd` chain, no `$(…)`/backticks), no secret on argv, a `\uXXXX` in a tool's JSON
 
 ## The pitfalls
 
@@ -44,10 +44,10 @@ project's tooling stays in its profile.
   (a Python one run as `python3 -u`, below — buffered, the file stays empty until it exits). A wait until an absolute moment compares
   timezone-aware datetimes (`datetime.now(timezone.utc)` against the parsed moment): a naive `now()` is local time, and the wait ends
   hours off or dies on `can't compare offset-naive and offset-aware datetimes`.
-  *And the condition is «the value left its PENDING set», never «the value reached one of the outcomes I expect»*: a list of expected
-  outcomes misses the one the product actually has, and the poll spins to its limit on an answer it already holds — inside a window that
-  holds a shared setting open. Precedent: a transfer window waited for accepted/rejected/retrying, the product answered «not sent», and
-  the integration stayed switched on for ninety extra seconds.
+  *And the condition is «the value left its PENDING set», never «it reached an outcome I expect»* — that list misses the product's
+  own outcome. Precedent: a poll for three expected outcomes held a shared integration on ninety extra seconds.
+  *And a value in NEITHER set* (an undocumented intermediate status) opens a bounded read series, not a verdict. Precedent: a
+  poll stopped on one; only the read series caught the outcome.
   *And the tool call's limit is the harness's, not the call's `timeout`*: past it — in Claude Code about three minutes — a foreground
   call is moved to the background whatever its `timeout` says, and its output is lost. So a command expected to run longer — a test
   run, a seed — starts in the background, is judged by its artifact, and each wait on it is a foreground poll well under the limit
@@ -105,6 +105,8 @@ project's tooling stays in its profile.
   at every level, or the fields you named. Precedent: three blacklists, three leaks — a key-name mask let a keys file's two-letter field
   through whole and a two-word mask a suffixed sign-in credential, and an «everything that does not look secret» listing printed nine
   secrets its value-shape test misjudged.
+  *And a helper agent (recon, audit) reads neither this file nor the profile*: its prompt names the secrets files it may not print
+  and a presence lookup. Precedent: a recon agent printed a key.
   *And a helper's own request log is masked in the PARSED object, never by a pattern over the raw response text*: a JSON serialiser may
   escape `&` as `\u0026`, a pattern that stops at a backslash cuts the signed link there, and the signature stays in the log after a
   mask that looks applied. Search the first log for the link's signature parameters by name before the second call. Precedent: a log full of

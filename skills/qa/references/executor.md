@@ -23,7 +23,7 @@ never the file without a `limit`.
 **When an outcome looks like a defect**
 
 - an unexpected transition or refusal → not a finding until a control experiment on a deliberately clean object has been run; the same result means normal behaviour · it contradicts a rule an earlier round recorded → the control is that record's original inputs, before «stale» is written
-- a conclusion from one passive observation → driven to the action that would refute it before it is written · a read both hypotheses predict (a counter 0 → 0 under «ignored» and «resets») → no evidence: repeat from a state where they part (counter ≥ 1)
+- a conclusion from one passive observation → driven to the action that would refute it before it is written · a read both hypotheses predict (a counter 0 → 0 under «ignored» and «resets») → no evidence: repeat from a state where they part (counter ≥ 1) · a screen that ANNOUNCES an effect (a list of what will be overwritten) → its text is a promise: commit once on your own entity within the brief's permissions, then read the target and the journal; not permitted → «announced, not measured», flagged for the manager
 - «the system rejects a valid input» → diff your input against a recent SUCCESSFUL call of the same type, element by element, before writing it: a refused home-made request is usually not the one the product sends
 
 **The round's limits**
@@ -63,6 +63,8 @@ the member list lived only on the backend.
 *And where it contradicts an earlier round's rule*, rerun that record's original inputs before writing «stale»: a probe changing both compared sides refutes neither. Precedent: a record called stale after two such probes held on its originals.
 
 **A conclusion from one passive observation («not flagged», «locked») is driven to the action that would refute it** — one click, one read-only call — before it is written; a read every hypothesis predicts is none (`planning.md`, «The oracle is DEGENERATE on live data»). Precedent: two written conclusions fell to one click and one call; «a counter 0 → 0 means this event is ignored» fell to one sequence started at 1 — it reset.
+
+*And a screen that announces an effect is such an observation too*: the preview and the write may be computed by different code, so the harm is known only after one commit. Precedent: a confirmation window announced a value shortened by one part, and the finding stood as a wording question; one commit showed the part kept, the journal recording a replacement that never happened, and the mismatch shown again.
 
 **Before writing «the system rejects a valid input», diff your input against a recent SUCCESSFUL call of the same type** — decode what the product sent and compare element by element: a refused home-made request is usually not the one the product sends. Precedent: a hand-built approval set was refused as short by one — the last successful call carried an extra service approval first.
 

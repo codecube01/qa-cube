@@ -109,10 +109,8 @@ folder's `screenshots/` with the candidate's name (`qa-manual.md`, «Recording»
 your own eyes.
 On high DPR with a wide viewport, `clip` at `scale: 'device'` comes back blank: shoot at `scale: 'css'`, then crop.
 
-*And an element taller than the viewport* — a side drawer, a long dialog — is cut at the window's edge by `locator.screenshot()`: the
-block the candidate is about may simply be missing from the file. Scroll the block itself into view (`scrollIntoViewIfNeeded`) and shoot
-a `clip` from that block's own `boundingBox()`. Precedent: a drawer's shot lost the very table under retest; a clip
-from the table's box took it whole.
+*And an element taller than the viewport* (a drawer, a long dialog) is cut at the window's edge by `locator.screenshot()`: scroll the
+block into view and shoot a `clip` from its own `boundingBox()`. Precedent: a drawer's shot lost the very table under retest.
 
 ## Network
 
@@ -145,12 +143,21 @@ handler object; a predicate pattern and a handler match by reference — a fresh
 - **`route.fetch()` from a route handler crashed the relay in extension mode** and dropped every session on the machine (1/1). Substitute with `route.fulfill` from a body you already hold, or with an in-page
   `fetch` wrapper. `route.continue()` for an hour did not.
 
+## A step in the user's hands
+
+`handoff({page, message, target})` — a card in the tab and a link for the chat (a password, a one-time code, a QR); a code fetched at
+the press. Its watcher loops until the step's response is in a `state` logger (what it waits for: `../manual-brief.md`, «if a scenario
+requires actions from the user mid-run», its rider on a step that resumes on a user action).
+
 ## Known failures
 
 - **No output filter**: a query string, a cookie-shaped string and 6000 characters print whole — and so, unasked, does the full URL
   of a tab a click opens (the «New page opened» warning). The rule «Responses carry access» in `../browser-techniques.md` is the only
   guard; a link carrying a secret (a signed URL) is read off its `href`, never clicked open — that rule's check «inside the
   tab the link opens» is a question in the result here.
+
+  *And `snapshot()` prints a secret the screen shows* (a 2FA key): read controls only there (`search: /button|textbox/`); a
+  key to keep — «A secret captured only in the page». Precedent: a search for «alert» printed it.
 
   *And the output IS cut, at about 10 000 characters (0.9.0)*, silently: a population dump is written to a file from the page script
   and only its summary printed, or the tail is lost and the read repeated.

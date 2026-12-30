@@ -13,6 +13,21 @@ section gathers everything since the previous one.
 
 ### Added
 
+- planning, report: a finding whose mechanism spans the client and the server is re-read, after a build swap, in the half the swap moved before
+  it is called «still there» — in the report and in an issue file alike; the unchanged half confirms nothing.
+- SKILL: a third manager exception — a step that needs the user's hands in real time is run by the manager with them, written into
+  `<N>-manual-notes.md` and cited like a result; the brief's pause protocol and planning send such a step there.
+- planning: a human action the product times (a signature the page waits on, an expiring code) is asked as «act at once, describe afterwards».
+- manual-brief: a manager writing to the environment in parallel with an executor signs with a key the executor does not send from, or the key is named as shared with a nonce check before each send.
+- api-techniques: a two-leg burst from the shell is held on one HTTP/2 connection (`curl --http2 --parallel`, no `--parallel-immediate`), `num_connects` checked per burst.
+- playwriter: a step in the user's hands — `handoff`; its wait, keyed to the step's response rather than «Done», is manual-brief's watcher rule. A snapshot of a screen that shows a secret reads only its controls.
+- executor: what a confirmation screen announces is committed once on an own entity before it is written as a finding.
+- manual-brief: substeps that edit one carrier each write the full set of compared fields, with the baseline restored between scenarios.
+- manual-brief: the gate of an irreversible step that uses up a carrier also reads whether the measurement it feeds is still possible; an interrupted series of presses can be finished.
+- report: a closure measured on a sibling screen that shows the same element says «not reproduced there»; the finding stays open for the entry it names.
+- shell-pitfalls: a helper subagent with a shell (recon, audit, lookup) gets the secrets files it may not print, and the sanctioned lookup, in its prompt.
+- shell-pitfalls: a poll that meets a status in neither known set ends into a bounded read series, not a verdict.
+- planning: a selection or ordering rule whose every measurement is won by a candidate an open analyst question contests gets one measurement without that candidate.
 - **the project profile, contract version 8**: three sections every profile has — «Permissions» (eight classes of action, `do` / `ask` / `never`
   with a limit and the environments it holds on; missing → `ask`), «Out of scope for good», «Settled — do not ask». `/qa-setup` asks about them in one table.
 - one permission message after the plan is reviewed carries every permission it needs, numbered and priced; a `do` action is only stated at preflight.

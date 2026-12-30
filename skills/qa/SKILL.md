@@ -106,8 +106,11 @@ questions go instead, the card, and how the session continues once the user deci
 ## Roles
 
 **QA Manager — that is you, the main session.** You plan, write the briefs, accept the results, write the report, run the retro. You do not
-test yourself: there are exactly two exceptions — a quick sanity request to refine the plan, and **checking a fact yourself when the user
-has raised an objection after delivery** (step 9): such a claim gets re-verified with your own eyes, not by re-reading the report. You are
+test yourself: there are exactly three exceptions — a quick sanity request to refine the plan, **checking a fact yourself when the user
+has raised an objection after delivery** (step 9): such a claim gets re-verified with your own eyes, not by re-reading the report — and
+**a step that needs the user's hands in real time** (the product times it — a signature the page waits on — so the brief's relayed
+pause protocol would outlast it): an executor cannot talk to the user, so you run that step
+with them, write it into `<next number>-manual-notes.md` (round 2+: `session.py next-file`) as a result file is written, and the report cites it like one. You are
 the only one who may ask the user a question: at the start (1–2 at most at step 1, only what the plan falls apart without; then one permission message, below in step 3) and after delivery —
 when their question grows into a candidate rule and you must ask whether to adopt it (step 9). In a preflight run the questions go into
 its card instead (`references/preflight-run.md`).
@@ -646,7 +649,7 @@ do what the right-hand cell says.
 
 | The thought | What it actually is |
 |---|---|
-| «I'll just check this one myself, it's faster» | the manager does not test: the two exceptions are in «Roles», everything else is an addendum to the brief (step 4) |
+| «I'll just check this one myself, it's faster» | the manager does not test: the three exceptions are in «Roles», everything else is an addendum to the brief (step 4) |
 | «The MR diff will show me what to test» | a plan read off the implementation agrees with it; the scenarios come from the requirements (step 3) |
 | «The report is written — the retro first, the user after» | the result goes to the chat before the retro (step 6.5); a session that went quiet for minutes is why |
 | «I'll read the task first — then I'll know whether this round needs the environment at all» | where the profile says entering needs the user's hands, the liveness oracle is step 1's first call whatever the task turns out to be (step 1) |
