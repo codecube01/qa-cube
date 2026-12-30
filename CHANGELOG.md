@@ -241,6 +241,8 @@ section gathers everything since the previous one.
 
 ### Changed
 
+- shell-pitfalls, playwriter, api-techniques: retold precedents and repeated explanations cut, every rule kept, so each catalogue has room
+  under its size budget again.
 - playwriter, files, and browser-techniques, «Downloads»: a download may stay a hidden temporary file that never gets its name — list the
   folder with hidden files before blaming the browser's block, judge content and requested name at the source; the name on disk is a human step.
 - `browser-techniques.md`, the fail-closed wrapper: the stub's own toast stays on screen, so the tab is reloaded before the next

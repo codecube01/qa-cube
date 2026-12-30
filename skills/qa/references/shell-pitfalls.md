@@ -19,16 +19,13 @@ project's tooling stays in its profile.
 - **macOS has no `timeout`** — bound time in the script; every `curl` carries `--connect-timeout` and `--max-time`, the first probe of an
   environment above all: a host behind a dead tunnel does not refuse, it stays silent. Precedent: an unbounded version check held a
   recon command to the tool's limit while the tunnel read «connected» and carried nothing.
-- **A separator line is quoted: `echo '====='`.** zsh expands a word that starts with `=` into a command's path, so an unquoted
-  `echo =====` aborts the line with `not found` — and the output it was meant to frame with it. Precedent: three executors who had read
-  this file lost a call each to it while the rule sat in the middle of the zsh entry below.
+- **A separator line is quoted: `echo '====='`.** zsh expands a word that starts with `=` into a command's path: an unquoted `echo =====`
+  aborts the line with `not found`, and the output it framed with it. Precedent: three executors who had read this file lost a call each.
 - **A process is stopped by its own PID, never by a pattern — and a hung foreground call is not killed at all.** The shell runs on the
-  user's own machine, next to their browser, their editors and the session's own servers, so `pkill -f <word>` or `killall` matches
-  far more than the command it was aimed at: every process whose command line carries the word anywhere — an application path, a
-  config directory. Stop what you started by the PID you recorded when you started it, or by the harness's own task stop; a
-  foreground call that hangs is left to time out and re-run another way (in the background, judged by its file). Precedent: an
-  executor cleared a hung call with a pattern kill on a three-letter word and terminated the user's browser — the round's own
-  instrument — and its tool servers with it.
+  user's own machine, so `pkill -f <word>` or `killall` hits every process whose command line carries the word anywhere: a browser, an
+  editor, the session's own servers. Stop what you started by the PID recorded at its start, or by the harness's own task stop; a
+  foreground call that hangs is left to time out and re-run another way (in the background, judged by its file). Precedent: a pattern
+  kill on a three-letter word terminated the user's browser — the round's own instrument — and its tool servers.
 - **A background shell task reports «completed» even when its command never started** — judge it by its artifact (the file exists, is
   non-empty, grows), never by its status. `nohup … &` inside a background task dies with its wrapper: make the script itself the background
   command.
@@ -56,13 +53,13 @@ project's tooling stays in its profile.
 - **A run longer than a few minutes on the user's laptop starts with a read of the lid and the power source** — `ioreg -r -k
   AppleClamshellState -d 4` and `pmset -g batt`. A closed lid on battery puts the machine to sleep every quarter of an hour, and
   `caffeinate` does not hold it; the sleep shows up as a network fault — a handshake dropped mid-request, one call «hanging» for many
-  minutes, a poll overrunning its own limit, the clock jumping between two calls — so the first two failures get blamed on the VPN or the
-  environment. `pmset -g log` (`Entering Sleep state`) settles it in one read. Closed and on battery → the run is not started: say so and
+  minutes, a poll overrunning its own limit, the clock jumping between two calls — and gets blamed on the VPN or the environment.
+  `pmset -g log` (`Entering Sleep state`) settles it in one read. Closed and on battery → the run is not started: say so and
   wait for the lid or the charger. *And a run that dies from outside — the sleep, the tool's background limit — skips the test's own
   teardown*: every mutation its fixture made stays on the shared environment and is restored by hand at once, as for a killed executor
-  (`manual-brief.md`, «The executor stopped»), and named in the result. Precedent: three runs of one test broke in a row and the first
-  two were written off as a proxy fault; the third left two accounts flagged as the default handler, ready to intercept other runs'
-  operations, until they were restored by hand.
+  (`manual-brief.md`, «The executor stopped»), and named in the result. Precedent: three runs
+  broke in a row, the first two written off as a proxy fault; the third left two accounts flagged as the default handler, ready to
+  intercept other runs' operations.
 - **A helper's output file has a name unique to the call** — `mktemp`, or the pid plus a counter or a timestamp. With a fixed `_out.txt` a
   parallel call's body reads as this one's product answer, and a quick re-check over an empty window replaces the evidence file with `[]`.
 - **Two files never differ by case alone** — the macOS disk folds case, so `cat part x5a.js > x5A.js` appends a file to itself and fills the
@@ -98,13 +95,11 @@ project's tooling stays in its profile.
   wide quantifiers (`.{0,400}`) over a minified bundle, and on a narrower one (`.{0,200}`) over ordinary markdown in a non-Latin script —
   multibyte characters widen the automaton the same way a one-line file does; `re.finditer` over the same file answers at once.
 - **The shape of a secrets file — and of any dump whose keys you did not write: a process history, a workflow's input, a relay's
-  response — is read with its VALUES replaced, or through a whitelist of named fields (a label, an address); never through a mask of
-  what looks secret.** A mask keyed on field names (`key`, `priv`, `token`) prints every secret stored under a name it did not foresee —
-  a short alias, a suffixed field, a nested map keyed by account — and a mask on the value's shape prints every value its test gets
-  wrong, straight into the transcript, with nothing to warn that it did. Print the structure instead: keys and value types (or lengths)
-  at every level, or the fields you named. Precedent: three blacklists, three leaks — a key-name mask let a keys file's two-letter field
-  through whole and a two-word mask a suffixed sign-in credential, and an «everything that does not look secret» listing printed nine
-  secrets its value-shape test misjudged.
+  response — is read with its VALUES replaced (keys and value types or lengths, at every level), or through a whitelist of named fields
+  (a label, an address); never through a mask of what looks secret.** A mask on field names (`key`, `priv`, `token`) prints every secret
+  stored under a name it did not foresee — a short alias, a suffixed field, a map keyed by account — and a mask on the value's shape
+  prints every value its test gets wrong, with nothing to warn that it did. Precedent: three blacklists, three leaks, one of them nine
+  secrets long.
   *And a helper agent (recon, audit) reads neither this file nor the profile*: its prompt names the secrets files it may not print
   and a presence lookup. Precedent: a recon agent printed a key.
   *And a helper's own request log is masked in the PARSED object, never by a pattern over the raw response text*: a JSON serialiser may
@@ -112,21 +107,18 @@ project's tooling stays in its profile.
   mask that looks applied. Search the first log for the link's signature parameters by name before the second call. Precedent: a log full of
   «masked» storage links kept every signature.
 - **A script whose source carries non-ASCII text (Cyrillic strings, quoted UI captions) goes into a file via Write, not into a heredoc,
-  and its first line is `# -*- coding: utf-8 -*-`.** The system Python rejects such a source with a "Non-UTF-8 code" SyntaxError and
-  runs nothing — silently enough to be mistaken for an empty result — and the file being valid UTF-8 does not save it: a line past ~8 KB of
-  non-ASCII text fails the same way from a file written by Write (Python 3.9: 3 000 Cyrillic characters pass, 9 000 fail) until the coding line is added.
-  The same goes for a request BODY with nested quotes or non-ASCII text: it is written to a file and passed by path, never through argv —
-  keep argv for one-line reads.
+  and its first line is `# -*- coding: utf-8 -*-`.** The system Python can reject such a source with a "Non-UTF-8 code" SyntaxError and
+  run nothing, which reads as an empty result; valid UTF-8 does not save it — without the coding line a line past ~8 KB of non-ASCII
+  text fails too (Python 3.9: 3 000 Cyrillic characters pass, 9 000 fail). A request BODY with nested quotes or non-ASCII text is
+  likewise written to a file and passed by path, never through argv.
 - **A file the round produces — a request body, a helper, a line of the result — is written by the Write/Edit tool at an ABSOLUTE
   path, never by a shell redirect; and a shell command carries no `cd` chained before it, no `$(…)` or backtick substitution, no
   multi-line argument with nested quotes and no zsh expansion flags (`${(U)x}`, `${=r}`, `set -A`) — a tool's code goes in a file passed by path.**
-  The harness's permission check reads each command statically: an overwrite (`> file`) whose target it cannot resolve — a relative
-  name after `cd` into a directory held in a variable — or a shape it cannot parse (a `$(…)`, a multi-line quoted argument, a zsh
-  expansion flag) reads as a possibly destructive command, and
-  the round stops on a manual approval the user may not be watching. The fix is the shape, not an allow-list, since the check is on the
-  form of the command rather than its name: literal absolute paths, one helper call or a loop over literal names per command, labels
-  passed verbatim or computed inside the script. Precedent: an executor built eight request bodies per call with `cd $DIR; echo … > x.json`
-  and looped over them with `${(U)x}` — five approval prompts in one round, one of which stalled it for 45 minutes.
+  The harness's permission check reads each command statically: an overwrite whose target it cannot resolve (a relative name after `cd`
+  into a variable's directory) or a shape it cannot parse reads as possibly destructive, and the round stops on a manual approval the
+  user may not be watching. The fix is the shape, not an allow-list: literal absolute paths, one helper call or a loop over literal names
+  per command, labels passed verbatim or computed inside the script. Precedent: an executor built request bodies with `cd $DIR; echo … >
+  x.json` in a `${(U)x}` loop — five approval prompts in one round, one of which stalled it for 45 minutes.
 - **A SECRET never rides argv at all — a header no more than a body.** `curl -H "Key: $KEY"` puts the key in the process list for every
   process on the machine to read, so headers carrying a credential go from a file (`-H @<file>`, mode 600), as the body does
   (`qa-manual.md` holds the same rule for the executor's own calls: credential bodies by file, auth headers built inside the
@@ -135,4 +127,4 @@ project's tooling stays in its profile.
   that lists `"\u00a0"` as a probe value then carries a real non-breaking space, indistinguishable from a plain one when copied. To
   write the escape as text, double the backslash; before handing over a file that names invisible characters, scan it for them
   (`python3 -c` over the file, counting `\u00a0`, `\u3000`, `\u200b`). Precedent: a brief's whitespace probes went out as real
-  characters, and only a reviewer reading the file noticed; the retro that wrote this line hit it again on the line itself.
+  characters, and only a reviewer reading the file noticed.
