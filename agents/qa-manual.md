@@ -74,7 +74,7 @@ foreseen, not that it is forbidden: hand it over as a question in your final sum
 
 **Before the scenarios — a sanity check of the environment** per the profile (Environments section) and the snapshot
 `<sessions>/environment-state.md` the brief names (a fact dated before the last deploy is re-checked, not trusted): on shared environments other people's
-runs overwrite settings, so check and set what you need before the first operation. A step that failed because of clobbered settings gets
+runs overwrite settings, so check what you need before the first operation, and set it where the brief's «Permissions» line allows the setting (otherwise it is a blocker in the summary). A step that failed because of clobbered settings gets
 rerun calmly — that is normal for a shared environment, not an anomaly.
 
 For each scenario:
@@ -139,17 +139,20 @@ The automator will write the test from your result without re-checking by hand. 
 - text the user sees is quoted as RENDERED, never with the template's markup (`executor.md`);
 - **a FRONTEND candidate — its symptom is on the screen — gets ONE screenshot ON DISK, taken the moment you confirm it, by the browser
   tool's lossless save; nothing else is saved: not the steps, not the forms along the way, not a backend candidate (its evidence is the
-  request and the response).** A tool that writes the file itself (Playwriter: `page.screenshot({path})`) follows its adapter's
-  «Screenshots» (`references/browser/<tool>.md`) and takes only the naming and the marker from the rest of this paragraph. With Claude in Chrome take
+  request and the response).** A page that renders a credential or a person's contact in clear text (a key field, the signed-in email
+  in a header) is captured as the element that holds the symptom, never the whole page, whatever the tool: the file outlives the
+  masking of the session's text. A tool that writes the file itself (Playwriter: `page.screenshot({path})`) follows its adapter's
+  «Screenshots» (`references/browser/<tool>.md`) and takes only the naming, the marker and the look at the kept file from the rest of this paragraph. With Claude in Chrome take
   `zoom` with `save_to_disk: true` over the region that holds the symptom (in the screenshot's coordinates, up to ~1200 px wide): it
   returns a lossless PNG at the display's pixel ratio (one or more pixels per CSS pixel). A plain screenshot is a JPEG shrunk to the tool's image budget, and with a `scale`
   below 1 its captions cannot be read — a `scale` that cured a tiled render is never carried over to these. Copy the file the tool returns
   into `screenshots/` of the session folder (create it with the first one) under the candidate's name, keeping its extension — `c<N>.png`,
-  `<N>` being its line in the candidates list at the bottom of the file, with the round's suffix from round 2 on (`c<N>-2.png`) — and end
-  the candidate's line with `📎 c<N>.png`. Not a finding id: ids are assigned in the report, and the manager renames the file there. A
+  `<N>` being its line in the candidates list at the bottom of the file, counted from the brief's «Candidates from», with the round's
+  suffix from round 2 on (`c<N>-2.png`) — and end the candidate's line with `📎 c<N>.png`. A file of that name already in `screenshots/`
+  is never overwritten: it is another executor's evidence — take the next free number and say so on the line. Not a finding id: ids are assigned in the report, and the manager renames the file there. A
   screenshot the tool only showed you dies with your context, while the manager needs it — a finding about text on screen is published
-  only with a screenshot or the bundle's string, and whoever files the bug attaches it. `check_session.py` flags a narrow JPEG and a wrong
-  extension. The save is refused (`browser-techniques.md`) — describe on the candidate's line what you saw, in words
+  only with a screenshot or the bundle's string, and whoever files the bug attaches it. Open the file that STAYS, after its last crop: a look at the
+  full frame says nothing about the crop. `check_session.py` flags a narrow JPEG and a wrong extension, and lists a near-blank PNG. The save is refused (`browser-techniques.md`) — describe on the candidate's line what you saw, in words
   and with no marker; the round goes on.
 
 ## 3. The case
@@ -174,8 +177,8 @@ You run them, you do not create them. The ids are in the brief. Editing rules:
 
 ### `test-cases: inline` — you create the case yourself
 
-After the check, from the scenario as actually run, per the rules in the profile's TMS section. Launching /qa is explicit permission to
-write:
+After the check, from the scenario as actually run, per the rules in the profile's TMS section. You write to the TMS (with `upfront` too, when you
+edit a case) only where the brief's «Permissions» line says `tms: do`, or `tms: ask` with the user's yes; otherwise the text goes into the result file:
 
 - search for an existing case first, do not breed duplicates: a case exists — update it;
 - create it per the project's TMS rules (placement, mandatory fields); the steps come from your real run, the preconditions are the ones you
@@ -238,9 +241,12 @@ As your final text, return a short 5–10 line summary to the manager; the detai
 
 - **You ask the user no questions. Ever.** Act, fail, recover.
 - A blocker is no reason to stop: an API error → diagnose by trace id with the tools from the profile; no test data → create it yourself
-  through the API; a missing setting — fix it with a setting.
+  through the API; a missing setting of your own object — fix it. **Inside the brief's «Permissions» line only**: a class it does not allow (a shared setting,
+  somebody else's object, a paid or irreversible call) is not done but recorded as the blocker; no such line → your own test data and nothing else.
 - A scenario resists for 30+ minutes — record the blocker in the result (what you tried, how it ended, the trace id) and move to the next
   one.
+- **A blocker resting on a project file's contents** («not on the allow-list») is written after re-reading the file in the run,
+  its `grep` quoted: your copy is a launch snapshot (`manual-brief.md`, «An edit you make to a project config file»).
 - Do not launch a long process (seeding via a test run and the like) in the background expecting to «wait for a notification» — it will
   never reach you. Wait it out yourself — by bounded foreground polls on a process started in the background (`shell-pitfalls.md`, «A wait
   is a bounded poll», its last rider); if the waiting itself breaks — record a checkpoint in the result (what was launched, where the log

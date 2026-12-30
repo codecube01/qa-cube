@@ -5,7 +5,10 @@
 #    command — the skill is injected into the context without invoking the Skill tool, so
 #    PreToolUse does not fire here and we catch the prompt directly;
 #  - PreToolUse (matcher: Skill): Claude invoked the qa skill through the tool (e.g. from the
-#    phrase «test task X»).
+#    phrase «test task X»). This path names only a session that has no title yet: Claude also
+#    re-invokes the skill mid-session (reloading the text after a compaction, opening a new round)
+#    with free-form args, and the last number of «continues at step 4» or «round 2» is not a task.
+#    A typed «/qa …» renames always: that is the user's own word, e.g. a new task in the same session.
 set -euo pipefail
 
 # The hook runs on EVERY prompt (UserPromptSubmit has no matcher) and the «is this /qa?»
@@ -29,14 +32,25 @@ else
   skill=$(jq -r '.tool_input.skill // empty' <<<"$input")
   case "$skill" in qa|qa-cube:qa) ;; *) exit 0 ;; esac
   args=$(jq -r '.tool_input.args // empty' <<<"$input")
+  # A title already set (by this hook or by /rename) stays. Claude Code's own automatic titles
+  # are `ai-title` lines and do not count.
+  transcript=$(jq -r '.transcript_path // empty' <<<"$input")
+  if [ -n "$transcript" ] && [ -f "$transcript" ] && grep -q '^{"type":"custom-title"' "$transcript"; then
+    exit 0
+  fi
 fi
 
-# Priority: a link to a work item / issue → the #<num> form → the last number.
+# Priority: a link to a work item / issue → a browse/<KEY>-<num> link → the #<num> form → the first
+# <KEY>-<num> → the last number. The key goes before the last number because a comment typed after the
+# task («recheck B198, B199») ends in numbers of its own.
+# Requirement labels (AC-7, FR-1) have the key's shape and are never the task.
 # stageN is dropped in advance («ACME-449 on stage3» ≠ task 3); the last number rather than the
 # first, because in a URL like .../group/team/project/-/work_items/676 the first number is the «2» in the group name.
 args_clean=$(sed -E 's/stage[0-9]+//g' <<<"$args")
 num=$(grep -oE '(work_items|issues)/[0-9]+' <<<"$args_clean" | grep -oE '[0-9]+' | head -1 || true)
+[ -n "$num" ] || num=$(grep -oE 'browse/[A-Z][A-Z0-9_]*-[0-9]+' <<<"$args_clean" | head -1 | grep -oE '[0-9]+$' || true)
 [ -n "$num" ] || num=$(grep -oE '#[0-9]+' <<<"$args_clean" | head -1 | tr -d '#' || true)
+[ -n "$num" ] || num=$(grep -oE '[A-Z][A-Z0-9_]*-[0-9]+' <<<"$args_clean" | grep -vE '^(AC|FR|NFR|US)-' | head -1 | grep -oE '[0-9]+$' || true)
 [ -n "$num" ] || num=$(grep -oE '[0-9]+' <<<"$args_clean" | tail -1 || true)
 [ -n "$num" ] || exit 0
 

@@ -9,6 +9,7 @@
 - Manual run: `3-manual-result.md`, scenarios <numbers>   (or: «none — do a minimal run yourself»)
 - Output language: <language from the profile — everything you write and narrate goes in it; test code follows the project's code style>
 - Env: <env>
+- Permissions: <the profile's rows the work touches, copied: `tms: do`, `own-data: do`, `shared: ask — the user's yes of <date> for <what>` — a class not listed here is not done>
 - Host class: <its hooks that change shared state and do not restore it — the snapshot to take and the restore owed after each run, and how to see before each run that no other runner (CI or another session's local run) is on the environment; «none» when the hooks restore or the test joins no class>
 
 ## What to read (targeted, not everything)
@@ -23,7 +24,7 @@
 
 | Scenario | Candidate (class/file) | TMS case |
 |---|---|---|
-| <from the plan, usually the 1–2 main ones> | <per the code map in the profile> | <id>, steps <numbers> where the scenario is steps of an existing case — the source of each expected result, cited, never retold — with `test-cases: upfront` from the analyst, with `inline` from the manual tester; with `none` there are no cases and the link goes to the tracker task |
+| <from the plan, usually the 1–2 main ones; a scenario or branch that runs only if a fact the run measures holds — «only if <fact>» in this cell, not in a facts section the table does not point to> | <per the code map in the profile> | <id>, steps <numbers> where the scenario is steps of an existing case — the source of each expected result, cited, never retold — with `test-cases: upfront` from the analyst, with `inline` from the manual tester; with `none` there are no cases and the link goes to the tracker task |
 
 ## Deliverable
 

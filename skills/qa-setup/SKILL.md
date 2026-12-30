@@ -74,7 +74,7 @@ exists, one clarifying question needed) or **unknown**. Do not put what you foun
 profile (the user will see it in full at the final review and will correct it if needed). Hypotheses become the first, «(Recommended)»
 option in the questions; ask only about hypotheses and unknowns.
 
-**2. The interview.** The adapter's «Ask the user», grouped into 2–3 passes (≤4 questions each), and every question has a «no / we don't use one» option:
+**2. The interview.** The adapter's «Ask the user», grouped into 3–4 passes (≤4 questions each), and every question has a «no / we don't use one» option:
 - pass A — the capabilities themselves: where do the tasks live (tracker)? where do the test cases live (tms) and **when do they appear**
   (test-cases: `upfront` — the analyst writes the cases from the requirements before the run; `inline` — the tester creates the case after
   the run, from the facts; `none` — we do not maintain cases)? are there environments (environments)? are there autotests, and what runs
@@ -89,6 +89,10 @@ option in the questions; ask only about hypotheses and unknowns.
 - pass C — refinements on what was declared: the mapping of task statuses to modes (full cycle / automation-only); the write permission for
   the tracker; what counts as a request's trace id; the «what we do not automate» rules, if any. Put the recon's hypotheses first, marked
   «(Recommended)». Something stayed unclear — an honest `TODO` in the profile beats an invented answer.
+
+- pass D — **the permissions** (`PROFILE-CONTRACT.md`, «Permissions»): show the eight classes as one table with a proposed rule each and ask what to change — never eight questions. Propose `do` for `own-data` on a
+  test environment and `ask` for everything else; first ask whether any environment holds real money, real people or production data — yes → every `do` names the other environments, so that one reads as `ask`. In the same pass:
+  what is out of scope for good, and what the user is tired of being asked. The write permission for the tracker from pass C is its `tracker` row.
 
 **The final question — always, in free text:** «What else should the engine know about the project — quirks, rituals, constraints?» (a
 «nothing» option is mandatory). Distribute the answer across the profile's existing sections rather than into a dump of its own; whatever

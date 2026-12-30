@@ -26,7 +26,8 @@
   one costs the one-time artifact>
 - Carriers: <browser session: who, as of when · scripted session (cookie jar / token file): who, as of when — independent: one's liveness
   proves nothing about the other; where the scripted one dies faster, re-enter it right before a script run; a helper you hand over prints
-  the body to stdout and the status code and trace id to stderr — one that prints the body alone sends the executor off to write a wrapper>
+  the body to stdout and the status code and trace id to stderr — one that prints the body alone sends the executor off to write a wrapper;
+  a helper that opens tabs takes their marker prefix as a parameter — one that writes the manager's own marker leaves two tabs answering to one name>
 - On a refusal: <ONE environment pinned — stop and the pause protocol, no probing elsewhere | sweep the candidates with the identity oracle,
   most-recently-connected first, the interactive handshake last>
 - Values the round depends on: <the accounts, the path, the flag — pasted here, not «in the file»; a claim about a file's or a config's
@@ -36,14 +37,17 @@
 ## Retest (round 2+ — delete the section on a first round)
 
 - Build fingerprint: <how it is read — the bundle hash, the deploy ref, the image version; taken FIRST, repeated as the LAST action, and again
-  right after any anomaly (data vanishing, sessions dropping, 5xx on a healthy endpoint) and before a UI finding is written down; «development must confirm the fix is in the build» is
-  a full answer, silence is not; where the target is served from a branch that keeps being redeployed, the bundle each reading names is
+  right after any anomaly (data vanishing, sessions dropping, 5xx on a healthy endpoint) and before a UI finding is written down; where an
+  answer, or the process it starts, names the build that served it, the request helper prints that build beside every answer; «development must confirm the fix is in the build» is
+  a full answer, silence is not; changed mid-round → the old and the new artifact diffed for what the scenarios read: unchanged → the passed ones stand,
+  each with its build named, changed → those run again; where the target is served from a branch that keeps being redeployed, the bundle each reading names is
   saved into the session folder at that reading — `planning.md`, «Dating the build»>
 - Matching versions prove nothing: <the one behavioural probe of the previous round's sharpest finding — the blocked page, the failing
   operation, the wrong field — before a single measurement is inherited; a server can be redeployed under the same reported version>
 - Fix scope, verbatim: <what the team accepted — the retest verdict is passed on THIS; verify both, report them apart: the same outcome by
   another route or layer is a NEW finding with its own id, usually side findings, never «the fix did not work»; inputs the fix's own
-  condition leaves out (a type, a role, a state) are the SAME finding, partially fixed>
+  condition leaves out (a type, a role, a state) are the SAME finding, partially fixed; a finding that offered several ways out («A, or B»)
+  is quoted with all of them — any one that removes its harm closes it>
 - Previous round's verdicts, line by line (not the gist — without «was: pass» a regression cannot be told from a long-standing defect):
 
   | Requirement | Was | Finding | Value as quoted | Now, per recon |
@@ -52,7 +56,7 @@
 
 - Sanctions the previous rows rested on: <each row the previous round measured only under the user's sanction (a delay on a shared stub, a
   flag switched and restored) — a sanction covers one round and does not carry over, so it was re-asked in the retest's START message with
-  the rows and the price of «no»: the answer, or «none»; asked only after the result, the same «yes» costs a second launch and a recount>
+  the rows and the price of «no»: the answer, or «none»; asked only after the result, the same «yes» costs a second launch and a recount; a class that is `do` in «Permissions» → cite the row, do not ask>
 - What remains: <what recon shows still unfixed — named here it comes back as a separate finding, unnamed it comes back as a doubt>
 - Already filed on these surfaces: <finding ids from the session reports and the side-findings registry — this task's and the neighbours' —
   on the header, the shared formatter, the pass-through text the round will meet>
@@ -72,7 +76,7 @@
   checked alive first, a symptom goes stale with the build>
 - Substituted responses: <where the finding is about the client's REACTION to a refusal (logout, retry, rollback) — the response to substitute
   on the client side, the real refusal once as the control; a substituted success in the real response's shape, its ids included, never
-  `{}` — or «n/a»>
+  `{}`; a body written here gives the values only, the shape comes from the client's own intercepted operation — or «n/a»>
 
 ## Recon facts (what the manager measured — one row per fact, the value itself, never a retelling)
 
@@ -98,7 +102,8 @@ Kinds, each with what its row must add:
 - **state / count** («in state X», «free remainder 0», «observations 4/4/3») — dated to the minute, with the window, the filter and the page;
   «re-check that the precondition still holds; if not — do not bend it, look for a direct discriminator and say so»;
 - **negative** («nothing of that kind here») — a property of the places looked, in the terms the executor will look in (the screen's columns,
-  not the response's keys), plus the channel;
+  not the response's keys), plus the channel; «this step costs nothing» — off every past record of that step's kind: the list filtered by
+  kind, its length beside the total;
 - **ids of a short-lived contour** (an adjacent system's object and its counterpart) — collected while that session lives; a name is not a lookup key there.
 
 A row without a value is not a fact — it goes to «Open hypotheses». A state older than the build is re-measured before anything rests on it.
@@ -127,18 +132,20 @@ The wording that keeps a row a question:
 - Acting identity and carrier: <as in scenario <N>'s row — never restated here>
 - Body: <written out whole, field by field, its shape from the operation's served contract — each checked against the knowledge base for a value known to crash or page someone; the other fields chosen by the order of the checks>
 - Read channel for the effect: <alive, proven by <a read the manager took at planning> — a probe whose oracle recon already showed dead is not sanctioned; it is deferred with its carrier recorded>
-- Who presses: <the executor — a reversible step | the user, through the pause protocol | the manager, by its own call or in the executor's prepared tab (through the executor's session where the tool has sessions, `browser/<tool>.md`) — an IRREVERSIBLE step is never the executor's; the sanction question already said who; several pressed by the manager → one ordered package, each command with its own gate and a latch against a second run, rehearsed first with every step's request sent on an inert target and returning its partial result on an exception; a step the page under test takes itself → held from the page, sent by the manager, the result handed back to the page>
+- Who presses: <the executor — a reversible step | the user, through the pause protocol | the manager, by its own call or in the executor's prepared tab (through the executor's session where the tool has sessions, `browser/<tool>.md`) — an IRREVERSIBLE step is never the executor's; the sanction question already said who; several pressed by the manager → one ordered package, each command with its own gate (every condition of the permission, and a build other than the rehearsed one, a stop in its code, never a printed warning) and a latch against a second run, closed before the request leaves, rehearsed first with every step's request sent on an inert target, a form's required fields read with its switches in the final position, a gate that re-checks state between steps run against the state the previous step leaves, and returning its partial result on an exception; a step the page under test takes itself → held from the page, sent by the manager, the result handed back to the page>
 - Combining hostile values: <allowed into one artifact if each stays identifiable in the output; one failing the operation → unwind into separate probes | not allowed>
 - Unanticipated refusal: <names the cause literally → the response proves the mechanism, no control; generic → one control call with <a value known to resolve> is authorised, leaving <residue>>
 - Overshoot cap: <exceed the available amount by the smallest amount that still proves the guard is gone>
 - Reverse: <works | known not to work — the stuck value is the expected artifact and the evidence; record it under environment artifacts, not as a protocol failure | a switch-off of a process — the residue it leaves (a queue, a retry, a job) and its drain: <…>, gated | not yet known — a probe parked on it runs once scenario <N> proves it, never «not covered»>
-- Budget unit: <one pair of mutations per PROPERTY to be shown, on the same object, each reversed before the next; restorations count>
+- Budget unit: <one pair of mutations per PROPERTY to be shown, on the same object, each reversed before the next; restorations count; a PAID unit — with the verdict only it can move>
 - A process the probe starts: <not terminated by you — record its id, state and attempt count at the end of the round; the report hands the decision to the team>
 - Timed burst (a paid probe of simultaneous and offset calls): <rehearsed first, free — the same code with a harmless read under the mutation's alias, no budget flag, nothing stored; the offsets, read on the server's clock, reported before the pause | not a burst>
 - When it runs: <a step in scenario <N>'s row, between <step> and <step> — written there, not only here | any point of the round>
 
 ## Budget & limits (delete a line that does not apply)
 
+- Permissions: <the rows of the profile's «Permissions» the scenarios touch, copied: `own-data: do`, `shared: ask — the user's yes of <date> for <what>`, `tms: do` — a class not listed here is not done>
+- Outside supplier's quota (paid calls): <remaining, read when and where | unreadable → the paid scenarios in order of importance, the goal's own first: <list>>
 - Expendables (the instances the round burns — sessions, accounts, one-time artifacts; a sanctioned probe's mutation budget is its
   «Budget unit» line above): <N = the minimum per scenario + 1 for the control of an outcome the plan did not foresee + 1 for an environment transient;
   the unit is what is actually spent (not «activations» if an activation spends nothing); a restoration spends the same budget; recompute
@@ -147,6 +154,9 @@ The wording that keeps a row a question:
   separate instance; where the control is a session or token, its expiry stated beside the observation window — it must outlive the window plus the pauses before it (the rule: `planning.md`, «A scenario whose own RUNNING TIME»)>
 - Waits over an hour: <observations may run in parallel on isolated environments (profiles, contours): yes / no — «one session at a time»
   forbids a login over a live session, not two isolated environments>
+- Quiet window (another person may be working on the round's carriers): <before each block, and once more after it, read <the log> for foreign writes; one found before →
+  wait for <N> minutes of silence, at most <ceiling>, then a fresh snapshot; past the ceiling — restore your own changes and stop; a block
+  with a foreign write inside it is repeated>
 - Amount cap: <the cap, with the platform's fee or the minimum viable amount beside it; where the cost is paid BEFORE the refusal (a
   fee per try, a one-time token) — no figure: «measure the fee across a few amounts, take the smallest that leaves a positive result,
   record it»>
@@ -172,9 +182,10 @@ The wording that keeps a row a question:
 - <a session that may die in minutes: split this list into «Before the session-bound steps» (only what those steps cannot be run safely
   without) and «After them» — `manual-brief.md`, «The order of the scenarios is the order of what DIES WITH THE ACCESS»>
 
-## Pause protocol (a step needs the user's own hands, or the round logs in through the browser — delete the section otherwise)
+## Pause protocol (a step needs the user's own hands, or the round logs in through the browser — delete the section otherwise; a step the product times out sooner than a relay takes is the manager's own, `SKILL.md`, «Roles»)
 
-The executor prepares everything up to the step (forms, interceptors, **a recorder of the state the pause is about, armed BEFORE the
+The executor prepares everything up to the step (forms — each value the product itself serves elsewhere (an id, an address, a
+rate) compared with that, never with the script's constant it was typed from, and the form's own error messages read; interceptors, **a recorder of the state the pause is about, armed BEFORE the
 request goes out**, every entry written to storage that survives a navigation), appends to the result, and ends its turn with a request
 message opening with `CLICK NEEDED:` (the marker the manager greps the result for, with `LOGIN NEEDED:` from the last line below); the manager relays it and returns the user's answer by a direct message to the same agent. The request line carries, every time:
 
@@ -182,12 +193,18 @@ message opening with `CLICK NEEDED:` (the marker the manager greps the result fo
 - Account to type: <the exact handle — a pre-filled login form may hold a neighbour's>
 - What the step does TO THE STAND: <amount, recipient, which entity changes>
 - Kind of window: <a free, reversible approval | an irreversible paid commit, its cost>
+- The path that decides the verdict: <asked ALONE; a substitute reaching the same end state by another path goes into a second request, sent
+  only after the user says the first failed and what the screen showed — offered beside it, the easier path is the one taken | only one path>
+- If the window does not surface: <where the user opens it by hand (the extension's icon, the app's own list), and which older request may sit on top of it and is rejected first>
 - Target allowed: <the one target on which confirming is allowed; a window on any other — reject, whatever it would prove>
 - Boundary instead of a value: <«click at any value up to X, above that — do not click», when the on-screen value is computed live>
 - Window in time (a click timed against a running multi-step operation): <an absolute clock window, anchored at the observed start of the
   step before it — plus the SHORTEST observed step duration for «during step k», the LONGEST for «after step k has finished»; never the
   mean, whose spread puts the click a step early or late; the sizing rule — `planning.md`, «When the fixture the round needs IS a stuck
   state», its rider on several observations in one window>
+- Deadline held during the pause (a shared setting left changed while the executor waits): <sized from the other side's step plus the
+  reaction, counted from the request; a background alarm armed just before the turn ends on the request, at the deadline minus the
+  restore's own time, restores it whether or not the answer came — `manual-brief.md`, «if a scenario requires actions from the user mid-run», its rider on a deadline held during a pause | none>
 - Several tabs prepared for one series: <each tab's `document.title` rewritten as its number and step («1 SETTINGS …», «2 SUBMIT A …», «3 SUBMIT B …»),
   re-set after any navigation, and the request names the tab by that title — tabs on one URL look identical to the user | one tab>
 - Do not reload or close the tab; do not work in this environment until the round ends
@@ -214,7 +231,7 @@ session-bound block, its mutations included, as a batch while the session lives,
 before each block; and where the session may die in minutes, the reading list above is split the same way — before the session-bound
 block only what it cannot run safely without, the rest right after it.
 
-- If a gate step fails: <step <k> → falls with it: <scenarios, recorded «blocked by <k>» with what the failure left> · runs anyway: <scenarios> — one line per step whose SUCCESS later rows need | no row needs another's success>
+- If a gate step fails: <step <k> → falls with it: <scenarios, recorded «blocked by <k>» with what the failure left> · runs anyway: <scenarios> — one line per step whose SUCCESS later rows need; a condition on a later step carries what it protects from and the move when the earlier one returned nothing | no row needs another's success>
 
 | # | Scenario | Expected effect + channel | Fixture | Acting identity | Session-bound | Closable alone | Disarm after |
 |---|---|---|---|---|---|---|---|
@@ -226,8 +243,10 @@ block only what it cannot run safely without, the rest right after it.
 ## Deliverable
 
 - Write to: `3-manual-result.md` (incrementally, after each scenario)
+- Candidates from: `c<N>` — <a round split across several executors, each with its own result file: the first number no earlier result of this round holds; `c1` otherwise>
 - Severity scale: <the profile's own priority names, copied from its reporting file — read for this line now, at step 4, not at the report step; the engine's default scale only where the profile sets none>
 - Mandatory: a trace id for every failure (if the project defines one — with `logs: none` there is none), severity for bugs on the scale above, one screenshot in `screenshots/` per frontend candidate and none for anything else (`📎` on its line), exact request/response evidence (the autotest is written from it), case `<TMS case>` in the «Summary» (with `test-cases: none` there are no cases — write «cases are not maintained in this project» instead of an id), the «Product findings» and «Executor retro» sections
 - The «Summary» verdict table, one row per requirement: `| requirement | verdict | what stands against it | evidence |`. The third column lists every finding that breaks the item, new or already filed, and every half of it measured neither in this round nor in an earlier one quoted here; empty is «—», and any entry there makes the verdict not `pass`
+- One line per filed finding this brief names, by its id: reproduces / fixed / not looked at — and why (`check_session.py` sends the file back for a missing one)
 - With `test-cases: upfront` do not create cases. Do not edit the expected result of a case whose expectation source is `spec` — a mismatch is recorded as a defect; a case sourced from an `assumption` or the `KB` is refined against the facts. Steps and preconditions are always refined.
 - As separate lists in the result: **case corrections** (`case → was → now → why`) and **case candidates** (a scenario surfaced with no case behind it — do not create it yourself).

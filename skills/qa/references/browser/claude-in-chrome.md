@@ -28,6 +28,8 @@ not launch the executor. The executor gets the device id in the brief, never a t
 
 ## Screenshots
 
+- **The tab usually runs hidden for the whole round** — its timers are throttled and it does not render until a screenshot forces it
+  (`../browser-techniques.md`, «The hidden tab»).
 - **A screenshot of a hidden tab can come back tiled** — the page repeated two by two across the frame. It is the render of a background tab, not the layout: take it again with a `scale` below 1, which returns a single normal image — for your own eyes only. A screenshot that leaves the round is a `zoom`, never a scaled one (`qa-manual.md`, «Recording»).
 
 ## Network

@@ -17,31 +17,33 @@ is in `templates/2-manual-task.md`.
 **Preflight and access**
 
 - access the product issues from inside itself (an API key, a service token, a test tenant) → the manager issues it at preflight, puts it in the profile's `secrets` source, and the brief gets a contour that does not depend on a short session; a secret the round captures only in the page and may not print → the brief names where it rests by the tool's route (`browser/<tool>.md`, «A secret captured only in the page»), with a pointer in the result
-- a state created by preflight (a blank, a session) → the «Entry state» section: its owner and its time («as of HH:MM it was …», the zone read off the shell's own UTC clock, never the conversation's), the profile's id as the only address (never a tab id, never a caption), and the executor's first move is to check WHOSE session they are in, not whether one is alive
+- a state created by preflight (a blank, a session) → the «Entry state» section: its owner and its time («as of HH:MM it was …», the zone read off the shell's own UTC clock, never the conversation's), the profile's id as the only address (never a tab id, never a caption), and the executor's first move is to check WHOSE session they are in, not whether one is alive · the instance → one where no other live round of the project has a session (the tool's session listing), never the one merely already logged in; a shared account → a wider pause and a retry on the rate limit · the instance's single sign-on session → belongs to whoever signed in last to ANY app of that identity provider in it: no navigation to a sign-in entry that does not force a prompt (it signs in silently as that owner), the round's identity carried in by cookie transfer
 - a config edit made in the same session → does not reach the executor's context: the values go into «Values the round depends on», and any claim about a file's contents is made after reading it
 - an adjacent system with short-lived access → preflight hands over its entity IDs, not only their state (a «Recon facts» row of kind «ids of a short-lived contour»)
 - the name you gave an environment may never reach the executor's listing → the address is an id; where the tooling exposes no id either, the «On a refusal» slot names the identity oracle to sweep the candidates with, most-recently-connected first, the handshake last; where the user can re-enter quickly, pin ONE environment and make a refusal a stop, not a search
-- entering the environment needs a human → the liveness oracle is the session's FIRST call, before reading anything; a «dead» verdict is believed only from a fresh tab — every re-check, not only the first: the tab that answered `401` is a leftover from that moment on · the fresh tab → the app's own entry page, loaded, never a static resource: only the app's load renews the session
+- entering the environment needs a human → the liveness oracle is the session's FIRST call, before reading anything; a «dead» verdict is believed only from a fresh tab — every re-check, not only the first: the tab that answered `401` is a leftover from that moment on · the fresh tab → the app's own entry page, loaded, never a static resource: only the app's load renews the session · a shared single sign-on session in the instance → the answer read for WHO, another identity's is a «dead»
 - each entry spends a one-time artifact (a login link, a code) → choose the role the operations need and probe the existing session first; a scripted and a browser session are independent carriers, an identity per carrier (the «Role» and «Carriers» slots) · a connected signer → its carrier is the app's ACTIVE connection, never what is advertised
 - preflight proves the session → open the round's TARGET screen too, and compare the address you land on with the one you asked for; a redirect you explained to yourself is a question for the executor, not noise
 - the manager's recon → verifies the ADDRESS (path, method, headers, the selection criterion) and stops at the first response that proves it; running the scenario is the executor's work; the VALUES the probe returned are handed over as «Recon facts» rows
-- access refused on every host of the environment, even without cookies → suspect the browser profile (its egress), not the environment; compare the external IP from the tab and from the shell; which profiles work goes into the project profile and the brief, asked once
+- the round's operations are routed by a selection rule among candidates on a shared environment → preflight lists every candidate that rule can pick for the round's parameters, the round's own and other people's, each with its creation date; a foreign one → the plan routes around it, or the brief budgets what the round's traffic does to it (a threshold that switches it off, a quota it uses up) and names its owner
+- access refused on every host of the environment, even without cookies → suspect the browser profile (its egress), not the environment; compare the external IP from the tab and from the shell; which profiles work goes into the project profile and the brief, asked once · an address the round WRITES into an allow-list (a key's allowed networks) → measured as the environment records the caller (its own log of your sign-in), never by a public IP echo, which may leave by another route
 - a browser-native auth dialog (basic auth) → invisible to the extension, no navigation passes it: on the first symptom (an unparseable-URL error, a CDP timeout, an error page in frame 0, a new-tab address after navigation) ask the user for the entry; the same wall MID-run gets a new tab and one retry first
 - preflight finds the environment in the WRONG state → ask whether that state is itself one of the scenarios, and capture it BEFORE fixing it, saying who produced the artifact, when, and that it is not to be replayed
 - the scenarios are about an entity's states → one recon request answers whether an instance of each state exists on the environment; «all in one state» turns half the plan into substituted reads, and that is the manager's call · a fixture-selection condition the brief answers with STOP → evaluated by the manager at preflight with the same query, so the brief arrives with the fixture chosen; a fixture named to the user as available → confirmed by one read first
 - the order of the scenarios → the order of what DIES WITH THE ACCESS (the «Session-bound» column): a batch capture into the result file within the first few calls, the interactive part under a periodic access check; the session-bound contour's interactive scenarios outrank the independent contour's snapshots; the reading list is split the same way; a bulk source is dumped ONCE and queried locally
 - the waits in the brief exceed an hour → the «Waits over an hour» slot says whether isolated environments may run in parallel
-- a hypothesis about flakiness or survivability → the «Control instance» slot (one instance, polled rarely, experiments elsewhere) and the «Expendables» slot (minimum per scenario + 1 control + 1 transient, the unit is what is actually spent, restorations count) · a PAID call to a third party → counted by the outgoing request the sender's own log shows (by sender and path, not host), and the brief's stop rule keyed to that request, never to the result the product records; one action budgeted at the product's retries on any failure
+- a hypothesis about flakiness or survivability → the «Control instance» slot (one instance, polled rarely, experiments elsewhere) and the «Expendables» slot (minimum per scenario + 1 control + 1 transient, the unit is what is actually spent, restorations count) · a PAID call to a third party → counted by the outgoing request the sender's own log shows (by sender and path, not host), and the brief's stop rule keyed to that request, never to the result the product records; one action budgeted at the product's retries on any failure · a scenario the plan expects to cost NOTHING of that budget → named in the slot with its reserve, and the stop rule says whether it still runs once the budget is spent
 - a round about appearance in the user's own environment → the «Window and focus» slot settled at preflight: resizing yes/no, the focus never taken programmatically, the user does not work in the environment until the round ends
 - the launch comes after a WAIT on the environment, or after a planning pass long enough for the thread to move (reviewers included) → re-read the task's thread in the same breath as the launch (the «Requirements read as of» slot carries the time of THAT read, never of step 1's) · the launcher is not the brief's writer (another session or harness) → re-preflight; rewrite Entry state and harness lines
 
 **What goes into the brief**
 
-- a scenario parameter that depends on the environment's data → the «Fixture» column carries a selection criterion anchored on the OBSERVED object, never a value; the discriminating fixture (the owner whose records differ from the majority) is named by the same query · a carrier a step reaches through a form's PICKER → typed into the picker of every form that needs it, the form closed unsent, before the sanction of any irreversible step and again in each round's brief, the picker's fixed limit written beside the environment's current population of that kind · a fix that RAISES that limit → the carrier re-typed at the round's end and the verdict dated by the count at both moments · a burst fixture for «every caller is served while supply lasts» → the brief states supply ≥ the per-caller maximum × (callers − 1) + 1, or the earlier callers empty it by design
+- a scenario parameter that depends on the environment's data → the «Fixture» column carries a selection criterion anchored on the OBSERVED object, never a value; the discriminating fixture (the owner whose records differ from the majority) is named by the same query · a carrier a step reaches through a form's PICKER → typed into the picker of every form that needs it, the form closed unsent, before the sanction of any irreversible step and again in each round's brief, the picker's fixed limit written beside the environment's current population of that kind · a fix that RAISES that limit → the carrier re-typed at the round's end and the verdict dated by the count at both moments · an expectation that names a NEIGHBOUR in a list (the next row, the row after a change) → a carrier that shares its sort-key value with no row beside it, those rows differing too, or the neighbour re-read from the list after the change · a burst fixture for «every caller is served while supply lasts» → the brief states supply ≥ the per-caller maximum × (callers − 1) + 1, or the earlier callers empty it by design
 - a fixture that changes shared behaviour → the «Disarm after» column: disarmed the moment the decision it steers has been taken, not in the final cleanup; re-armed explicitly where a later scenario needs it · the disarming call itself → its body written out and each VALUE checked against the knowledge base's latest measurement on that kind of object (a test helper's default is not one), and a second route named for its refusal
+- several substeps edit ONE carrier → every substep writes the full set of compared fields, and the baseline is restored and read between scenarios; the edit helper refuses a partial set and stops on a refused write
 - a «harmless» write (a report request, an export, a log entry) on an environment where an automated run reads the newest record of that kind → a mutation of that run's input: behind the same «run finished» gate as the other mutations, or carrying a discriminator the run filters out · a record the round LEAVES BEHIND (a seed, an open operation) → judged against the automated runs' PRECONDITIONS too («no live record of that kind» waits), not only against what they read
 - which scenarios the executor can close alone → the «Closable alone» column, and the closable ones go first
-- later scenarios need an earlier one to SUCCEED (an object submitted, a process started) → the template's «If a gate step fails» line: per gate step, the scenarios that fall with it and the ones that run anyway
+- later scenarios need an earlier one to SUCCEED (an object submitted, a process started) → the template's «If a gate step fails» line: per gate step, the scenarios that fall with it and the ones that run anyway · a condition on a later step («only if B returned the same id») → names what it protects from and what to do when B returned nothing at all
 - `test-cases: upfront` → the brief carries the case ids and the verdict on the requirements; an expected result sourced from `spec` is untouchable, one from an `assumption` or the `KB` is refined against the facts; steps and preconditions are always refined
 - a check able to REFUTE the round's central hypothesis (a contract file, a schema, a route table) → scenario 0 of the table, never the tail of the reading list; where the hypothesis is that a NEW BRANCH of an operation fires at all → scenario 0 is its cheapest single trigger on a minimal fixture, in the requirement's central case (not at an edge of the input range), run before the fixture the rest of the round needs is built; a proof of deployment does not stand in for it · every UI scenario passes one shared client action (an upload, a submit) → that action once through the real UI, its request body captured, before the fixture and the lever window
 - a profile rule the executor breaks before it reaches the paragraph that states it (what to open files with, what to read first) → duplicated as the first line of the reading list
@@ -49,26 +51,27 @@ is in `templates/2-manual-task.md`.
 - after negative permission probes → the table's last row reads the journal for the run's window: what each refusal was recorded as, each refusal's text whole
 - the scenario may run into a neighbouring contour with a different entry → the «Neighbouring contour» slot: ask through the manager for <one phrase>, or record an open question and move on
 - the scenario needs reference values (constants, vectors, addresses) → the «Reference values» slot: from public sources per <standard>, source cited
-- a negative that needs someone else's entity → a concrete identifier in the «Fixture» column, found and verified by you; or where to look AND to collect it during the other contour's snapshot pass
+- a negative that needs someone else's entity → a concrete identifier in the «Fixture» column, found and verified by you, its ACCEPTANCE harmless to the owner; or where to look AND to collect it during the other contour's snapshot pass
 - a counterparty the round SENDS to (a recipient mailbox, a target account, a webhook URL) named as neutral → checked against the system's own registry of receivers before the brief goes out; one the system recognises turns every outgoing operation into an inbound event of its own, side effects included — the brief names a receiver the round created
 - a full value the round writes to (an address, an id, a key) → copied into the brief from the read that produced it, never retyped; an irreversible write takes its target from the source record at run time, the brief's literal only compared against it
-- a step performed «under another role» → the «Acting identity» column is a role plus the exact account handle, and the step begins with «who am I» to the API under test, printed into the result before the target call; every identity the plan's steps need → signed in once at preflight, and one that does not answer is a human step put into the start question, never a «check it is still alive» line in the brief · the identity and its carrier → stated once, in the row; every other block (a sanctioned probe, a pause request) cites the row · the role of a mutating row → read off that operation's recorded permission list (the knowledge base, or the target operation on a non-existent id at preflight), never off the role's name
+- a step performed «under another role» → the «Acting identity» column is a role plus the exact account handle, and the step begins with «who am I» to the API under test, printed into the result before the target call; every identity the plan's steps need → signed in once at preflight, and one that does not answer is a human step put into the start question, never a «check it is still alive» line in the brief · the identity and its carrier → stated once, in the row; every other block (a sanctioned probe, a pause request) cites the row · the role of a mutating row, and of a read on a screen gated by a permission of its own → read off that operation's or screen's recorded permission list (the knowledge base, or the target operation on a non-existent id at preflight), never off the role's name or the round's default identity
 - a compound requirement («and») → the brief requires a third verdict, partial, with the breakdown of which half passed
-- the scenario needs the user's own click mid-run, or the round logs in through the browser → the template's «Pause protocol» section, filled in; the manager reads every request before relaying it and returns the answer by a direct message to the same agent; the pauses are grouped into series, forms filled in only while the user is available · a click needing nothing the executor prepares (an emailed invitation) → the manager asks for it as the event goes out, not in the end-of-turn series · a deadline the executor holds DURING a pause (a shared setting left changed while it waits) → sized from the other side's step, its own duration plus the reaction, and counted from the request, not from the state the executor prepared · a step that resumes on a user action the system records (a signature, a confirmation) → a watcher on that record continues the series; the relayed answer can arrive hours late, after the session and the handles have died
+- the scenario needs the user's own click mid-run, or the round logs in through the browser → the template's «Pause protocol» section, filled in; the manager reads every request before relaying it and returns the answer by a direct message to the same agent; the pauses are grouped into series, forms filled in only while the user is available · a click the product TIMES, which a relayed pause would outlast → not a pause: the manager runs that step with the user (`../SKILL.md`, «Roles»), and the brief leaves it out · a click needing nothing the executor prepares (an emailed invitation) → the manager asks for it as the event goes out, not in the end-of-turn series · a deadline the executor holds DURING a pause (a shared setting left changed while it waits) → sized from the other side's step, its own duration plus the reaction, and counted from the request, not from the state the executor prepared; enforced by a background alarm the executor arms just before its turn ends on the request, never by a clock only the manager holds · a step that resumes on a user action the system records (a signature, a confirmation, a code typed into the page) → a watcher on that record — the step's own response, its path read off the bundle — continues the series, never the relayed «Done»; the answer can arrive hours late, after the session and the handles have died
 - a UI round on a task that links a design → the brief names the frames the round compares, read by the manager at planning, and the screen verdicts get a «design» column; «do not pull the design» is never written, because a visual finding the design itself prescribes is a spec-versus-design question, not a defect
 - a brief step that differs from the plan's → the plan corrected in the same pass, or the step marked «departs from the plan because …»
 - after recon nothing is left that can be done by hand → do not launch the executor: file the recon as `<N>-recon-<source>.md` and say in the report why there was no manual run
 - **What you have not checked yourself is handed over as a question** — the «Open hypotheses» table, a question with its stake, never a fact, a verdict or a menu: a claim about the environment → «is there an object in state X? it would close Y» · a doubt about an instrument → «check whether it can do X; if so, that closes Y» · a seeding route you have not run → «as far as I know it yields …; if not, what else produces this state»; a route through the project's own test framework → its preconditions (the hosts it pings, the channels its asserts read) checked by you at preflight, one call each, plus what it switches on the shared environment for its run and whether it is disabled · a link between two records joined by TIME → «matched by time only, the join by id is the question» · a hypothesis about the shape of the fix → «the marker not found is not a verdict, verify by behaviour» · the fixer's correction to your previous description, or the team's claim about the environment → quoted and attributed, the measurement is the verdict · a hypothesis nothing outside the product can settle → marked so, no calls, replaced by its observable consequence · a list of expected outcomes → illustrations only, «any other outcome is also a result»
-- **A sanctioned mutating probe: what the permission must also say** — the «Sanctioned probe» block answers in advance what the executor would otherwise decide mid-probe: is the read channel for the effect alive → asked before the sanction, a dead oracle defers the probe with its carrier · who presses an irreversible step → the user through the pause protocol or the manager, never the executor; several pressed by the manager → one ordered package of commands, each with its own gate and a latch against a second run (a delta from the baseline), a create classed by its response's id; a step the PAGE under test would take itself → held from the page, sent by the manager, its result returned to it, or the client's own-action path stays unmeasured · may the hostile values be combined → yes if each stays identifiable, unwound on a failure · an unanticipated refusal → a literal cause needs no control, a generic one authorises one control call with a value known to resolve · an overshoot → capped at the smallest amount that proves the guard is gone · a reverse already known to be missing → declared, the stuck value is the expected artifact; a reverse that switches a process off → the residue it leaves (a queue, a retry, a job) and its drain named, gated; a reverse not yet known → parked probes run conditionally once a scenario proves it · the budget's unit → the PROPERTY being demonstrated, not the round · a background process the accepted probe starts → not terminated, its id and state recorded · a paid probe shaped as a timed burst (simultaneous and offset calls) → its mechanics rehearsed first, free: the same code with a harmless read under the mutation's alias, no budget flag set, nothing stored, the offsets on the server's clock reported before the pause; a PACKAGE of steps → each step's request built and sent on an inert target, the function returning its partial result on an exception · the probe's BODY → written out whole by the manager, each field checked against the knowledge base for a value known to crash or page someone, the other fields chosen by the order of the checks (`planning.md`); its shape → the served contract, required set first, never a knowledge-base example · the OBJECT the sanction question names → checked free before the question is put (the test code by its id and name, the object's own description, the environment snapshot) and able to serve (holds what the probe consumes); an object swapped after the answer → put back to the user as a question of its own, the sanction covered the old name · an action that must fall BETWEEN two steps of a scenario → a step in that scenario's row, never the sanctions block alone
-- **What a recon fact may claim** — a row of the «Recon facts» table: the value, its kind, its source, its date, its boundary: a value, not a retelling → the numbers themselves, and «is the fix deployed» by a grep of the served bundle · an endpoint → path and method verified by one probe, or marked unverified · dated, with the boundary of the sample → state re-checked, counts with their window, a mechanism dated by the build and by the BRANCH of the process it was read on, a negative naming the places looked and a store's retention window · contract values are fact, the composition of the interface is a hypothesis → confirm by looking · a field-name oracle → a hypothesis, never the primary · a minified excerpt → the fragment, never its meaning, and a LOWER bound on what the product does · a literal's count compared across two builds → each match with its surrounding text, a count is no verdict on the fix · an identifier scheme → a convention; the object's own id field is the address · a client query document → names only, types unknown, never «can be relied on»
+- **A sanctioned mutating probe: what the permission must also say** — the «Sanctioned probe» block answers in advance what the executor would otherwise decide mid-probe: is the read channel for the effect alive → asked before the sanction, a dead oracle defers the probe with its carrier · who presses an irreversible step → the user through the pause protocol or the manager, never the executor; several pressed by the manager → one ordered package of commands, each with its own gate (every condition of the permission a stop in its code) and a latch against a second run (a delta from the baseline, plus a marker set before the request leaves), a create classed by its response's id, a step that uses up the carrier of a later measurement gated on that measurement still being possible (its control passed, its budget is left) and able to finish a half-done run, an API package's gates as one read-only script; a step the PAGE under test would take itself → held from the page, sent by the manager, its result returned to it, or the client's own-action path stays unmeasured · may the hostile values be combined → yes if each stays identifiable, unwound on a failure · an unanticipated refusal → a literal cause needs no control, a generic one authorises one control call with a value known to resolve · an overshoot → capped at the smallest amount that proves the guard is gone · a reverse already known to be missing → declared, the stuck value is the expected artifact; a reverse that switches a process off → the residue it leaves (a queue, a retry, a job) and its drain named, gated; a reverse not yet known → parked probes run conditionally once a scenario proves it · the budget's unit → the PROPERTY being demonstrated, not the round · each PAID unit the sanction question lists → names the verdict only it can move, checked against the plan's free scenarios before the price is put to the user; none → not asked for · a background process the accepted probe starts → not terminated, its id and state recorded · a paid probe shaped as a timed burst (simultaneous and offset calls) → its mechanics rehearsed first, free: the same code with a harmless read under the mutation's alias, no budget flag set, nothing stored, the offsets on the server's clock reported before the pause; a PACKAGE of steps → each step's request built and sent on an inert target, the function returning its partial result on an exception; a step that fills a FORM → its required fields read with the switches in their final position; a gate that re-checks state between steps → the rehearsal crosses a step boundary, the gate run against the state the previous step leaves · a branch that rests on a value a third party assigns at run time (a grade that can forbid the action) → the gate reads it before the first paid press, a forbidding value withdraws the carrier by its free reverse and takes a fresh one, one unit reserved for that draw · the probe's BODY → written out whole by the manager, each field checked against the knowledge base for a value known to crash or page someone, the other fields chosen by the order of the checks (`planning.md`); its shape → the served contract, required set first, never a knowledge-base example · the OBJECT the sanction question names → checked free before the question is put (the test code by its id and name, the object's own description, the environment snapshot) and able to serve (holds what the probe consumes; its state meets the client's condition for offering the action, read in the bundle — a mismatch puts a spare object into the same question); an object swapped after the answer → put back to the user as a question of its own, the sanction covered the old name · an action that must fall BETWEEN two steps of a scenario → a step in that scenario's row, never the sanctions block alone
+- **What a recon fact may claim** — a row of the «Recon facts» table: the value, its kind, its source, its date, its boundary: a value, not a retelling → the numbers themselves, and «is the fix deployed» by a grep of the served bundle · an endpoint → path and method verified by one probe, or marked unverified · dated, with the boundary of the sample → state re-checked, counts with their window, a mechanism dated by the build and by the BRANCH of the process it was read on, a negative naming the places looked and a store's retention window, «this step costs nothing» only off EVERY past record of that step's kind · contract values are fact, the composition of the interface is a hypothesis → confirm by looking · a field-name oracle → a hypothesis, never the primary · a minified excerpt → the fragment, never its meaning, and a LOWER bound on what the product does · a literal's count compared across two builds → each match with its surrounding text, a count is no verdict on the fix · a VALUE read off the bundle (a page size, a limit, a timeout) → the product's only inside its own code, a bundled library's default otherwise — written as a hypothesis · an identifier scheme → a convention; the object's own id field is the address · a client query document → names only, types unknown, never «can be relied on»
 
 **A retest round** — the template's «Retest» section, filled in
 
-- the build's fingerprint → an item of the brief, taken first, last and after any anomaly; a negative («development must confirm the fix is in the build») is a full result, and acceptance requires the version the run exercised; «nothing has changed» is a claim it cannot establish — one behavioural probe of the previous round's sharpest finding does, before any measurement is inherited
+- the build's fingerprint → an item of the brief, taken first, last, after any anomaly and as a stop condition in the gate of every irreversible press, and printed beside every answer where the answer or the process it starts names its build; a negative («development must confirm the fix is in the build») is a full result, and acceptance requires the version the run exercised; «nothing has changed» is a claim it cannot establish — one behavioural probe of the previous round's sharpest finding does, before any measurement is inherited · the fingerprint CHANGES mid-round → the two served artifacts diffed for the components the round measures and the halves of each finding's mechanism that the swapped layer carries: unchanged → the earlier verdicts stand and the report says on which build each was taken; changed → those scenarios are measured again
 - a round resuming after a calendar wait → read the OBJECT and its last-modified first, never the process's history; sweep the whole waiting interval · what it reuses (helpers, series logs) → saved into the session folder by the seeding round and named by that path, never the scratch directory · a moment known in advance → the round launched at it by the harness's scheduler, the series keyed to absolute times
+- a mutating script of an earlier round handed to a retest → read before the brief calls it ready: one-time ids replaced, targets that round deleted swapped, relative paths and state it borrows from sibling scripts resolved, its restore step placed right after its last mutation
 - a retest → check that the observation path itself is still alive, and rest the verdict on the final artifact, never an intermediate UI state
-- the finding is about the client's reaction → retest on substituted responses, the real refusal once as the control, not on expendables; a substituted success carries the real response's shape (the ids the contract returns), never `{}`
-- the retest verdict → scoped to what the FIX was asked to do, quoted verbatim; a defect beyond that scope is a new finding with its own id; a fix whose own CONDITION leaves out part of the inputs the finding named is partial — the finding stays open, narrowed, under its id; a fix that RAISES a bound (a list's limit, a polling window) is such a condition, and the plan never pre-acquits what lies past the new bound by today's data
+- the finding is about the client's reaction → retest on substituted responses, the real refusal once as the control, not on expendables; a substituted success carries the real response's shape (its ids included), never `{}` · a body the BRIEF writes → its values only; the shape (type markers, fragment fields) is taken from the client's own intercepted operation at run time · the substitution must outlast the client's retries → it ends by a clock or a switch the executor flips, never after N reads counted off the bundle
+- the retest verdict → scoped to what the FIX was asked to do, quoted verbatim; a defect beyond that scope is a new finding with its own id; a fix whose own CONDITION leaves out part of the inputs the finding named is partial — the finding stays open, narrowed, under its id; a fix that RAISES a bound (a list's limit, a polling window) is such a condition, and the plan never pre-acquits what lies past the new bound by today's data · a finding that offered several ways out («A, or B») → any one of them, done and removing the finding's harm, closes it, and the brief's retest row quotes them all; what the undone one would have added goes to the analyst's questions, never into the finding's `partial` (the requirement's own row is judged separately)
 - a previous finding quoted into the brief → say whether each value is a raw enum or a caption on screen; a control the fix RENAMES or merges (a filter option, a status caption) → the previous round's raw request value per option goes into the retest table · a retest row's finding text → copied from the finding's own record (the registry row, the report it was filed in), never from a plan's one-line gloss
 - what recon says is fixed → write out «what remains» too; it comes back as a separate finding, not a doubt
 - the surfaces the round will look at → the findings already filed against them, this task's and the neighbours', named with their ids · a finding that decides a scenario's outcome → in that scenario's «Expected effect» cell, beside the requirement's expectation, with its last measured actual
@@ -78,17 +81,19 @@ is in `templates/2-manual-task.md`.
 **While the executor is running**
 
 - any message to a working executor → dates the state («as of HH:MM, verify and work from the actual state»), never asserts it; a PAUSE the user asks for → the executor closes live operations first or lists each with its timer end; a relayed pause answer carries its written clock time; past the pause's deadline it says so; a dropped scenario keeps its evidence · a user ACTION in the environment mid-round (connects, closes, switches, reports a wall) → a dated addendum quoting the user, then stop and relaunch from the result
-- your own check during the round needs a login → an account the executor is not working under; where only that account serves, the executor is told first and the re-entry counted in its link budget
-- **The observation channel** — no finding rests on an observation taken while the channel was degraded; it is a candidate, re-measured once the channel is healthy: a degraded channel (a background window, a throttled tab, a stale cache) → still produces output, and an automation tab is such a channel for the whole round, so the brief promises no width · an instrument → armed in the SAME call as the action, and exercised on your own object before an empty log means anything · a tool that reports success → read the state back, and «not covered, the tool does not work» instead of variants · a tool that BREAKS the channel → banned outright, not retried; a read-only round's guard → an in-page wrapper, never a route (cache off; `browser/<tool>.md`, «Network») · the health stamp → taken in the same call as the numbers it certifies; an expendable attempt under a dying session is packed the same way (only a mutation shape the classifier already passed this round; refused once, split from then on) · a shared resource → addressed by the id the tool handed you, never by a substring · the browser itself refuses the channel (repeated downloads) → the control and the capture at the source
+- another person may be working on the round's carriers → the brief sets a quiet window, not a stop: the log read before and after each block, N minutes of silence awaited, a ceiling on the wait, past it — own changes restored, then the stop; a block with a foreign write in it is repeated (the «Quiet window» slot)
+- your own check during the round needs a login → an account the executor is not working under; where only that account serves, the executor is told first and the re-entry counted in its link budget · your own WRITE during the round sends from a key → a key the brief does not give the executor; a key both must use → named in the brief as shared, each send preceded by «pending nonce = latest»
+- **The observation channel** — no finding rests on an observation taken while the channel was degraded; it is a candidate, re-measured once the channel is healthy: a degraded channel (a background window, a throttled tab, a stale cache) → still produces output, and an automation tab is such a channel for the whole round, so the brief promises no width · an instrument → armed in the SAME call as the action, and exercised on your own object before an empty log means anything · «no such log line», «no such letter» → counts only if the same query over the same window finds a neighbour · a tool that reports success → read the state back, and «not covered, the tool does not work» instead of variants · a tool that BREAKS the channel → banned outright, not retried; a read-only round's guard → an in-page wrapper, never a route (cache off; `browser/<tool>.md`, «Network») · the health stamp → taken in the same call as the numbers it certifies; an expendable attempt under a dying session is packed the same way (only a mutation shape the classifier already passed this round; refused once, split from then on) · a shared resource → addressed by the id the tool handed you, never by a substring · the browser itself refuses the channel (repeated downloads) → the control and the capture at the source
 - a dead READ channel plus an irreversible action → the carrier is preserved, not spent: the action is deferred with the object, its state and the recipe recorded
 - the tooling fails, not the product → «N attempts at an interval, then escalate» written in the brief, the thresholds from the profile
 - the blocker can only be removed by the user acting in their own environment → after two failed detours, one phrase naming what exactly to do and what you will do next
-- **Your own harness refuses a call** — the classifier judges the SHAPE of a call, not its purpose, and is not deterministic; a refusal is sorted before anything is asked: an external instrument the round rests on (a request sink, a tunnel) → opened at preflight, the user asked before slicing, the half that passes measured and handed over dated, the instrument configured by its own interface rather than by script · a refused mutation → moving value is a human click every time; a write into foreign data is repeated once by the manager in its own session after the user's permission, paired with a control, never re-fired · a harmless call refused for its wording → reworded (roles, neutral ids, one mutation per call); a refused MUTATION is never reworded; a refusal naming an allow-list is checked against the list re-read from the file, not from memory · the classifier is sticky → switch the tool and pause, budget ~15 calls · a login refused after passing → the «Identity fallback» slot, an irreversible step waits for the switch; the first fallback is the manager's own session («LOGIN NEEDED»), the user only after that · the refusals that remain → planned around: facts never packed with a refused action, an independent channel per browser step, a refusal told from «could not reach a verdict»
+- **Your own harness refuses a call** — the classifier judges the SHAPE of a call, not its purpose, and is not deterministic; a refusal is sorted before anything is asked: an external instrument the round rests on (a request sink, a tunnel) → opened at preflight, the user asked before slicing, the half that passes measured and handed over dated, the instrument configured by its own interface rather than by script · a refused mutation → moving value the harness refused is a human click; a write into foreign data is repeated once by the manager in its own session after the user's permission, paired with a control, never re-fired · a harmless call refused for its wording → reworded (roles, neutral ids, one mutation per call); a refused MUTATION is never reworded; a refusal naming an allow-list is checked against the list re-read from the file, not from memory · the classifier is sticky → switch the tool and pause, budget ~15 calls · a login refused after passing → the «Identity fallback» slot, an irreversible step waits for the switch; the first fallback is the manager's own session («LOGIN NEEDED»), the user only after that · the refusals that remain → planned around: facts never packed with a refused action, an independent channel per browser step, a refusal told from «could not reach a verdict»
 - **The executor stopped** — the restart depends on WHY: an infrastructure error → resume it with a message saying what is accepted and what remains; not resumable (a spent quota, another harness) → handled as a kill, then a new launch with an addendum: accepted, redone in full, restored by you · killed by the user → a new launch that reads the existing result and continues · killed by you with the environment touched, or its test run died from outside (sleep, a background limit) → the cleanup is yours: global settings restored from the run log, every set-up line with no matching cleanup line, confirmed by reading · waiting on a background run → a checkpoint, not a failure: wait on the log yourself and resume with the verdict
 
 **Accepting the result**
 
-- before reading a single verdict → `check_session.py` lists every scenario of the brief no heading names; a step with no section is evidence that is not in the file, sent back at once while the executor's context is alive
+- before reading a single verdict → `check_session.py` lists every scenario of the brief no heading names; a step with no section is evidence that is not in the file, sent back at once while the executor's context is alive · a filed finding the brief named and the result never does → the same: not accepted until it has its line — reproduces / fixed / not looked at
+- what the manager measures at acceptance (an extra read, a probe, a look into the served client) → a dated section of the result file before the report cites it
 - your own tooling refuses the re-verification of a cancellation → every independent READ that constrains the claim, the executor's evidence kept as theirs, and the split written in the report in one sentence
 - the round's result CANCELS an already-published fact → re-verify it by your own observation before editing any artifact, then grep the other artifacts for the same claim
 - the CLASS of a finding (the id prefix that routes it to a layer) → assigned at acceptance against the profile's convention; a reassigned number is burned
@@ -100,7 +105,7 @@ is in `templates/2-manual-task.md`.
 - no sign the fix was deployed at all → file the findings, frame the report by the deploy question, mark the block as the state as of <date>; an unchanged journal vocabulary proves nothing by itself; and the converse — a behaviour the executor saw for the FIRST time → no sign of delivery unless an earlier round reached its condition: «first observed», dated only by a release note that names it
 - the result's open questions → checked against the executor's OWN earlier text (`check_session.py` lists the lines that ask; deferrals by eye), not only the brief
 - an observation about an environment INCIDENT → dated to the minute and re-checked with one request before the report
-- an orchestrator step reported COMPLETED → a fact about the backend, not the product's state: the verdict rests on the product's own read, each store checked separately; a derived store's gap equal to the operations still in flight is compared again once they settle, never filed as a divergence
+- an orchestrator step reported COMPLETED → a fact about the backend, not the product's state: the verdict rests on the product's own read, each store checked separately; a derived store's gap equal to the operations still in flight is compared again once they settle, never filed as a divergence · «the third party did it» (a check, a payment, a delivery) → the verdict rests on the status inside its answer, never on the accepted call, a callback's arrival or the product's own «completed»
 - the numbers in the case → reconciled against the numbers in the measurements
 - a screenshot cited as a finding's evidence → opened and looked at before the id is assigned: it shows the claimed state, both sides of a comparison where the finding is one; a picture that shows the after-state, or one side only, goes back to the executor while its tab is alive
 - before the findings are locked → search the tracker again by the OPERATION's name and the REQUIREMENT's subject, read what the entry found CLAIMS, and search what the round left UNCOVERED the same way
@@ -153,6 +158,26 @@ is what preflight does, and learns, before the brief is written.
   every time a manager's message carries. Precedent: a brief dated its entry state three hours ahead under a «UTC» label; the executor
   caught it only by comparing the session's own creation time with the shell clock.
 
+  *And the instance is chosen free of another LIVE round, not merely logged in.* Rounds of one project run in parallel on the same
+  machine, and a browser instance (a profile) is one cookie jar: a re-login by either round ends the other's session, a navigation in a
+  shared tab group moves the other's tab. Before naming the instance, list the tool's sessions (Playwriter: `session list`, the group
+  column) and take the instance where no other round of the project has a live group, the alternative instance logged in from the
+  scripted carrier if need be. Where both rounds act under one account, they share the product's rate limit whatever the instance — the
+  brief widens the pause between reads and asks for a retry on the limit's refusal. Precedent: a preflight pinned the instance where a
+  neighbouring round of the same project was mid-run, because the session there was already alive; the user moved the executor to the
+  other instance, and the round still met the shared account's rate limit four times.
+
+  *And the single sign-on session inside the instance is nobody's in particular.* Every app behind one identity provider shares the
+  provider's session cookie in that profile, so it belongs to whoever signed in LAST to any of them — another project's agent included.
+  An app whose sign-in request does not force a prompt (no `prompt=login` in it) signs in through that session without a form, as its owner:
+  the probe «does the entry work» replaces the user's own session in the app with a stranger's, and inside a round the same navigation
+  re-signs the victim of a session test as somebody else, masking the very defect. So a sign-in entry of that kind is not navigated to in a
+  shared instance — neither by the manager's preflight nor by the executor; the identity the round needs is carried in by cookie
+  transfer from a scripted sign-in, the provider's session cookie included where the scenario needs the round's own provider session,
+  and the brief forbids the navigation for the round's duration. Precedent: a preflight probe of the sign-in entry came back as another
+  project's QA account (`403`) and knocked the user's account out of the app in their profile; the scripted carrier put it back a minute
+  later.
+
 - **An edit you make to a project config file in the same session does not reliably reach the executor's context — the values go
   into the brief («Values the round depends on»).** The executor is handed its own snapshot of the file at launch, and a snapshot from the
   session's cache can predate an edit made minutes earlier: it reads the old copy, concludes the precondition is missing and escalates a
@@ -201,7 +226,9 @@ is what preflight does, and learns, before the brief is written.
   session is alive. The navigation goes to the application's own entry page, loaded and off the sign-in page: its load may renew the
   session (a silent identity-provider redirect, a refresh on boot), while a static resource of the host reads only the stored token. A
   false «dead» costs the user a re-login they did not need, or a wait on one they already made. So every re-check, and above all the one
-  before telling the user «still dead», is a new tab → the entry page → the call. Precedent: a manager probed once from a new tab, got
+  before telling the user «still dead», is a new tab → the entry page → the call — read for WHO where the instance's single sign-on
+  session is shared, since that redirect then signs in as its owner («the single sign-on session inside the instance»): another
+  identity's answer is a «dead» too, and the round's own identity goes in by cookie transfer. Precedent: a manager probed once from a new tab, got
   `401`, asked for a re-login and then re-checked four times over forty minutes from that same tab, reporting «still dead» each time; the
   user answered that the session was there, and a new tab in the same profile answered `200` at once. Another preflight probed fresh
   tabs on the host's icon file, got `401` twice and blocked the round, while opening the main page showed the session alive.
@@ -240,6 +267,16 @@ is what preflight does, and learns, before the brief is written.
   filter's field «present in the record of each»; on one of them it was an empty string on every record — the only finding of the round —
   and the executor lost a pass rebuilding its reference data from another endpoint.
 
+- **Where the product ROUTES the round's operations — a selection rule picking among candidates — the recon lists the candidates, not
+  only the round's own.** A shared environment gains candidates between sessions: another team's fixture created this morning matches
+  the round's parameters as well as the prepared one, takes a share of the traffic, and the round's abandoned operations then count
+  against that object's own protections — a threshold of unfinished operations that switches it off, a quota. The listing is one query
+  filtered by the round's parameters (range, method, role), each row with its creation date. A foreign candidate is either routed around
+  (parameters only the round's own candidate matches) or budgeted in the brief — what the round's traffic may do to it, and whose it is,
+  so a side effect is reported to its owner instead of being found by them. Precedent: a candidate created by a developer the same
+  morning took three of the round's operations, a control among them, and was switched off by its own protection on the fifth
+  unfinished one — three of them the round's.
+
 - **the user usually has several browser profiles, and they differ not only in sessions but in network egress — when access is refused,
   check first whether it is the right profile, not the environment.** The symptom: the environment answers with the same error (403/timeout)
   on **all** of its hosts, including the login page and the open services, and does so even for a request without cookies; from the shell
@@ -248,7 +285,14 @@ is what preflight does, and learns, before the brief is written.
   IP from the tab against the one from the shell, and the cure is picking another profile. **Which profiles are the working ones and what
   their ids are is a question you ask the user ONCE, after which it goes into the project profile and into the executor's brief**: otherwise
   every subsequent round loses the same half hour. Precedent: half an hour spent diagnosing «the environment has been closed off» — with a
-  live environment and the correct account;
+  live environment and the correct account.
+
+  *And an address the round WRITES — a key's allowed networks, an allow-list entry — is measured as the environment records the
+  caller*, from a row of its own: the client address it logged at your sign-in, an audit or workflow input. A public IP echo answers for
+  whatever route reaches the echo, and a split tunnel sends the environment's hosts one way and the rest of the internet another; a value
+  carried over from an earlier round is stale the moment the host's address changes. Precedent: a key issued for the address an echo
+  service reported was refused as «invalid signature» on every call — the gateway saw the tunnel's exit — and the round spent a permanent
+  key and a pause before the sign-in record gave the right address.
 
 - **A browser-native auth dialog (HTTP basic auth in front of the environment) is invisible to the browser extension, and no number of
   navigations gets past it — ask the user for the entry at the first symptom.** Each of these is sufficient on its own: a page script fails
@@ -317,12 +361,18 @@ is what preflight does, and learns, before the brief is written.
   budget; the transient term — a budget of «2 + 1 spare» came out at exactly zero, and had the last expendable burned on a browser-extension
   transient, the last scenario would have gone uncovered; the restoration — a budget of six status changes closed at exactly six only
   because the last negative probe happened to return the fixture to a sensible value on its way.
-  *And where the unit is a PAID call to a third party,* it is counted by the request the sender's own log shows going out, by sender
+  *And where the unit is a PAID call to a third party,* only the calls on the round's own objects count (others share the environment), and it is counted by the request the sender's own log shows going out, by sender
   and path (the host is configuration), and the stop rule is keyed to that request: the product may answer in the vendor's name without
   calling it, and a counter read off its recorded result counts calls never made. Nor is one action one call: the product retries on any
   failure, an unparsed answer included, and a cheap input hides a real one's cost — reserve the worst case before each step, cheap repeats
-  first. Precedent: a stop rule fired on a refusal the product wrote itself; on a retest one real input got an unparsed answer, the
-  product retried it, and the action cost five calls.
+  first — unless the supplier's own remaining quota is unreadable: then by importance (`planning.md`, «A scenario sensitive to COST»,
+  its rider on an outside supplier). Precedent: a stop rule fired on a refusal the product wrote itself; on a retest one real input got
+  an unparsed answer, the product retried it, and the action cost five calls.
+  *And where a scenario is expected to cost NOTHING of the budget* — the requirement is precisely that nothing is sent — the slot names
+  it with its reserve («0 expected, 1 reserved»), and the stop rule says whether it runs after the budget is spent: an executor holding
+  «budget spent → no more of these actions» and «reserve one per action» skips it, and the requirement goes uncovered. Precedent: the
+  last scenario of a round tested that one client's actions are NOT sent to the paid service; the budget had closed one scenario
+  earlier, and the executor read the stop rule as covering it.
 
 - **On a round about APPEARANCE, «may the executor resize the window and take the focus» is a load-bearing condition of the whole round
   — the «Window and focus» slot, settled with the user at preflight, before the scenarios are sliced.** The user shares the environment the
@@ -367,6 +417,11 @@ is what preflight does, and learns, before the brief is written.
   defect — the brief states supply ≥ N × (callers − 1) + 1. Precedent: a retest brief sized a two-caller burst at three units while
   each caller reserved up to three; the executor resized the pool before running it.
 
+  *And an expectation that names a NEIGHBOUR — «the next row», «the row before the removed one» — holds only where the carrier and
+  the rows beside it all differ in the list's sort key.* Rows tied on it have no fixed order: the server may return them differently after a change or for another page
+  size, and a correct step then reads as a wrong one. Pick a carrier with distinct keys on both sides, or re-read the list after the
+  change and compare with that. Precedent: a retest expected the former second row, got the former first; three rows shared one creation time and had swapped.
+
   *And a carrier the round reaches through a form's PICKER is a fixture only where that picker finds it.* A select that loads the first
   N records and searches them on the client hides every record past N, while the API that named the carrier sees them all; and a
   shared environment's population grows between rounds — automated runs create records — so a carrier inside the limit at one
@@ -398,6 +453,12 @@ is what preflight does, and learns, before the brief is written.
   brief closed a fixture that kept intercepting other runs' operations with the status value a test helper used; the build rejected
   that value, the knowledge base already recorded the one that worked, and the fixture stayed armed until the manager closed it.
 
+- **A carrier edited substep by substep keeps each edit until something writes over it.** A helper that fills the fields it was not given
+  from the CURRENT record carries the previous substep's change into the next one, and a write the server refused leaves the old state
+  to be read as the new one; either way the verdict belongs to a combination nobody planned. Precedent: a brief's helper would have
+  tested a changed second field on top of a changed first one, and a letter-case probe on top of a swap — both false mismatches; the
+  brief's reviewer caught it before the launch.
+
 - **A write the product counts as harmless — a report request, an export, a log entry — is still a mutation when an automated run on
   the same environment reads «the newest record of that kind».** A suite that waits for «its» report by taking the top row of the list
   filtered by type and time cannot tell the round's record from its own: the round silently feeds it a foreign file, or takes the single
@@ -422,6 +483,10 @@ is what preflight does, and learns, before the brief is written.
   by <step>», with what the failure left behind) and the ones that do not depend on it and run anyway. Precedent: a submission to an
   external party failed, the brief described the next step only as «wait for the reviewer», and the executor spent part of the round
   working out that two later scenarios did not depend on it; a third went unrun.
+
+  *And a condition a later step waits on says what it protects from, and the move when the earlier step returned nothing.* «Only if B
+  returned the same id» covers same and different, not «B sent nothing»; the reason beside it (a new record would spend the budget) also
+  settles an outcome nobody listed. Precedent: «B sent nothing» came up while a shared setting stood changed, and the executor had to stop and ask the manager.
 
 - **with `test-cases: upfront`, the brief carries the analyst's case ids and the verdict on the requirements**. The right to edit is decided
   by the case's own line, not by the session as a whole: an expected result whose source is `spec` is untouchable — a mismatch with it is a
@@ -495,7 +560,9 @@ is what preflight does, and learns, before the brief is written.
   verified by you, not «take one from the knowledge base».** Refusals of the kind «this email / account / document already belongs to
   another party» cannot be provoked with an invented value, and the real one usually lives in a contour the executor is not logged into
   at that moment; a pointer costs a wasted search or a role switch, and mid-run a switch can cost a whole login cycle. Where you cannot
-  get one, say where to look AND say to collect it during the snapshot pass in the other contour, before the run leaves it. Precedent:
+  get one, say where to look AND say to collect it during the snapshot pass in the other contour, before the run leaves it. And
+  the refusal may not come: the value is chosen so that its acceptance would be harmless and undoable without its owner (`planning.md`,
+  «Borrowing an object that already HAS the precondition», its rider). Precedent:
   «take another tenant's account from the knowledge base» — it was not there, and the executor was saved only by having taken the
   snapshot under the other role first.
 
@@ -521,12 +588,15 @@ is what preflight does, and learns, before the brief is written.
   accounts with different roles: «the client's account» pointed at the administrator, who is refused that operation; only the profile's
   repeated warning saved the round.
 
-  *And the role in each mutating row is read off that operation's own permission list, not off the role's name.* «The operator
-  handles the day-to-day settings» reads true and is not a fact: the server's guard decides, per operation, and the knowledge base or the
+  *And the role in each mutating row — and in each row on a screen gated by a permission of its own, reads included — is read off that
+  permission list, not off the role's name or the round's default identity.* A read is not exempt: a screen whose route checks its own
+  permission shows the wrong role «access denied», and the scenario returns uncovered. «The operator
+  handles the day-to-day settings» reads true and is not a fact: the server's guard decides, per operation or screen, and the knowledge base or the
   refusal text of the target operation aimed at a non-existent id at preflight names its list (`allowed: [...]`; the probe's conditions
   are `planning.md`'s «Is the permissions fix on the environment at all»). A row whose role the guard refuses yields a refusal by role, not the
-  target check. Precedent: three rows of one brief named a role the guard refuses — the knowledge base held all three lists — and
-  the round's key probe moved to a later phase.
+  target check. Precedent: twice the knowledge base held the list and the brief went by the name — three mutating rows named a role the
+  guard refuses, and the round's key probe moved to a later phase; then a read-only round put a reporting screen under the most
+  privileged role, which the list refused, and paid two addenda to cover it.
 
   *And the identity itself is proven alive at preflight, one sign-in per role the plan's steps use — not only the round's main one.* A
   handle copied from the environment snapshot is a hypothesis: after a data wipe, or with a credential the fixture's owner set
@@ -569,8 +639,17 @@ is what preflight does, and learns, before the brief is written.
   the executor finished preparing is partly spent before the request is even read. Precedent: a window counted from the switch-off
   expired while the manager's own ninety-second seed was still running.
 
-  *And a step that resumes on a user action the system itself records* (a signature, a confirmation) is continued by a watcher on that
-  record, not by the relayed answer: the answer can arrive hours late, after the session and the page handles have died.
+  *And the clock is the executor's, never the manager's alone*: a background alarm, armed just before its turn ends on the request and
+  set to the deadline minus the time its own restore takes; on firing, the executor restores the setting whether or not the answer came.
+  A brief that hands the clock to the manager alone fails silently: the manager wakes only on a message, and a user who does not answer
+  sends none. Precedent: the brief made the manager close a shared window after thirty silent minutes; the user never answered, nothing woke the manager,
+  and the window stood thirteen minutes past its sanction until the executor's own unrelated watcher ran out — the next window, with
+  the alarm armed at the request, closed on time.
+
+  *And a step that resumes on a user action the system itself records* (a signature, a confirmation, a code typed into the page) is
+  continued by a watcher on that record — the step's own RESPONSE, its path read off the bundle, not guessed — never by the relayed
+  answer («Done»): the answer can arrive hours late, after the session and the page handles have died. Precedent: a wait on «Done»
+  expired, the form unsent.
 
 - **A UI round on a task that links a design carries the comparison with that design in the brief.** The design is one of the three sources
   a screen is judged by (`report.md`, «The design has no such screen»), and the only one that can turn a visual «defect» into a choice
@@ -662,20 +741,37 @@ each one cost.
 
 - **WHO PRESSES an irreversible step?** A step the user sanctioned in chat that cannot be undone — a permanent record, a non-deletable
   artifact — is decided at slicing as the user's click or the manager's own call, never left to the executor. Seeing the sanction
-  only as the manager's words, the executor stops at the button on its own judgment — a relay round trip the plan never priced. Say who presses in the sanction question itself («you will press it, N times» — or «I will make the
+  only as the manager's words, the executor stops at the button on its own judgment — a relay round trip the plan never priced. Where «Permissions» says `irreversible: do`, there is no question: the manager presses, or whoever the row names. Otherwise say who presses in the sanction question itself («you will press it, N times» — or «I will make the
   call») and prepare the pause from the start. Precedent: an executor with a chat sanction for two permanent records stopped at the
   button for the user's click.
 
   *And where the manager presses several,* the executor hands them over as ONE ordered package — each a complete command with its own
   gate (identity, object state) and a latch that aborts a second run — rehearsed first (below), read once, run in order: relays eat a short session, the latch
-  makes a re-run harmless (a press: `browser/playwriter.md`, «Another actor's tab»). Precedent: six irreversible steps went in two
-  packages, each run in a minute.
+  makes a re-run harmless (a press: `browser/playwriter.md`, «Another actor's tab»); over an API the gates ship as one read-only script
+  the manager runs as is, printing GATE OPEN or GATE CLOSED. Precedent: irreversible steps packaged this way ran in a minute a package
+  through the browser, and in seconds over an API with the gate script — three packages inside a ten-minute window.
+
+  *And the gate carries the PERMISSION, not only the object's state*: each condition in the user's words (which objects, on which outcome,
+  how many) is a line that stops the script, the outcome the permission left out included; a printed warning is no stop. Precedent: a
+  script allowed to press «unless the check returned X» stopped on a different outcome and would have pressed on X, and past the paid cap
+  it printed a warning and went on; the brief's reviewer caught both before the run.
+
+  *And where the step uses up the CARRIER of a later measurement,* the gate also reads whether that measurement can still happen
+  (the rule: «When the channel that would READ the result is dead», below, checked at the press): the control passed a moment ago,
+  the previous half has its result, the budget is not spent. The latch is per press: an interrupted
+  series goes on from its first unsent press, never repeating one sent, so its gate accepts the half-done state too. Precedent: a script
+  checked only the object's state and would have spent the only carrier with the control dead; the brief's reviewer caught it before the run.
 
   *And where a packaged step CREATES a record,* its outcome is classed by the id the RESPONSE returns — new, ours already, another's,
   none — and an undeclared class stops the package; the latch is a delta from the baseline, never «no record with this address»,
   which a taken-address probe trips before running. Precedent: an invite to an inactive employee returned «success» with that
   record's own id and stopped a package classing by a registry count; two later «successes» named no record: phantoms only the backend
   log showed.
+
+  *And the latch closes BEFORE the request leaves*: a marker written on success stays open after a timeout, though the request may have
+  run, and the re-run creates a second record. A closed marker with no answer → the delta from the baseline is read before anything is
+  sent again. Precedent: a submit script set its marker only on success; the brief's reviewer caught that a timeout would have allowed a
+  second paid record.
 
   *And where the step the manager presses is one the PAGE under test takes itself* (a signed request its button sends, a callback its flow
   awaits), the press still goes through the page: the executor holds the page's own request, the manager sends it, the page gets the
@@ -715,6 +811,12 @@ each one cost.
   from an adjacent component. Precedent: a round proved the rounding on a value it crafted and had to leave the grouping unproven, purely
   because the brief capped mutations per round rather than per property.
 
+  *And a paid unit that can move no verdict is not asked for.* Before the price is put to the user, each unit is written beside the verdict
+  only it can move: a carrier that differs from an already planned free one in TWO conditions at once proves neither
+  (the pair rule: `planning.md`, «The main run and its control»). Precedent: a permission was obtained for a paid check whose carrier
+  differed from the free one in two fields at once, so no verdict hung on it; the plan's reviewer dropped the unit after the user had
+  already answered.
+
 - **What if the probe is ACCEPTED and starts something that runs on?** A negative that unexpectedly succeeds often leaves something alive
   instead of a record to cancel, and the executor then decides alone whether to stop shared infrastructure. The process is also the
   finding's best evidence. Precedent: a replayed registration was accepted with no request behind it and started a process retrying its
@@ -731,6 +833,24 @@ each one cost.
   its last gate threw on that step's request builder after two steps had reached the server; which had landed was recovered from the
   access log.
 
+  *And where a step fills a FORM*, its required fields are read with every switch in the position the press will have: a switch turned
+  on can make new fields required. Precedent: a package that set a flag on a record did not save — the flag made three more fields
+  required, and the rehearsal, ended with «Cancel», had not shown it.
+
+  *And where a gate re-checks state BETWEEN steps*, a rehearsal of each step alone never runs the gate in the state it will meet: after
+  a successful step one, its own record is already there. The rehearsal runs the gate once against a registry with step one's result
+  substituted in, or on two inert targets in sequence; a gate written as a per-step delta from the baseline (the packaged-CREATE rider
+  above) does not trip on it. Precedent: a package of creates whose gate demanded that none of the stage's
+  records exist stopped itself after the first create — on the record it had just made; the rest went as a second stage.
+
+  *And where the burst's branch rests on a value a THIRD PARTY assigns at run time* — a grade, a score, a review outcome that can
+  forbid the very action the branch needs — the gate reads that value after it is assigned and before the first paid press, and a
+  forbidding value aborts the attempt: the carrier is withdrawn by its free reverse and a fresh one taken, and the budget holds one unit
+  in reserve for exactly that draw (how often the value forbids here is counted before the price: `planning.md`, «A scenario already
+  blocked by a SANCTION», its third-party rider). Precedent: a race «our side first» drew the one grade at which only the other
+  side may act; our side's call was swallowed, no race took place, and the reserve had been spent on another scenario, so
+  the branch went uncovered.
+
 - **WHAT exactly goes out — the body, field by field.** «A non-existent id» reads as harmless, but the product decides which check sees
   it first: one field may reach a validation that refuses at once, another a lookup that fails with a server error and pages the people
   on call, on every call — a made-up id is silent for the DATA (`planning.md`, «The order of the server-side checks»), not for the alerts.
@@ -743,12 +863,15 @@ each one cost.
   contract.* Precedent: a paid create had two renamed fields and lacked a newly required one; the executor's contract gate stopped it.
 
 - **WHICH object takes the mutation — is it free, and can it serve?** The sanction question names the objects by name, and the user
-  answers for those names: an object that turns out to be an autotest's anchor, another task's live fixture or empty of what the
-  probe consumes forces a swap after the answer, so the user sanctioned something never done. Both are settled before the question:
-  «not used by anything» by three cheap reads — the test code searched by the object's id and name, its own description field, the
-  environment snapshot — and «can serve» by one read of what it holds. A swap after the answer is a new question: the sanction
-  covered the old name. Precedent: sanctions went to an autotest's balance anchor, a developer's fixture and, in a later round, a
-  supplier with nothing in stock — each found out after the answer, the first two swapped onto objects the user never saw.
+  answers for those names: an object that turns out to be an autotest's anchor, another task's live fixture, empty of what the
+  probe consumes or in a state the client does not offer the action for forces a swap after the answer, so the user sanctioned
+  something never done. Both are settled before the question: «not used by anything» by three cheap reads — the test code searched
+  by the object's id and name, its own description field, the environment snapshot — and «can serve» by one read of what it holds
+  and, for an action the UI offers, by the client's condition for offering it (a menu item hidden by status) read in the served
+  bundle against the object's state; a mismatch puts a spare object into the same question. A swap after the answer is a new
+  question: the sanction covered the old name. Precedent: sanctions went to an autotest's balance anchor, a developer's fixture and,
+  in later rounds, a supplier with nothing in stock and an invited account the client offers blocking for only once it is
+  verified and active — each found out after the answer, the first two swapped onto objects the user never saw, the last row left uncovered.
 
 - **WHEN it runs — inside the scenario it serves.** The executor walks the run order; the sanctions block reads as permissions.
   Precedent: a price change left in the block ran after the resubmit it had to precede; its snapshot came out `partial`.
@@ -781,6 +904,11 @@ of the contract values beside it. The shapes below are the kinds; the table's le
   action decides: «no run of this process in its history» (kept days) read as «this build does not use it» cut from the brief
   the channel that would have shown the probe's failures in one read.
 
+  *And where the negative is «this step costs nothing»* — no paid check, no irreversible trace — it is read off every past record of
+  that step's kind, the list filtered by kind and its length equal to the total; a page of the newest records answers for the kinds that
+  happened to be on it, and no records of that kind at all leaves the price unknown, not zero. Precedent: twelve of fourteen records, all of another kind, were read as «this kind is never charged»; one of
+  the two unread was the charge, and the first submit broke the user's cap.
+
   *And where the mechanism was read off a process's history, it names the BRANCH that execution took, besides the build.* A history shows
   only the path that ran, so a fingerprint read off a success says nothing about the failure path a fix may live in. Precedent: a retest
   brief carried «on the current build the long timer is still started after the call», read off a request whose reconciliation
@@ -811,6 +939,12 @@ of the contract values beside it. The shapes below are the kinds; the table's le
   retest brief read an unchanged count of a placeholder marker as «the raw placeholder probably remains»; the matches were the localisation library's own code, the fixed strings used another placeholder form, and probes went to
   disproving the brief before the screen was measured.
 
+  *And where a VALUE is read off the bundle* — a page size, a limit, a timeout — it belongs to the product only when it sits in the
+  product's own code (its options object, its query variables, its locale); the same number inside a bundled library is that library's
+  default, which the product usually overrides at the call site. The brief writes it as a hypothesis with the excerpt, and the executor
+  reads the value the screen actually sends or shows. Precedent: a brief expected ten rows per page, taken from a table library's built-in
+  default found by grepping «pageSize»; the product passed fifteen, and the plan's expectation came back as a question to the analyst.
+
 - **An identifier SCHEME is a convention, and a rebuild is free to change it.** Read off every existing record it reads as a constant;
   the objects sampled are old, the object the executor creates is new, and «not found» then reads as the thing being absent. Precedent:
   the build deployed that morning had switched the scheme, the executor's lookup answered «not found», and for half a minute that looked
@@ -831,12 +965,26 @@ section states the rule.
 
 - **The build's fingerprint is an item of the brief — taken FIRST, repeated as the last action, and again after any anomaly.** Taken
   only at the end it is taken after the fact; at both ends the pair answers «did the environment change under us», and the third
-  reading is triggered by the event that makes the answer matter. A negative is a full result — build versions are opaque hashes, and
+  reading is triggered by the event that makes the answer matter. In the gate of an irreversible press it is compared, not only
+  printed: a build other than the one the rehearsal ran on stops the press until the two are diffed. A negative is a full result — build versions are opaque hashes, and
   «development must confirm the fix is in the build» beats silence, which lets the reader take as verified something never checked.
   Acceptance then requires the version the run actually exercised, or the verdict cannot be tied to a build and the next retest starts
   with archaeology. Precedent: a round took the fingerprint at both ends as instructed, and the redeploy that had wiped the environment mid-round surfaced
   only because the executor happened to re-read the deploy jobs after re-seeding; another retest had to reconstruct that the round
   before it had run on the previous bundle. How the same reading dates a retest's trigger is in `planning.md`, «Dating the build».
+
+  *And where the fingerprint CHANGES mid-round*, the scenarios already passed are neither silently inherited nor all re-run: the old and
+  the new artifact are diffed for exactly what the round measures (the components, classes and texts its scenarios read; the diff itself:
+  `planning.md`, «A shared environment gets deployed to mid-round»), and that diff decides — unchanged, the verdicts stand with their
+  build named in the report; changed, the scenarios that read it run again. A server's build, named only in its answers, leaves no
+  artifact to diff: the paragraph below holds there. The brief says so, or the executor has to choose alone. Precedent: a front-end was
+  rebuilt halfway through a read-only round; the executor diffed the bundles on its own initiative and asked in its retro whether that
+  was enough.
+
+  *And where an answer, or the process it starts, names the build that served it*, the request helper prints that build beside every
+  answer: a quiet redeploy shows no anomaly to trigger the third reading, while the print dates the switch to the call, and only the
+  calls before it are repeated. Precedent: a retest whose helper printed the worker's build after each call saw the switch at the third one and
+  repeated two.
 
 - **«Nothing has changed since the last round» is a claim about a fact, and the fingerprint does not establish it — one behavioural
   probe does.** The fingerprint answers «was the client rebuilt», never «did the server change»: a service is redeployed without
@@ -870,6 +1018,12 @@ section states the rule.
   three collection rounds spread over three days were each launched by a one-shot schedule minutes before their deadlines, and every
   resolution point landed inside its window.
 
+- **A mutating script that worked last round is not thereby ready for this one.** It carries that round's one-time request ids, a
+  relative path to its snapshot, functions another script had defined, a target that round deleted — so it creates nothing, or dies after
+  its mutations and before printing their evidence, and its restore step dies with it. Precedent: a brief called such scripts ready after
+  fixing only the folder's name in them; the brief's reviewer found spent ids, a delete of a row no longer there and a restore that would
+  have left a shared object switched on.
+
 - **On a retest, first check that the observation path itself is still alive, and rest the verdict on the final artifact rather than on
   an intermediate UI state.** A «symptom of the defect» goes stale together with the build: the symptom was «zero checkboxes ticked
   while storage is non-empty», and on the fixed build the dialog started closing by itself — a DOM snapshot taken during the closing
@@ -882,12 +1036,28 @@ section states the rule.
   expendables ran out and a stray live session turned up in the environment — emulation delivered a full verdict on two requirements
   where the real path was already unavailable.
 
-  *And a substituted SUCCESS carries the real response's shape — the ids the contract returns — not an empty body.* A client often
+  *And a substituted SUCCESS carries the real response's shape — its ids included — not an empty body.* A client often
   branches on a field of the success response (an id it then tracks), and `{}` is a different input that takes a different branch.
   The body is built by the rule of `browser-techniques.md`, «An irreversible mutation whose CLIENT reaction must be seen» — from the
-  response's own shape, here the contract's or a real one in the previous round's log, its ids replaced by inert ones. Precedent:
+  response's own shape: a real one from the previous round's log or, with none, the client's own intercepted operation, never the
+  contract alone (the rider below); its ids are replaced by inert ones. Precedent:
   a dry run substituted an empty success for a submit and saw the list re-read once; the real submit, whose response carried the new
   record's id, started a ten-second poll — the dry run had measured a branch the product never takes.
+
+  *And where the brief writes the substituted body itself, it gives the VALUES, never the shape.* A body assembled from introspection or
+  the contract lacks what only the client's own operation asks for — a cache's type markers, the fields of a fragment — and a client
+  with a normalised cache drops the object's fields without them: the screen renders raw dictionary keys and unrelated errors that read
+  as a defect. The executor builds the shape from the client's intercepted operation (`browser-techniques.md`, «Patch the response by
+  the SET OF FIELDS», its absent object) and the brief names only which values to set.
+  Precedent: a brief handed over a «nothing configured yet» body built from the type's introspection; the client's fragment needed the type
+  marker, the screen showed a raw translation key and an unrelated warning, and the attempt had to be voided and redone.
+
+  *And where the substitution has to outlast the client's own retries — «what does the screen show once it gives up» — it ends by time or
+  by a switch, not by a count.* The delays read off the bundle are what the code declares, not how often the page asks: several observers
+  retry at once. The executor logs the reads with their times first and lifts the substitution only after the final state is on the screen
+  (a refused mutation behind a click: `browser-techniques.md`, «An irreversible mutation whose CLIENT reaction must be seen»).
+  Precedent: a brief took four growing pauses from the bundle and substituted six reads; the page asked about three times a second for a
+  minute, the six were gone in two seconds, and the boundary had to be measured again another way.
 
 - **A retest verdict is passed on the scope of the FIX, not on the original wording of the finding — and a defect found beyond that
   scope is a new finding, not a live one.** Findings are written broadly («this role can be granted at all»), what the team accepted is
@@ -907,6 +1077,12 @@ section states the rule.
   the report reviewer pulled it back — the original finding had been closed as fixed while its own field still saved empty; a later
   retest repeated the slip on a status poll whose window was raised from about a minute to three, which the plan had pre-labelled a
   boundary and the draft report then listed as fixed.
+
+  *And where the finding itself offered the team a choice — «make A mandatory, or show the refusal» — the choice is the team's.* Any
+  offered way that is done, and removes the harm the finding names, closes it; a retest that also asks for the other way moves the goal
+  after the shot. A fix that is none of the offered ways is measured against the harm. The requirement's own row is judged separately and
+  may stay `partial`. Precedent: a brief split such a row into two halves, the executor returned «partial» by its letter although the
+  second offered way was done in full, and the manager had to re-rate it at acceptance.
 
 - **A previous finding quoted into the brief says whether each value is a RAW ENUM or a caption the user sees.** Findings mix the two
   freely, and the compression into a brief keeps whichever was shorter; the executor then meets a screen whose captions do not match the
@@ -938,7 +1114,8 @@ section states the rule.
   carrier.* A fix changes only the records produced after it; re-reading the old one after the deploy yields the same evidence as
   before, which reads as «not fixed» and is only «not re-written». One read of the old record at planning shows which case you are in,
   and the plan budgets the event itself — by whatever route the environment still allows, since the previous round's lever may be gone.
-  The old record stays in the report as a residue for the team (a migration or nothing), not as a regression. Precedent: a retest of a
+  The old record goes into the report as a gap of its own, not as a regression (`report.md`, «A task that fixes a known defect's
+  mechanism going forward»). Precedent: a retest of a
   leaked internal error in a stored failure text found the original row unchanged after the deploy; the fix held on the first failure
   produced after it, and the row stayed visible, raw, in the one console that prints the stored text as it is.
 
@@ -998,11 +1175,25 @@ section states the rule.
   *And where the USER acts in the environment mid-round*, the message is a dated addendum quoting the user; the executor stops
   and is relaunched from its result: steps written for the old state never run against the new one.
 
+- **Another person may be working on the round's carriers — the brief gives the executor a quiet window, not a stop.** A developer checks a build just deployed, and «occupied → return a
+  summary» in the brief costs a whole relaunch for an interruption of minutes. The window is a wait with a ceiling: before each
+  block the executor reads the log for foreign writes; one found → it waits for N minutes of silence and takes a fresh snapshot, and only
+  past the ceiling restores its own changes and stops. The log is read once more after the block: a foreign write inside it leaves the
+  result with two possible authors, so the block is repeated. Precedent: a developer's four-minute check ended a round before its first
+  scenario; relaunched with a five-minute window, the round ran all of them.
+
 - **The manager's own login during the round uses an account the executor is not working under.** A server that keeps one session per
   account, or rotates the refresh token on every login, ends the executor's session the moment the manager signs in as the same account:
   the executor meets a bare `401` and spends a rate-limited login link re-entering. Where only that account serves
   the check, the executor is told first and the re-entry is counted in its link budget. Precedent: a manager signed in to view one
   screen as the account the executor's scripted session used; the executor's refresh came back `401` mid-scenario.
+
+  *And the same holds for a SIGNING key when the manager writes to the environment in parallel* — a step only the manager can run (one
+  with the user's hands) sending transactions while an executor sends its own. Two senders on one key take the same per-key sequence number
+  (a nonce): one transaction replaces or stalls the other, and an executor's latch keyed on «nonce = expected» refuses its own send. The
+  brief names the keys that are the executor's alone and the manager signs with another; where only one key holds the role, the brief says
+  the key is shared and both sides check «pending nonce = latest» right before each send. Precedent: a manager sent two transactions from
+  the role's only key while the executor's round was sending from it too; the executor's gate waited both out and flagged the race in its retro.
 
 ### The observation channel
 
@@ -1011,6 +1202,11 @@ section states the rule.
 - **A degraded channel still produces output** — a window in the background, a minimized viewport, a throttled tab, a stale cache, a session in a reduced state. Structure comes back, sizes come back, elements are found, and yet controls report the wrong state, labels collapse, disabled and hover states are invisible, selections do not take. Everything about it invites a defect report, because the executor is looking at real output. Precedent: two defects were nearly filed from a background window — a control that «silently does nothing» and a field showing a count instead of a name; in the foreground both turned out to be correct behavior. **An automation tab is such a channel for the whole round**, and its viewport is neither the user's nor the next tab's — so the brief promises no width, and the executor works by `browser-techniques.md`, «The hidden tab».
 
 - **An instrument is armed in the SAME call as the action that produces the event.** Set up after the target screen is reached, an observer records the state *after* the transition, and the timing evidence can only be re-taken on another expendable; and one that wraps a global the application already captured — a constructor, a fetch, a timer held in a closure since bundle init — reports an empty log while the mechanism runs perfectly. So before writing «the product never does X» from an empty log, exercise the instrument on your own object and say in the result whether it caught it. Related trap: the first entry of a «record only changes» accumulator is always written, and it reads exactly like the moment of transition — never date anything by it. Precedent: a frame logger wrapped the constructor after page load and stayed empty through a fully working push channel; the executor's control socket was the only thing that stopped «the application opens no connections» from going into the report.
+
+- **An absence in a log or a mailbox is a fact only beside a presence.** Collectors lose whole windows, services do not log every call, a mail channel
+  shows only the latest letters: «no line» is not «no call», «no letter» is not «not sent». The same query over the same window must find something
+  it should — a neighbouring line, another letter of the round; nothing found → the channel was down, the verdict «not measured». Precedent: a log had a
+  ten-hour hole while the application kept writing.
 
 - **A tool that reports success has not necessarily done anything** — a resize, a click, a navigation, a cache reset: the harness reports what it dispatched, not what the page did. The line: «after a step that changes state through tooling, read back the state itself — the width, the DOM, the URL — and if it did not change, record "not covered, the tool does not work" instead of trying variants». Precedent: four window resizes all answered «successfully resized» while the viewport never moved, and the round lost the measurement it was sent to take.
 
@@ -1042,9 +1238,9 @@ section states the rule.
 
 - **An external instrument the round rests on — a public request sink, a mail catcher, a tunnel, a third-party sandbox — is opened at preflight, because the thing most likely to block it is your own harness, not the environment.** The instrument is alive and reachable, and the classifier refuses to navigate to it or to script writes against it, because a service whose whole purpose is to capture arbitrary requests looks exactly like exfiltration. Discovered by the executor mid-round, that costs the block twice over — they cannot lift the policy, and retrying changes nothing. Where preflight is refused, put it to the user **before slicing the plan**, as a choice with prices: allow this host, stand up a receiver they control, or drop the block to a later round. The refusal is rarely total — in one round reads and UI clicks passed while scripted `POST`/`PUT` to the same origin stayed blocked — so measure which half works and hand the executor that dated split, with the instruction to configure the instrument by its own interface rather than by script; the instrument's free-tier caps (retained requests, response options, lifetime) are measured in the same pass, since they size the scenarios. Precedent: a round whose main block was webhook delivery found the agreed receiver refused at preflight; one question to the user restored it, the scripted-writes half stayed blocked, and the brief carried both facts — the executor configured the receiver by clicking and closed sixteen requirements.
 
-- **A refused mutation is sorted before anything is asked: moving value, or writing into data that is not yours.** Classifiers pass configuration writes on the round's own objects and refuse the same operation carrying a valid value against a foreign one, because it could damage someone else's data. Moving value (creating, confirming or sending a payment) is a human click every time and no permission lifts it — plan it as one. A write into foreign or possibly damaged data IS lifted by the user's explicit permission: the executor records the refused call verbatim, the manager asks with the outcome and the residue described, and the identical call is repeated once — **by the manager, in the manager's own session**, where the user's words sit in context: a permission relayed to the executor in a message does not reach the executor's classifier, and the repeat is refused exactly like the first attempt. Pair it with the control the executor would have run (the same operation on the round's own object), so the refusal is attributable to the guard under test. The permission buys that one repeat, not a loop — refused again, it is recorded and reported, never re-fired, because the classifier's own noise can pass or refuse it either way. Precedent: a cross-tenant write probe was refused as a write into another tenant's object, in the executor's session both before and after the user's permission was forwarded; the manager ran the same call once in its own session — the server answered `access denied` — and a same-minute control on the fixture's own tenant succeeded, which proved the tenant isolation directly.
+- **A refused mutation is sorted before anything is asked: moving value, or writing into data that is not yours.** Classifiers pass configuration writes on the round's own objects and refuse the same operation carrying a valid value against a foreign one, because it could damage someone else's data. Moving value (creating, confirming or sending a payment) that the harness refuses is a human click — plan it as one wherever a past round of the project was refused; `irreversible: do` in the profile lets the manager send it without asking the user, and says nothing to the harness. A write into foreign or possibly damaged data IS lifted by the user's explicit permission: the executor records the refused call verbatim, the manager asks with the outcome and the residue described, and the identical call is repeated once — **by the manager, in the manager's own session**, where the user's words sit in context: a permission relayed to the executor in a message does not reach the executor's classifier, and the repeat is refused exactly like the first attempt. Pair it with the control the executor would have run (the same operation on the round's own object), so the refusal is attributable to the guard under test. The permission buys that one repeat, not a loop — refused again, it is recorded and reported, never re-fired, because the classifier's own noise can pass or refuse it either way. Precedent: a cross-tenant write probe was refused as a write into another tenant's object, in the executor's session both before and after the user's permission was forwarded; the manager ran the same call once in its own session — the server answered `access denied` — and a same-minute control on the fixture's own tenant succeeded, which proved the tenant isolation directly.
 
-- **The classifier reads the TEXT of a script, so a HARMLESS call can be refused for its wording — and only a harmless call is reworded.** A READ-ONLY script that names actions in its selectors or search strings («Confirm order») is refused as a write: find elements by role, class or index and compare the text in the answer. Placeholder UUIDs of zeros read as an attack on a real id: use neutral ones (`aaaaaaaa-bbbb-…`). Several DIFFERENT mutations packed into one call read as a batch attack and get the whole call refused, so different operations go one per call; a series of the SAME non-destructive mutation with varying payloads — a burst, an alias batch — passes. **A refused MUTATION is never reworded to get it through** — not assembled from variables, not split, not disguised — it is sorted by the entry above: moving value is a human click, a write into foreign data waits for the user's permission. Rewording a mutation until the classifier stops recognising it removes the one check that stands between the round and somebody else's data. A refusal that names an allow-list is checked against the allow-list re-read from the file, not from memory. Precedent: «the account is not on the allow-list» was escalated for half a round; the same call, reworded, went through.
+- **The classifier reads the TEXT of a script, so a HARMLESS call can be refused for its wording — and only a harmless call is reworded.** A READ-ONLY script that names actions in its selectors or search strings («Confirm order») is refused as a write: find elements by role, class or index and compare the text in the answer. Placeholder UUIDs of zeros read as an attack on a real id: use neutral ones (`aaaaaaaa-bbbb-…`). Several DIFFERENT mutations packed into one call read as a batch attack and get the whole call refused, so different operations go one per call; a series of the SAME non-destructive mutation with varying payloads — a burst, an alias batch — passes. **A refused MUTATION is never reworded to get it through** — not assembled from variables, not split, not disguised — it is sorted by the entry above: moving value the harness refused is a human click, a write into foreign data waits for the user's permission. Rewording a mutation until the classifier stops recognising it removes the one check that stands between the round and somebody else's data. A refusal that names an allow-list is checked against the allow-list re-read from the file, not from memory. Precedent: «the account is not on the allow-list» was escalated for half a round; the same call, reworded, went through.
 - **The classifier is sticky: after a refusal it refuses harmless reads in the same context for several calls.** Switch the tool (the page-text tool instead of a page script) and pause, rather than retrying the same read; budget for it — one round spent about fifteen calls this way.
 - **An identity switch that passed several times is not cleared for the next one — so the brief names the fallback for every switch, and an irreversible step waits until the switch it depends on has succeeded.** A login that goes through a local redirect, a callback page or a one-time link can be refused on any attempt, and the one refused is the one in front of the decisive step. The template's «Pause protocol» carries both as its «Identity fallback» slot, and an irreversible step that has to be observed under that identity is not performed until the identity is in place, so a refused login does not spend the fixture. Precedent: the sixth login of a round, through the same redirect as the first five, was refused; the executor held back the irreversible revocation it was to observe until the login was made by other hands.
   *And the first fallback is the MANAGER's own session, not the user's hands.* The refusal is the executor's classifier judging the executor's call, and the manager holds the same login tooling against the same browser profile, so the switch is requested by a marker («LOGIN NEEDED: <account>», the executor ending its turn), performed by the manager, and confirmed by the identity oracle before the executor resumes; the session's cookies are the profile's, so the executor's own tab picks the identity up. The user is asked only when the manager's attempt is refused too — a login relayed to the user costs their attention for a step the session can do itself, and the user notices. Precedent: a refused login relayed to the user came back «but you can log in yourself»; the manager's attempt passed, and four more switches went through the marker without the user.
@@ -1076,6 +1272,17 @@ section states the rule.
   missing sections from them, with no new mutations. Precedent: a result opened at its fifth step — a scripted mid-file insertion had cut
   everything after the first table — while its verdict tables referred to «step 1» and «step 4» throughout; the executor rebuilt the five
   sections from its scratch logs and the page's storage within the same session.
+
+  *And every filed finding the brief named gets its line: reproduces, fixed, or not looked at and why.* The brief names them because they
+  sit on the round's own surfaces (the entry on findings already filed, above); one the result passes over is a surface nobody opened, and
+  the round reads as complete. `check_session.py` names those the side-findings registry holds; one filed only in a session's report is read
+  off the brief by eye. «Not looked at» is an accepted answer — it becomes a «not covered» row or a
+  call while the executor is alive. Precedent: a brief named an old defect in the amounts of one record view, the result never mentioned
+  it, acceptance did not notice; the next round opened that view and found the same requirement broken there since before the first.
+
+- **What the manager measures at acceptance goes into the result file, as a dated section of its own, before the report cites it.** The
+  report's reviewer and the next round see the file, not the manager's console. Precedent: a finding's main risk rested on a read made at
+  acceptance and left in the console; the reviewer, rightly, returned it as unproven.
 
 - **When your own tooling refuses the re-verification of a cancellation, the boundary is published, not papered over.** The rule below
   obliges the manager to go and look themselves; sometimes the looking is precisely what the manager's own safety rules forbid — the
@@ -1153,6 +1360,12 @@ section states the rule.
   notification can announce a status the database never took — and a derived store legitimately differs from its source by the
   operations still in flight, so a gap equal to the pending ones is compared again once they settle, never filed as a divergence. Precedent: an activity that «marked the order failed» completed
   successfully while the status stayed unchanged; the finding went out as a Critical and one product read refuted it.
+
+  *And where the work belongs to a third party* (a check, a payment, a delivery), the product's own read is no proof either: it may
+  store «completed, nothing found» over a refusal. The party accepts the call first and reports the outcome later, so the verdict rests
+  on the status carried INSIDE its answer, read for each step where the work has several (the row it goes into: `report.md`, «the other
+  side changed state»). Precedent: a repeated external check was passed as real on an accepted call and a
+  callback that arrived; the callback said the check had been skipped, and four requirement rows changed at acceptance.
 
 - **reconcile the numbers in the case against the numbers in the measurements**: the executor writes the case's preconditions before
   finishing the measurement, and a draft value stays behind in the case. Precedent: «TTL ≈600 s» in the case against the ≈300 s measured in

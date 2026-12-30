@@ -17,4 +17,4 @@
 
 ## Out of scope
 
-<what we deliberately leave alone and why>
+<what we deliberately leave alone and why; a requirement of the task cut only for volume → the user's answer that dropped it, else it is a scenario above>

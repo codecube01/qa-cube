@@ -4,9 +4,9 @@
     check_session.py <sessions>/2026-09-14_acme-412-coupon/3-manual-result.md
     check_session.py <sessions>/2026-09-14_acme-412-coupon/          # the whole folder
     check_session.py --max-cell 850 --min-sections 3 <file> …
-    check_session.py --passport <sessions>/2026-09-14_acme-412-coupon/0-session.md   # the front block alone
+    check_session.py --passport <sessions>/2026-09-14_acme-412-coupon/0-session.md   # the passport rule alone
 
-Seven rules the engine states in prose and, until now, asked an agent to honour by eye:
+Eight rules the engine states in prose and, until now, asked an agent to honour by eye:
 
 - **no secret value goes into a session file.** The rule is repeated in four instructions because an
   instruction is the only thing that ever enforced it — and session folders are committed into the
@@ -34,17 +34,28 @@ Seven rules the engine states in prose and, until now, asked an agent to honour 
   tasks the session tests, `related:` the ones it names and does not — and every task id on the Tasks
   line (the header's first item) sits in one of the two. Watchers and digests read the block; prose
   they had to guess from, and «a neighbour, not taken: used as a tool» read as scope until the guess
-  learned that wording too. `--passport` runs this rule alone (the Claude Code hook on every write).
+  learned that wording too. A `waiting` status is data the same way: what for in parentheses, and every
+  clock time there a full moment, `YYYY-MM-DD HH:MM ±HH:MM` — a bare `12:00Z` gave the watcher no
+  deadline. `--passport` runs this rule alone (the Claude Code hook on every write).
 - **every scenario of the brief has a heading in the manual result.** The brief's scenario table is
   keyed by ids in its `#` column, and the executor's sections carry them (`## S3 — …`, `## S2b + S6 — …`).
   A result's closing tables are written last, from the executor's context, and cite every step even
   when the file lost the sections — a scripted insertion once cut five of nine and the file still
   read as well-formed. Matched against the brief of the same round (`*-manual-task<suffix>.md`).
+- **every filed finding the brief names is answered in the manual result.** The brief lists what earlier
+  sessions filed on the surfaces of the round; one the result never names was not looked at, and the
+  round reads as complete. Only ids that open a row of the side-findings registry count, so
+  requirement and task ids in the brief are not mistaken for findings; one known from a session's report alone
+  is left to the reader.
 
 And one list that is not a verdict: the lines of a manual result that ask a question. An executor
 raises questions next to the observation that prompted them, and the closing «open questions» is
 usually assembled from the brief — so a self-raised one stays behind mid-file, unanswered. The
 manager reads the list against the closing section; the script cannot tell an answered one.
+
+And a second one: cited PNGs that are almost one flat colour. A crop of a high-DPR frame comes back
+blank while the full frame was fine, and the executor had looked at the full frame. A list, not a
+verdict: an empty page is sometimes the finding.
 
 Exit code 0 when nothing was found, 1 when something was. Every problem is printed as
 `file:line: what`, so the output pastes straight into a result file.
@@ -60,6 +71,7 @@ from __future__ import annotations
 import argparse
 import re
 import sys
+import zlib
 from pathlib import Path
 
 MAX_CELL = 850
@@ -90,7 +102,7 @@ MASKED = re.compile(
 ASSIGNED = re.compile(
     r"""(?P<key>(?:\b|(?<=_))(?:password|passwd|pwd|secret|token|api[_-]?key|access[_-]?key
         |private[_-]?key|authorization|credential)s?\b)
-        ["']?\s*[:=]\s*       # a quoted key too: `"secret": "…"` in a JSON log or a dict in a helper
+        \\?["']?\s*[:=]\s*   # a quoted key too: `"secret": "…"` in a JSON log, `\"secret\":\"…\"` in a body logged as a string
         (?P<value>\S+)""",
     re.X | re.I,
 )
@@ -123,7 +135,7 @@ def scan_secrets(lines: list[str]) -> list[tuple[int, str]]:
             if pattern.search(line):
                 out.append((n, f"looks like {what} — mask it and keep the value in the profile's `secrets` source"))
         for match in ASSIGNED.finditer(line):
-            value = match.group("value").strip("`'\",;)]}")
+            value = match.group("value").strip("`'\",;)]}\\")
             if MASKED.match(value) or value.startswith("<") or value.endswith(">"):
                 continue
             if not CREDENTIAL_VALUE.match(value):
@@ -255,6 +267,42 @@ def image_info(path: Path) -> tuple[str, int] | None:
     return None
 
 
+# The share of non-zero bytes in a PNG's filtered pixel stream, each row's leading filter byte left out: a flat
+# area filters to zeros, while the filter bytes alone put a narrow blank crop (1200 px) above a sparse wide screen.
+# Flat files measured 0.000002 and below (0.00003 at 300x120), a page with one short line of text 0.00035.
+BLANK_SHARE = 0.0001
+
+
+def looks_blank(path: Path) -> bool:
+    """A PNG that is almost one flat colour. Anything that does not decode is not judged."""
+    try:
+        data = path.read_bytes()
+        if data[:8] != b"\x89PNG\r\n\x1a\n":
+            return False
+        i, stream = 8, b""
+        while i + 8 <= len(data):
+            size = int.from_bytes(data[i:i + 4], "big")
+            if data[i + 4:i + 8] == b"IDAT":
+                stream += data[i + 8:i + 8 + size]
+            i += 12 + size
+        raw = zlib.decompress(stream)
+    except (OSError, zlib.error):
+        return False
+    height = int.from_bytes(data[20:24], "big")
+    if not raw or not height or len(raw) % height:  # an interlaced file has no even rows
+        return False
+    filters = raw[::len(raw) // height]
+    drawn = (len(raw) - raw.count(0)) - (height - filters.count(0))
+    return drawn / len(raw) < BLANK_SHARE
+
+
+def blank_notes(path: Path) -> list[str]:
+    text = path.read_text(encoding="utf-8", errors="replace")
+    live = "\n".join(line for line in text.splitlines() if not line.lstrip().startswith(">"))
+    shots = session_folder(path) / "screenshots"
+    return [f"{path}: `{name}`" for name in sorted(set(SCREENSHOT.findall(live))) if looks_blank(shots / name)]
+
+
 ISSUE_FOLDER = "bug-reports"
 
 
@@ -355,20 +403,27 @@ def heading_tokens(lines: list[str]) -> set[str]:
     return tokens
 
 
-def scan_scenarios(lines: list[str], path: Path) -> list[tuple[int, str]]:
+def brief_of(path: Path) -> Path | None:
+    """The brief a manual result answers, or None: not a manual result, or no brief of its round."""
     m = MANUAL_RESULT.match(path.name)
     if not m:
-        return []
+        return None
     briefs = sorted(path.parent.glob(f"*-manual-task{m.group(1)}.md"),
                     key=lambda b: int(b.name.split("-", 1)[0]) if b.name.split("-", 1)[0].isdigit() else 0)
     if not briefs:
-        return []
+        return None
     # the brief is the last one BEFORE the result: a suffix can repeat in one folder (an older round's third brief
     # `6-manual-task-3.md` next to round 3's `16-manual-task-3.md`), and the later brief belongs to a later result
     num = path.name.split("-", 1)[0]
     before = [b for b in briefs if num.isdigit() and b.name.split("-", 1)[0].isdigit()
               and int(b.name.split("-", 1)[0]) < int(num)]
-    brief = (before or briefs)[-1]
+    return (before or briefs)[-1]
+
+
+def scan_scenarios(lines: list[str], path: Path) -> list[tuple[int, str]]:
+    brief = brief_of(path)
+    if brief is None:
+        return []
     ids = brief_scenario_ids(brief.read_text(encoding="utf-8", errors="replace").splitlines())
     tokens = heading_tokens(lines)
     out: list[tuple[int, str]] = []
@@ -383,6 +438,102 @@ def scan_scenarios(lines: list[str], path: Path) -> list[tuple[int, str]]:
             (1, f"scenario {sid} of {brief.name} has no heading — the section is missing (send it back while the "
                 f"executor's context is alive) or it ran inside another (that heading names every id it ran)")
         )
+    return out
+
+
+# --- findings already filed, against the brief ----------------------------------------------------
+
+REGISTRY = "side-findings.md"
+# A finding's id as projects shape them, in any script: a short prefix, an optional hyphen and letter, a number —
+# `API-7`, `B14`, `A-S15`.
+FINDING_ID = re.compile(r"(?<![\w-])[^\W\d_]{1,5}-?[^\W\d_]?\d+(?![\w-])")
+# `B14–B17`, `API-7…API-9`, `B14–17`; a bare hyphen needs the prefix repeated, since a hyphen
+# and a number after an id is how a second screenshot of it is named.
+FINDING_RANGE = re.compile(r"(?<![\w-])([^\W\d_]{1,5}-?[^\W\d_]?)(\d+)(?:\s*[–…-]\s*\1|[–…])(\d+)(?![\w-])")
+
+
+def finding_ids(text: str) -> list[str]:
+    """Every id-shaped token in order of appearance, a range unfolded."""
+    found = FINDING_ID.findall(text)
+    for prefix, a, b in FINDING_RANGE.findall(text):
+        if 0 < int(b) - int(a) <= 50:
+            found += [f"{prefix}{k}" for k in range(int(a), int(b) + 1)]
+    return list(dict.fromkeys(found))
+
+
+def registry_ids(path: Path) -> set[str]:
+    """Ids ASSIGNED in the side-findings registry: the one that OPENS a row's first cell with a letter in it (a
+    date or a row number may stand before it). An id further on in the cell is a mention — the task the finding is
+    linked to. The registry lies in the sessions' root, next to the session folder or one level above a month archive."""
+    folder = path.resolve().parent  # a bare file name has no parents to climb
+    for root in (folder.parent, folder.parent.parent):
+        registry = root / REGISTRY
+        if registry.is_file():
+            rows = [split_cells(line.strip()) for line in registry.read_text(encoding="utf-8", errors="replace").splitlines()
+                    if line.strip().startswith("|")]
+            named = [next((c for c in cells if re.search(r"[^\W\d_]", c)), "") for cells in rows]
+            return {m.group(0) for cell in named if (m := FINDING_ID.match(cell.lstrip(" *`~[")))}
+    return set()
+
+
+def scan_filed(lines: list[str], path: Path) -> list[tuple[int, str]]:
+    """Every registered finding the brief names is named in the result."""
+    brief = brief_of(path)
+    if brief is None:
+        return []
+    text = brief.read_text(encoding="utf-8", errors="replace")
+    # a scenario may be numbered like a finding (`B1`); its own heading is `scan_scenarios`' business
+    registered = registry_ids(path) - set(brief_scenario_ids(text.splitlines()))
+    answered = set(finding_ids("\n".join(lines)))
+    missing = [i for i in finding_ids(text) if i in registered and i not in answered]
+    if not missing:
+        return []
+    return [(1, f"filed findings {brief.name} names and this file never does: {', '.join(missing)} — one line each: "
+                f"reproduces / fixed / not looked at, and why")]
+
+
+# --- what the round did not cover ------------------------------------------------------------------
+#
+# Over a hundred-odd field sessions a third of the user's «finish what is uncovered» requests named rows the
+# session could have closed without them. So every row says who is needed, in an English code word whatever
+# the report's language, and a report with a `self` row is not ready to be delivered.
+
+UNCOVERED = re.compile(r"^##\s+(?:\d+[.)]\s*)?(?:not covered|(?:что\s+)?не\s*покрыт\w*)\b", re.I)
+ITEM = re.compile(r"^(?:[-*]|\d+[.)])\s")
+WHO_WORD = re.compile(r"`(self|user|external)`")
+
+
+def scan_uncovered(lines: list[str]) -> list[tuple[int, str]]:
+    """Every row of the report's «Not covered» section names who it waits for, and none waits for the session.
+    A `self` cell is refused under any heading: the heading may be written in a language this pattern does not know."""
+    out: list[tuple[int, str]] = []
+    inside = fenced = False
+    for n, raw in enumerate(lines, 1):
+        line = raw.strip()
+        if line.startswith("```"):
+            fenced = not fenced
+        if fenced:
+            continue
+        if re.match(r"^##?\s", line):
+            inside = bool(UNCOVERED.match(line))
+            continue
+        if line.startswith("|"):
+            if SEPARATOR.match(line) or (n < len(lines) and SEPARATOR.match(lines[n].strip())):
+                continue  # the separator and the table's header
+            cells = [c.strip("` *") for c in split_cells(line)]
+            # inside the section a mark opens its cell («`user` — a yes to one paid call»); elsewhere it is the whole cell
+            opening = [m for c in split_cells(line) if (m := WHO_WORD.match(c.strip("* ")))]
+            marks = {m.group(1) for m in opening if inside or m.end() == len(m.string)}
+            empty = sum(bool(re.search(r"\w", c)) for c in cells) < 2
+        elif ITEM.match(line):
+            marks, empty = set(WHO_WORD.findall(line)), False
+        else:
+            continue
+        if "self" in marks and (inside or line.startswith("|")):
+            out.append((n, "a `self` row in «Not covered» — the session can close it, so run it before delivering"))
+        elif inside and not marks and not empty:
+            out.append((n, "a «Not covered» row without `user` or `external` — say who it waits for (a row nobody but the "
+                           "session is needed for is run, not listed; nothing uncovered is plain prose, no row)"))
     return out
 
 
@@ -419,6 +570,7 @@ def scan_questions(lines: list[str]) -> list[tuple[int, str]]:
 # (`skills/qa-day/scripts/qa_day.py`, `parse_passport`) — a change to its format edits both.
 
 PASSPORT = "0-session.md"
+REPORT = "99-report.md"
 SESSION_FOLDER = re.compile(r"^\d{4}-\d{2}-\d{2}_")
 PASSPORT_SCHEMA = "1"
 FRONT_KEYS = ("qa-session", "scope", "related")
@@ -430,6 +582,14 @@ LINKED_ID = re.compile(r"\[\s*([A-Za-z][\w./-]*?[-#]\d+)\s*\]\(")
 HEADER_ITEM = re.compile(r"^[-*]\s+\*\*")
 FRONT_HINT = ("open the file with the front block of `templates/0-session.md`: `---` / `qa-session: 1` / "
               "`scope: [<ids the session tests>]` / `related: [<ids it names and does not test>]` / `---`")
+# A `waiting` status (`references/session-folder.md`, «A `waiting` round»): watchers read its moment out of the
+# parentheses, and the engine gives the moment ONE form. Matched by the value, not the caption — the header's
+# captions are in the session's language, the status keywords are not. Precedent: `waiting (… due 12:00:30Z, the
+# executor resumes at 12:02Z …)` — no date, seconds, `Z`: the watcher showed no deadline, and with the caption
+# unread the card sat among «session open, agent idle» instead of «waiting for an event».
+WAITING = re.compile(r"^[-*]\s+\*\*[^*]+\*\*:?\s*[`*_]*waiting(?![^\W_])(.*)$", re.I)
+MOMENT = re.compile(r"\d{4}-\d{2}-\d{2} \d{2}:\d{2} [+-]\d{2}:\d{2}(?![\d:])")
+WAITING_CLOCK = re.compile(r"(?<![\d:])(?:\d{4}-\d{2}-\d{2}[ T])?\d{1,2}:\d{2}(?::\d{2})?(?:\s?(?:Z|UTC|GMT|[+-]\d{2}:?\d{2}))?")
 
 
 def front_block(lines: list[str]) -> tuple[dict[str, tuple[int, str]], int] | None:
@@ -483,12 +643,37 @@ def named_ids(item: str, prefixes: set[str]) -> set[str]:
     return found
 
 
+def scan_waiting(lines: list[str], start: int) -> list[tuple[int, str]]:
+    """The header's `waiting` status: what for in parentheses, every clock time in them a full moment."""
+    for i in range(start, len(lines)):
+        if lines[i].startswith("## "):
+            return []
+        m = WAITING.match(lines[i])
+        if not m:
+            continue
+        text = m.group(1)
+        for nxt in lines[i + 1:]:  # an indented continuation is the same item
+            if not nxt.strip() or not nxt[:1].isspace() or HEADER_ITEM.match(nxt.lstrip()):
+                break
+            text += " " + nxt.strip()
+        if "(" not in text:
+            return [(i + 1, "`waiting` without `(<what for>)` — the parentheses say what the round waits for "
+                            "(`references/session-folder.md`, «A `waiting` round»)")]
+        loose = [hit.strip() for hit in WAITING_CLOCK.findall(MOMENT.sub(" ", text))]
+        if loose:
+            return [(i + 1, f"`waiting`: {', '.join(f'`{t}`' for t in loose)} is not a moment watchers can read — "
+                            f"write it as `YYYY-MM-DD HH:MM ±HH:MM` (`2026-12-07 21:00 +03:00`): the date always, "
+                            f"minutes without seconds, the offset as ±HH:MM")]
+        return []
+    return []
+
+
 def scan_passport(lines: list[str]) -> list[tuple[int, str]]:
     block = front_block(lines)
     if block is None:
         return [(1, f"no front block — {FRONT_HINT}; watchers and digests read the session's tasks from it")]
     fields, body_at = block
-    out: list[tuple[int, str]] = []
+    out: list[tuple[int, str]] = scan_waiting(lines, body_at)
     for key in fields:
         if key not in FRONT_KEYS:
             out.append((fields[key][0], f"front block: unknown key `{key}` — the schema has {', '.join(FRONT_KEYS)}"))
@@ -563,14 +748,17 @@ def check_file(path: Path, max_cell: int, min_sections: int) -> list[str]:
     # not depend on the session's language.
     sections_needed = min_sections if "result" in path.stem.lower() else 0
     problems = (scan_secrets(lines) + scan_tables(lines, max_cell) + scan_structure(lines, sections_needed)
-                + scan_screenshots(lines, session_folder(path)) + scan_scenarios(lines, path))
+                + scan_screenshots(lines, session_folder(path)) + scan_scenarios(lines, path)
+                + scan_filed(lines, path))
+    if path.name == REPORT:
+        problems += scan_uncovered(lines)
     if path.name == PASSPORT and SESSION_FOLDER.match(path.parent.name):  # not the engine's own template
         problems += scan_passport(lines)
     return [f"{path}:{n}: {message}" for n, message in sorted(problems)]
 
 
 def check_passport(path: Path) -> list[str]:
-    """The front-block rule alone, for the hook that runs on every write of a passport: the file is
+    """The passport rule alone, for the hook that runs on every write of a passport: the file is
     mid-round there, and the other rules have their own moment (the result, the report)."""
     try:
         lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
@@ -649,7 +837,7 @@ def main() -> int:
     parser.add_argument("--min-sections", type=int, default=MIN_SECTIONS, help=f"default {MIN_SECTIONS}")
     parser.add_argument("--no-structure", action="store_true", help="skip the section-count check")
     parser.add_argument("--passport", action="store_true",
-                        help="only the passport's front-block rule, over each given 0-session.md")
+                        help="only the passport rule (front block, `waiting` moment), over each given 0-session.md")
     args = parser.parse_args()
 
     if args.passport:
@@ -666,12 +854,14 @@ def main() -> int:
 
     problems: list[str] = []
     notes: list[str] = []
+    blank: list[str] = []
     for target in args.targets:
         if Path(target).expanduser().is_dir():
             problems.extend(scan_folder(Path(target).expanduser()))
     for path in files:
         problems.extend(check_file(path, args.max_cell, 0 if args.no_structure else args.min_sections))
         notes.extend(question_notes(path))
+        blank.extend(blank_notes(path))
     for path in data_files:
         problems.extend(check_data_file(path))
     files = files + data_files
@@ -679,6 +869,11 @@ def main() -> int:
     if notes:
         print("Questions raised in the file — each one answered, or carried into the closing open questions?\n")
         for note in notes:
+            print(f"  ? {note}")
+        print()
+    if blank:
+        print("Cited screenshots that are almost one flat colour — open each; blank is evidence only where blank is the finding:\n")
+        for note in blank:
             print(f"  ? {note}")
         print()
     if not problems:
