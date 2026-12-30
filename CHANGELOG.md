@@ -11,6 +11,8 @@ section gathers everything since the previous one.
 
 ## [Unreleased]
 
+## [0.20.10] — 2026-12-30
+
 ### Added
 
 - planning, report: a finding whose mechanism spans the client and the server is re-read, after a build swap, in the half the swap moved before
